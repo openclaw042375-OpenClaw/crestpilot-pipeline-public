@@ -17,10 +17,17 @@ import os
 import json
 import time
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 from requests_oauthlib import OAuth1
 
 CONFIG_PATH = "/Users/openclaw/.openclaw/workspace/pipeline-config.json"
 LOG_LABEL = "POST_TO_X"
+
+# Retry settings for resilient uploads
+MAX_RETRIES = 3
+RETRY_BACKOFF = 2  # seconds
+CHUNK_DELAY = 0.3  # delay between chunks to avoid connection state issues
 
 
 def load_config():
@@ -53,6 +60,32 @@ def get_auth(config):
     )
 
 
+def create_resilient_session(auth):
+    """Create requests session with retry strategy and connection pooling."""
+    session = requests.Session()
+    session.auth = auth
+    
+    # Retry strategy: retry on connection errors and 5xx server errors
+    retry_strategy = Retry(
+        total=5,
+        backoff_factor=1,
+        status_forcelist=[429, 500, 502, 503, 504],
+        allowed_methods=["HEAD", "GET", "POST"],
+        raise_on_status=False
+    )
+    
+    adapter = HTTPAdapter(
+        max_retries=retry_strategy,
+        pool_connections=10,
+        pool_maxsize=10
+    )
+    
+    session.mount("https://", adapter)
+    session.mount("http://", adapter)
+    
+    return session
+
+
 def find_unposted_video(video_library_dir, target_video_id=None):
     """Find oldest unposted video sidecar JSON."""
     if not os.path.exists(video_library_dir):
@@ -79,79 +112,128 @@ def find_unposted_video(video_library_dir, target_video_id=None):
     return None, None
 
 
-def upload_video_to_x(mp4_path, auth):
-    """Upload video using X chunked media upload."""
+def upload_video_to_x(mp4_path, auth, log_file):
+    """Upload video using X chunked media upload with retry and session reuse."""
     file_size = os.path.getsize(mp4_path)
-
-    # Step 1 — INIT
-    init_resp = requests.post(
-        "https://upload.twitter.com/1.1/media/upload.json",
-        data={
-            "command": "INIT",
-            "media_type": "video/mp4",
-            "media_category": "tweet_video",
-            "total_bytes": file_size
-        },
-        auth=auth
-    )
-    init_resp.raise_for_status()
-    media_id = init_resp.json()["media_id_string"]
-
-    # Step 2 — APPEND in 5MB chunks
-    chunk_size = 5 * 1024 * 1024
-    segment = 0
-    with open(mp4_path, "rb") as f:
-        while True:
-            chunk = f.read(chunk_size)
-            if not chunk:
-                break
-            requests.post(
+    session = create_resilient_session(auth)
+    
+    attempt = 0
+    last_error = None
+    
+    while attempt < MAX_RETRIES:
+        try:
+            attempt += 1
+            log(f"{LOG_LABEL}_UPLOAD_INIT | attempt={attempt} | file_size={file_size}", log_file)
+            
+            # Step 1 — INIT
+            init_resp = session.post(
                 "https://upload.twitter.com/1.1/media/upload.json",
-                data={"command": "APPEND", "media_id": media_id, "segment_index": segment},
-                files={"media": chunk},
-                auth=auth
-            ).raise_for_status()
-            segment += 1
+                data={
+                    "command": "INIT",
+                    "media_type": "video/mp4",
+                    "media_category": "tweet_video",
+                    "total_bytes": file_size
+                },
+                timeout=30
+            )
+            init_resp.raise_for_status()
+            media_id = init_resp.json()["media_id_string"]
+            log(f"{LOG_LABEL}_UPLOAD_INIT_OK | media_id={media_id}", log_file)
 
-    # Step 3 — FINALIZE
-    fin_resp = requests.post(
-        "https://upload.twitter.com/1.1/media/upload.json",
-        data={"command": "FINALIZE", "media_id": media_id},
-        auth=auth
-    )
-    fin_resp.raise_for_status()
+            # Step 2 — APPEND in 2MB chunks (smaller = more resilient)
+            chunk_size = 2 * 1024 * 1024
+            segment = 0
+            with open(mp4_path, "rb") as f:
+                while True:
+                    chunk = f.read(chunk_size)
+                    if not chunk:
+                        break
+                    
+                    log(f"{LOG_LABEL}_UPLOAD_CHUNK | segment={segment} | size={len(chunk)}", log_file)
+                    append_resp = session.post(
+                        "https://upload.twitter.com/1.1/media/upload.json",
+                        data={"command": "APPEND", "media_id": media_id, "segment_index": segment},
+                        files={"media": chunk},
+                        timeout=60
+                    )
+                    append_resp.raise_for_status()
+                    segment += 1
+                    time.sleep(CHUNK_DELAY)  # Prevent connection state issues
 
-    # Step 4 — Poll processing status
-    processing_info = fin_resp.json().get("processing_info")
-    while processing_info and processing_info.get("state") in ("pending", "in_progress"):
-        wait = processing_info.get("check_after_secs", 5)
-        time.sleep(wait)
-        status_resp = requests.get(
-            "https://upload.twitter.com/1.1/media/upload.json",
-            params={"command": "STATUS", "media_id": media_id},
-            auth=auth
-        )
-        status_resp.raise_for_status()
-        processing_info = status_resp.json().get("processing_info")
+            log(f"{LOG_LABEL}_UPLOAD_APPEND_OK | segments={segment}", log_file)
 
-    if processing_info and processing_info.get("state") == "failed":
-        raise Exception(f"Video processing failed: {processing_info}")
+            # Step 3 — FINALIZE
+            log(f"{LOG_LABEL}_UPLOAD_FINALIZE", log_file)
+            fin_resp = session.post(
+                "https://upload.twitter.com/1.1/media/upload.json",
+                data={"command": "FINALIZE", "media_id": media_id},
+                timeout=30
+            )
+            fin_resp.raise_for_status()
 
-    return media_id
+            # Step 4 — Poll processing status
+            processing_info = fin_resp.json().get("processing_info")
+            while processing_info and processing_info.get("state") in ("pending", "in_progress"):
+                wait = processing_info.get("check_after_secs", 5)
+                log(f"{LOG_LABEL}_UPLOAD_PROCESSING | state={processing_info.get('state')} | wait={wait}s", log_file)
+                time.sleep(wait)
+                status_resp = session.get(
+                    "https://upload.twitter.com/1.1/media/upload.json",
+                    params={"command": "STATUS", "media_id": media_id},
+                    timeout=30
+                )
+                status_resp.raise_for_status()
+                processing_info = status_resp.json().get("processing_info")
+
+            if processing_info and processing_info.get("state") == "failed":
+                raise Exception(f"Video processing failed: {processing_info}")
+
+            log(f"{LOG_LABEL}_UPLOAD_COMPLETE | media_id={media_id}", log_file)
+            session.close()
+            return media_id
+        
+        except (requests.exceptions.SSLError, requests.exceptions.ConnectionError) as e:
+            last_error = e
+            log(f"{LOG_LABEL}_UPLOAD_ERROR | attempt={attempt} | type={type(e).__name__} | error={str(e)}", log_file)
+            
+            if attempt < MAX_RETRIES:
+                backoff = RETRY_BACKOFF * attempt
+                log(f"{LOG_LABEL}_UPLOAD_RETRY | wait={backoff}s", log_file)
+                time.sleep(backoff)
+                session.close()
+                session = create_resilient_session(auth)  # Fresh session
+            else:
+                session.close()
+                raise Exception(f"Upload failed after {MAX_RETRIES} attempts: {str(last_error)}")
+        
+        except Exception as e:
+            session.close()
+            log(f"{LOG_LABEL}_UPLOAD_FATAL | attempt={attempt} | error={str(e)}", log_file)
+            raise
+    
+    session.close()
+    raise Exception(f"Upload failed after {MAX_RETRIES} attempts: {str(last_error)}")
 
 
-def post_tweet(text, media_id, auth):
+def post_tweet(text, media_id, auth, log_file):
     """Post tweet with video."""
-    resp = requests.post(
-        "https://api.twitter.com/2/tweets",
-        json={
-            "text": text,
-            "media": {"media_ids": [media_id]}
-        },
-        auth=auth
-    )
-    resp.raise_for_status()
-    return resp.json()
+    session = create_resilient_session(auth)
+    try:
+        log(f"{LOG_LABEL}_TWEET_POST | media_id={media_id}", log_file)
+        resp = session.post(
+            "https://api.twitter.com/2/tweets",
+            json={
+                "text": text,
+                "media": {"media_ids": [media_id]}
+            },
+            timeout=30
+        )
+        resp.raise_for_status()
+        result = resp.json()
+        log(f"{LOG_LABEL}_TWEET_POST_OK | tweet_id={result.get('data', {}).get('id')}", log_file)
+        return result
+    finally:
+        session.close()
 
 
 def mark_posted(sidecar_path, sidecar_data, tweet_id, platform="x"):
@@ -194,11 +276,11 @@ def main():
     try:
         # Upload video
         log(f"{LOG_LABEL}_UPLOADING | video_id={video_id}", log_file)
-        media_id = upload_video_to_x(mp4_path, auth)
+        media_id = upload_video_to_x(mp4_path, auth, log_file)
 
         # Post tweet
         log(f"{LOG_LABEL}_POSTING | video_id={video_id} | media_id={media_id}", log_file)
-        tweet_result = post_tweet(caption, media_id, auth)
+        tweet_result = post_tweet(caption, media_id, auth, log_file)
         tweet_id = tweet_result.get("data", {}).get("id", "unknown")
 
         # Mark posted
