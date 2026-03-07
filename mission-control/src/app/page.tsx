@@ -1,56 +1,131 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type {
+  Agent,
+  CronJob,
+  CronRunEntry,
+  DashboardData,
+  DashboardStats,
+  GatewayStatus,
+  TeamDefinition,
+  ViewName,
+} from "@/lib/types";
+import Sidebar from "@/components/Sidebar";
+import StatsCards from "@/components/StatsCards";
+import TeamTopology from "@/components/TeamTopology";
+import AgentCard from "@/components/AgentCard";
+import AgentDetail from "@/components/AgentDetail";
+import CronTable, { CronRunHistory } from "@/components/CronTable";
+import LogViewer from "@/components/LogViewer";
+import PipelineView from "@/components/PipelineView";
+import ToolBuilder from "@/components/ToolBuilder";
 
-type Job = { id: string; name: string; enabled: boolean; agentId: string; schedule?: { expr: string; tz: string }; state?: any };
-type Agent = { id: string; name: string; model: string; workspace: string };
+const POLL_MS = 5000;
 
-type ToolForm = { name: string; inputSchema: string; action: string; outputSchema: string };
+const emptyStats: DashboardStats = {
+  totalAgents: 0,
+  activeAgents: 0,
+  onlineAgents: 0,
+  cronJobs: 0,
+  runningJobs: 0,
+  failedJobs: 0,
+  totalTokensToday: 0,
+  pipelineRuns: 0,
+};
+
+const emptyGateway: GatewayStatus = { online: false, port: 18789, mode: "local" };
 
 export default function Home() {
-  const [jobs, setJobs] = useState<Job[]>([]);
+  // ── State ──
+  const [view, setView] = useState<ViewName>("overview");
   const [agents, setAgents] = useState<Agent[]>([]);
+  const [teams, setTeams] = useState<TeamDefinition[]>([]);
+  const [jobs, setJobs] = useState<CronJob[]>([]);
   const [logs, setLogs] = useState<string[]>([]);
   const [processes, setProcesses] = useState<string[]>([]);
+  const [stats, setStats] = useState<DashboardStats>(emptyStats);
+  const [gateway, setGateway] = useState<GatewayStatus>(emptyGateway);
+  const [cronRuns, setCronRuns] = useState<CronRunEntry[]>([]);
+  const [selectedAgent, setSelectedAgent] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState<ToolForm>({ name: "", inputSchema: "{}", action: "", outputSchema: "{}" });
+  const [apiError, setApiError] = useState<string | null>(null);
+  const [lastRefresh, setLastRefresh] = useState<string>("");
 
-  const load = async () => {
-    const r = await fetch("/api/dashboard", { cache: "no-store" });
-    const d = await r.json();
-    if (d.ok) {
-      setJobs(d.jobs || []);
-      setAgents(d.agents || []);
-      setLogs(d.logs || []);
-      setProcesses(d.processes || []);
+  // ── Data fetching ──
+  const load = useCallback(async () => {
+    try {
+      const r = await fetch("/api/dashboard", { cache: "no-store" });
+      if (!r.ok) throw new Error(`API returned ${r.status}`);
+      const d: DashboardData = await r.json();
+      if (d.ok) {
+        setAgents(d.agents || []);
+        setTeams(d.teams || []);
+        setJobs(d.jobs || []);
+        setLogs(d.logs || []);
+        setProcesses(d.processes || []);
+        setStats(d.stats || emptyStats);
+        setGateway(d.gateway || emptyGateway);
+        setLastRefresh(d.time || new Date().toISOString());
+        setApiError(null);
+      } else {
+        setApiError(d.error || "Dashboard returned ok=false");
+      }
+    } catch (e: unknown) {
+      setApiError(e instanceof Error ? e.message : "Failed to reach API");
     }
-  };
+  }, []);
+
+  const loadCronHistory = useCallback(async () => {
+    try {
+      const r = await fetch("/api/cron/history?limit=50", { cache: "no-store" });
+      const d = await r.json();
+      if (d.ok) setCronRuns(d.runs || []);
+    } catch {
+      /* non-critical */
+    }
+  }, []);
 
   useEffect(() => {
     load();
-    const t = setInterval(load, 4000);
+    loadCronHistory();
+    const t = setInterval(() => {
+      load();
+      loadCronHistory();
+    }, POLL_MS);
     return () => clearInterval(t);
-  }, []);
+  }, [load, loadCronHistory]);
 
-  const running = useMemo(() => jobs.filter((j) => j.state?.lastRunStatus === "running" || (j.state?.nextRunAtMs && !j.state?.lastRunAtMs)).length, [jobs]);
-
+  // ── Cron actions ──
   const runNow = async (id: string) => {
     setLoading(true);
-    await fetch("/api/cron/run", { method: "POST", body: JSON.stringify({ id }) });
+    await fetch("/api/cron/run", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+    });
     await load();
     setLoading(false);
   };
 
   const toggle = async (id: string, enabled: boolean) => {
     setLoading(true);
-    await fetch("/api/cron/edit", { method: "POST", body: JSON.stringify({ id, enabled: !enabled }) });
+    await fetch("/api/cron/edit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, enabled: !enabled }),
+    });
     await load();
     setLoading(false);
   };
 
   const updateCron = async (id: string, expr: string, tz: string) => {
     setLoading(true);
-    await fetch("/api/cron/edit", { method: "POST", body: JSON.stringify({ id, cron: expr, tz }) });
+    await fetch("/api/cron/edit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, cron: expr, tz }),
+    });
     await load();
     setLoading(false);
   };
@@ -62,91 +137,197 @@ export default function Home() {
     setLoading(false);
   };
 
-  const saveTool = async () => {
-    await fetch("/api/tools", { method: "POST", body: JSON.stringify(form) });
-    setForm({ name: "", inputSchema: "{}", action: "", outputSchema: "{}" });
+  // ── Derived data ──
+  const agentsByTeam = useMemo(() => {
+    const map = new Map<string, Agent[]>();
+    for (const a of agents) {
+      const key = a.team || "unassigned";
+      if (!map.has(key)) map.set(key, []);
+      map.get(key)!.push(a);
+    }
+    return map;
+  }, [agents]);
+
+  // ── Agent drill-down ──
+  const handleAgentClick = (agentId: string) => {
+    setSelectedAgent(agentId);
   };
 
+  // ── Render ──
   return (
     <div className="mc-root">
-      <aside className="mc-sidebar">
-        <div className="mc-logo">Mission Control</div>
-        <button className="mc-nav active">Overview</button>
-        <button className="mc-nav">Pipelines</button>
-        <button className="mc-nav">Agents</button>
-        <button className="mc-nav">Tools</button>
-      </aside>
+      <Sidebar
+        active={view}
+        onNavigate={setView}
+        agentCount={stats.totalAgents}
+        activeCount={stats.onlineAgents}
+        gatewayOnline={gateway.online}
+      />
 
       <main className="mc-main">
+        {/* Header */}
         <header className="mc-header">
           <div>
-            <h1>ZeroSignal Mission Control</h1>
-            <p>Reliable operator console for agents, cron, tools, and live pipeline monitoring.</p>
+            <h1>
+              {view === "overview" && "Mission Control"}
+              {view === "agents" && "Agent Management"}
+              {view === "pipelines" && "Pipelines & Cron"}
+              {view === "tools" && "Tool Configuration"}
+            </h1>
+            <p className="mc-header-sub">
+              {lastRefresh && (
+                <span>
+                  Last refresh:{" "}
+                  {new Date(lastRefresh).toLocaleTimeString("en-US", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                  })}
+                </span>
+              )}
+            </p>
           </div>
           <div className="mc-actions">
-            <button className="ghost" onClick={load}>Refresh</button>
-            <button className="danger" onClick={killRuns} disabled={loading}>Kill Running Pipelines</button>
+            <button className="ghost" onClick={load}>
+              Refresh
+            </button>
+            {(view === "overview" || view === "pipelines") && (
+              <button className="danger" onClick={killRuns} disabled={loading}>
+                Kill Pipelines
+              </button>
+            )}
           </div>
         </header>
 
-        <section className="mc-stats">
-          <div className="card"><label>Cron Jobs</label><strong>{jobs.length}</strong></div>
-          <div className="card"><label>Agents</label><strong>{agents.length}</strong></div>
-          <div className="card"><label>Processes</label><strong>{processes.length}</strong></div>
-          <div className="card"><label>Running/Queued</label><strong>{running}</strong></div>
-        </section>
-
-        <section className="mc-grid">
-          <div className="panel">
-            <div className="panel-head"><h2>Cron Job Editor + Controls</h2><span>Run now / enable / disable / edit</span></div>
-            <table>
-              <thead><tr><th>Name</th><th>Schedule</th><th>Agent</th><th>Status</th><th>Actions</th></tr></thead>
-              <tbody>
-                {jobs.map((j) => (
-                  <tr key={j.id}>
-                    <td>{j.name}</td>
-                    <td>
-                      <input defaultValue={j.schedule?.expr || ""} onBlur={(e)=>updateCron(j.id, e.target.value, j.schedule?.tz || "America/New_York")} style={{width:"160px"}} />
-                      <div style={{fontSize:11,color:'#666'}}>{j.schedule?.tz}</div>
-                    </td>
-                    <td>{j.agentId}</td>
-                    <td><span className={`pill ${j.enabled ? "running" : "idle"}`}>{j.enabled ? "enabled" : "disabled"}</span></td>
-                    <td style={{display:'flex',gap:6}}>
-                      <button className="small" onClick={()=>runNow(j.id)} disabled={loading}>Run now</button>
-                      <button className="small" onClick={()=>toggle(j.id,j.enabled)} disabled={loading}>{j.enabled?"Disable":"Enable"}</button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        {/* Error Banner */}
+        {apiError && (
+          <div className="mc-error-banner">
+            <span>API Error: {apiError}</span>
+            <button onClick={load}>Retry</button>
           </div>
+        )}
 
-          <div className="panel">
-            <div className="panel-head"><h2>Agent Model Bindings</h2><span>live from openclaw.json</span></div>
-            <ul className="tool-list">
-              {agents.map((a, idx) => (
-                <li key={`${a.id}-${a.workspace || "ws"}-${idx}`}><div><strong>{a.name}</strong><p>{a.id}</p></div><span className="pill healthy">{a.model}</span></li>
-              ))}
-            </ul>
-          </div>
+        {/* ═══════ OVERVIEW ═══════ */}
+        {view === "overview" && (
+          <>
+            <StatsCards stats={stats} gateway={gateway} />
 
-          <div className="panel" style={{gridColumn:"1 / span 2"}}>
-            <div className="panel-head"><h2>Real-time Pipeline Logs</h2><span>auto-refresh 4s</span></div>
-            <pre className="logbox">{logs.slice(-80).join("\n")}</pre>
-          </div>
+            <section className="mc-grid">
+              {/* Team Topology — spans full width */}
+              <div style={{ gridColumn: "1 / -1" }}>
+                <TeamTopology
+                  teams={teams}
+                  agents={agents}
+                  onAgentClick={handleAgentClick}
+                />
+              </div>
 
-          <div className="panel" style={{gridColumn:"1 / span 2"}}>
-            <div className="panel-head"><h2>Custom Tool Builder</h2><span>name + schemas + action</span></div>
-            <div className="builder">
-              <input placeholder="Tool name" value={form.name} onChange={(e)=>setForm({...form,name:e.target.value})} />
-              <input placeholder="Action (e.g. POST /v1/foo)" value={form.action} onChange={(e)=>setForm({...form,action:e.target.value})} />
-              <textarea placeholder="Input schema JSON" value={form.inputSchema} onChange={(e)=>setForm({...form,inputSchema:e.target.value})} />
-              <textarea placeholder="Output schema JSON" value={form.outputSchema} onChange={(e)=>setForm({...form,outputSchema:e.target.value})} />
-              <button className="primary" onClick={saveTool}>Save Tool</button>
-            </div>
-          </div>
-        </section>
+              {/* Agent status overview */}
+              <div className="panel">
+                <div className="panel-head">
+                  <h2>Agent Status</h2>
+                  <span>{agents.length} registered</span>
+                </div>
+                <ul className="agent-status-list">
+                  {agents.map((a) => (
+                    <li
+                      key={a.id}
+                      className={`agent-status-row ${a.status}`}
+                      onClick={() => handleAgentClick(a.id)}
+                    >
+                      <div className={`agent-status-dot ${a.status}`} />
+                      <div className="agent-status-info">
+                        <strong>
+                          {a.name.split("—")[0].split("(")[0].trim()}
+                        </strong>
+                        <span className="agent-status-role">{a.role}</span>
+                      </div>
+                      <span className={`pill ${a.status}`}>
+                        {a.status}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Log viewer */}
+              <div className="panel">
+                <div className="panel-head">
+                  <h2>Cron Jobs</h2>
+                  <span>{jobs.length} configured</span>
+                </div>
+                <div className="cron-mini-list">
+                  {jobs.map((j) => (
+                    <div key={j.id} className="cron-mini-row">
+                      <span className={`cron-mini-dot ${j.enabled ? (j.state?.lastStatus === "error" ? "error" : "ok") : "disabled"}`} />
+                      <span className="cron-mini-name">{j.name}</span>
+                      <span className="cron-mini-schedule">{j.schedule?.expr}</span>
+                      <span className={`pill ${j.enabled ? "running" : "idle"}`}>
+                        {j.enabled ? "on" : "off"}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <LogViewer logs={logs} />
+            </section>
+          </>
+        )}
+
+        {/* ═══════ AGENTS ═══════ */}
+        {view === "agents" && (
+          <section className="agents-view">
+            {Array.from(agentsByTeam.entries()).map(([teamId, teamAgents]) => (
+              <div key={teamId} className="agents-team-section">
+                <h3 className="agents-team-title">
+                  {teams.find((t) => t.id === teamId)?.name || "Unassigned Agents"}
+                </h3>
+                <div className="agents-grid">
+                  {teamAgents.map((a) => (
+                    <AgentCard
+                      key={a.id}
+                      agent={a}
+                      onClick={handleAgentClick}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </section>
+        )}
+
+        {/* ═══════ PIPELINES ═══════ */}
+        {view === "pipelines" && (
+          <section className="pipelines-view">
+            <PipelineView />
+            <CronTable
+              jobs={jobs}
+              loading={loading}
+              onRunNow={runNow}
+              onToggle={toggle}
+              onEditSchedule={updateCron}
+            />
+            <CronRunHistory runs={cronRuns} />
+            <LogViewer logs={logs} />
+          </section>
+        )}
+
+        {/* ═══════ TOOLS ═══════ */}
+        {view === "tools" && (
+          <section className="tools-view">
+            <ToolBuilder />
+          </section>
+        )}
       </main>
+
+      {/* Agent Detail Overlay */}
+      {selectedAgent && (
+        <AgentDetail
+          agentId={selectedAgent}
+          onClose={() => setSelectedAgent(null)}
+        />
+      )}
     </div>
   );
 }

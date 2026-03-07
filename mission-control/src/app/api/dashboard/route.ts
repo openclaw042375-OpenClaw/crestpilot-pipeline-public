@@ -1,38 +1,72 @@
 import { NextResponse } from "next/server";
-import { promisify } from "util";
-import { exec as _exec } from "child_process";
-import fs from "fs/promises";
+import {
+  loadAgents,
+  loadCronJobs,
+  loadCronRunHistory,
+  loadPipelineState,
+  loadLogs,
+  loadProcesses,
+  checkGateway,
+  buildTeams,
+  aggregateTokenUsage,
+} from "@/lib/openclaw";
+import type { DashboardData, DashboardStats } from "@/lib/types";
 
-const exec = promisify(_exec);
-const ROOT = "/Users/openclaw/.openclaw/workspace";
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const [cronRaw, ocfgRaw, psRaw, logRaw] = await Promise.all([
-      exec("openclaw cron list --json"),
-      fs.readFile(`${ROOT}/openclaw.json`, "utf8"),
-      exec("ps aux | grep -E 'run_pipeline.sh|next dev' | grep -v grep || true"),
-      exec(`tail -n 120 ${ROOT}/logs/pipeline.log || true`),
+    // Load all data in parallel
+    const [jobs, logs, processes, gateway, pipeline, runs] = await Promise.all([
+      loadCronJobs(),
+      loadLogs(),
+      loadProcesses(),
+      checkGateway(),
+      loadPipelineState(),
+      loadCronRunHistory(undefined, 200),
     ]);
 
-    const cron = JSON.parse(cronRaw.stdout || "{}");
-    const ocfg = JSON.parse(ocfgRaw);
-    const agents = (ocfg.agents?.list || []).map((a: any) => ({
-      id: a.id,
-      name: a.name,
-      workspace: a.workspace,
-      model: a.model?.primary || a.model || "default",
-    }));
+    // Load agents with cron context for status detection
+    const agents = await loadAgents(jobs);
+    const teams = buildTeams(agents);
+    const tokenUsage = aggregateTokenUsage(runs);
 
-    return NextResponse.json({
+    const stats: DashboardStats = {
+      totalAgents: agents.length,
+      activeAgents: agents.filter((a) => a.status === "active").length,
+      onlineAgents: agents.filter(
+        (a) => a.status === "active" || a.status === "online"
+      ).length,
+      cronJobs: jobs.length,
+      runningJobs: jobs.filter(
+        (j) => j.state?.lastRunStatus === "running"
+      ).length,
+      failedJobs: jobs.filter(
+        (j) => j.state?.lastStatus === "error" || j.state?.consecutiveErrors
+      ).length,
+      totalTokensToday: tokenUsage.total,
+      pipelineRuns: runs.filter((r) => r.action === "finished").length,
+    };
+
+    const data: DashboardData = {
       ok: true,
       time: new Date().toISOString(),
-      jobs: cron.jobs || [],
       agents,
-      processes: (psRaw.stdout || "").trim().split("\n").filter(Boolean),
-      logs: (logRaw.stdout || "").split("\n"),
-    });
-  } catch (e: any) {
-    return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+      teams,
+      jobs,
+      processes,
+      logs,
+      gateway,
+      pipeline,
+      stats,
+    };
+
+    return NextResponse.json(data);
+  } catch (e: unknown) {
+    const message = e instanceof Error ? e.message : "Unknown error";
+    return NextResponse.json(
+      { ok: false, error: message } as Partial<DashboardData>,
+      { status: 500 }
+    );
   }
 }
