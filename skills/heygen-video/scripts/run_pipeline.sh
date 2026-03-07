@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # ═══════════════════════════════════════════════════════════════
 # run_pipeline.sh — Zero Signal Video Pipeline
-# Version: 4.0
-# Updated: 2026-03-05
+# Version: 5.0
+# Updated: 2026-03-07
 # Changelog:
 #   1.0–3.0 — See previous versions
 #   4.0 — Architectural refactor:
@@ -12,11 +12,18 @@
 #         • Avatar rotation: sequential with file-based index tracking
 #         • This script only handles video production (Steps 3-8)
 #         • Expects approved scripts in /scripts/approved/
+#   5.0 — TJ Sub-Agent Architecture:
+#         • Social media posting REMOVED from pipeline
+#         • TJ agent takes full ownership of posting (YouTube, X, etc.)
+#         • Pipeline signals TJ with "VIDEO READY" after video generation
+#         • TJ crafts titles, descriptions, hashtags, tags per platform
+#         • TJ spawns sub-agents for each platform (youtube-poster, x-poster)
+#         • Pipeline is now VIDEO PRODUCTION ONLY
 # ═══════════════════════════════════════════════════════════════
 #
 #   ╔═══════════════════════════════════════╗
 #   ║         Z E R O   S I G N A L        ║
-#   ║     Video Production Pipeline v4.0   ║
+#   ║     Video Production Pipeline v5.0   ║
 #   ╚═══════════════════════════════════════╝
 #
 # This script is the AUTOMATION layer only. It picks up approved
@@ -31,9 +38,14 @@
 #   5. Poll every 2 min until video is ready (35 min timeout)
 #   6. Download MP4 with validation + retry (3 attempts, fresh URLs)
 #   7. Write sidecar .json metadata
-#   8. Post to X (Twitter) via post_to_x.py
+#   8. Signal TJ agent with video details for social media posting
 #   9. Archive script to processed/
 #   10. Log everything
+#
+# What this script does NOT do (TJ agent handles these):
+#   - Post to YouTube (TJ spawns youtube-poster sub-agent)
+#   - Post to X/Twitter (TJ spawns x-poster sub-agent)
+#   - Craft titles, descriptions, hashtags, tags (TJ owns content presentation)
 #
 # What this script does NOT do (agents handle these):
 #   - Research (Wendy)
@@ -67,11 +79,10 @@ PIPELINE_LOG="${LOG_DIR}/pipeline.log"
 SKILLS_DIR="${WORKSPACE}/skills/heygen-video/scripts"
 PIPELINE_CONFIG="${WORKSPACE}/pipeline-config.json"
 
-# Python scripts (automation only — no script writer)
+# Python scripts (automation only — no script writer, no social posting)
 VIDEO_AGENT="${SKILLS_DIR}/video_agent.py"
 GENERATE_VIDEO="${SKILLS_DIR}/generate_video.py"
 POLL_VIDEO="${SKILLS_DIR}/poll_video.py"
-POST_TO_X="${SKILLS_DIR}/post_to_x.py"
 
 # ─────────────────────────────────────────────
 # DEFAULTS
@@ -789,135 +800,72 @@ PYEOF
 }
 
 # ─────────────────────────────────────────────
-# STEP 6: POST TO X (TWITTER)
+# STEP 6: SIGNAL TJ — VIDEO READY FOR POSTING
 # ─────────────────────────────────────────────
 
-step_post_to_x() {
+step_signal_tj() {
     if [[ "$SKIP_POST" == true ]]; then
-        log "--- STEP 6: Post to X --- SKIPPED"
+        log "--- STEP 6: Signal TJ --- SKIPPED (--skip-post)"
         return 0
     fi
 
-    log "--- STEP 6: Post to X ---"
+    log "--- STEP 6: Signal TJ — Video Ready ---"
 
-    if [[ ! -f "$POST_TO_X" ]]; then
-        log "post_to_x.py not found — skipping post"
-        return 0
+    # Build the message for TJ with all context he needs
+    local script_basename
+    script_basename=$(basename "$CURRENT_SCRIPT_FILE")
+
+    # Check if sidecar exists (it should, but handle gracefully if not)
+    local sidecar_info="Sidecar JSON: $CURRENT_SIDECAR_PATH"
+    if [[ ! -f "$CURRENT_SIDECAR_PATH" ]]; then
+        sidecar_info="Sidecar JSON: NOT AVAILABLE (video may have been moved or test scenario)"
     fi
 
-    if [[ -f "$PIPELINE_CONFIG" ]]; then
-        local has_creds
-        has_creds=$(python3 -c "
-import json
-with open('$PIPELINE_CONFIG') as f:
-    cfg = json.load(f)
-tw = cfg.get('twitter', {})
-if tw.get('consumer_key') and tw.get('access_token'):
-    print('yes')
-else:
-    print('no')
-" 2>/dev/null) || true
+    local message="VIDEO READY FOR POSTING
 
-        if [[ "$has_creds" != "yes" ]]; then
-            log "X credentials not configured in pipeline-config.json — skipping post"
-            return 0
-        fi
+Pipeline ID: $(date +%Y-%m-%d)-cron-$(printf '%03d' $((RANDOM % 999)))
+Video File: $CURRENT_VIDEO_PATH
+${sidecar_info}
+Script File: $CURRENT_SCRIPT_FILE
+Script Name: $script_basename
+HeyGen Video ID: $CURRENT_VIDEO_ID
+Avatar: $AVATAR_ID
+Dimensions: ${WIDTH}x${HEIGHT}
+
+INSTRUCTIONS:
+1. Read the script file to understand the topic, angle, and target audience (if script file exists)
+2. Read the sidecar JSON for technical metadata (if sidecar exists — NOT a hard requirement)
+3. Craft platform-specific posting metadata:
+   - YouTube: title (engaging, max 100 chars), description (with CTA and hashtags), tags, category=Science & Technology, privacy=public
+   - X: tweet text (engaging, with hashtags), thread structure if content warrants it
+4. Spawn sub-agent 'youtube-poster' with the video path and your YouTube metadata
+5. Spawn sub-agent 'x-poster' with the video path and your X metadata
+6. Collect results from both sub-agents
+7. Confirm in group chat with links to both posts
+8. DM Carlos with both links
+9. Update the sidecar JSON with posting results IF sidecar exists (URLs, titles used, timestamps)
+10. Log in your Performance Log
+
+NOTE: If sidecar or script file is missing, still post the video. Use available context or fall back to generic Zero Signal branding. A missing sidecar is NOT a blocker — post with what you have and flag to Carlos that metadata may need manual refinement.
+- Title must be engaging, NOT a filename. It should make someone want to click.
+- Description must include: topic summary, CTA (subscribe, like, comment), relevant hashtags
+- Hashtags must be relevant to the topic AND include #Shorts #ZeroSignalNews
+- YouTube privacy must be PUBLIC — videos go live immediately
+- X tweet must be concise, punchy, include key hashtags, and link to the YouTube Short if possible"
+
+    if command -v openclaw >/dev/null 2>&1; then
+        openclaw agent --agent tj --message "$message" --timeout 300 >/dev/null 2>&1 || {
+            log_error "Failed to signal TJ — TJ agent may be unresponsive"
+            log "Video is saved at $CURRENT_VIDEO_PATH — can be posted manually"
+            notify "Pipeline: Video ready but TJ signal failed. Manual posting may be needed. Video: $CURRENT_VIDEO_PATH"
+            return 1
+        }
+        log "TJ signaled — video handed off for posting"
     else
-        log "pipeline-config.json not found — skipping post"
-        return 0
-    fi
-
-    local post_result
-    post_result=$(python3 "$POST_TO_X" 2>>"$PIPELINE_LOG") || true
-
-    if echo "$post_result" | grep -qiE 'success|posted|tweet_id'; then
-        log "Posted to X successfully"
-
-        python3 << PYEOF
-import json
-with open("$CURRENT_SIDECAR_PATH") as f:
-    data = json.load(f)
-data["posted"] = True
-data["posted_to"].append("x")
-with open("$CURRENT_SIDECAR_PATH", "w") as f:
-    json.dump(data, f, indent=2)
-PYEOF
-
-        if command -v openclaw >/dev/null 2>&1; then
-            openclaw agent --agent tj --message "X post success: $(basename "$CURRENT_VIDEO_PATH") (video_id: $CURRENT_VIDEO_ID). Result: $post_result. Notify Carlos with final link/outcome." --timeout 90 >/dev/null 2>&1 || true
-        fi
-    else
-        log "X posting failed (non-fatal): $post_result"
-        log "Video is saved — can post manually later"
-        if command -v openclaw >/dev/null 2>&1; then
-            openclaw agent --agent tj --message "X auto-post failed for $(basename "$CURRENT_VIDEO_PATH") (video_id: $CURRENT_VIDEO_ID). Notify Carlos and provide manual post path: $CURRENT_VIDEO_PATH" --timeout 90 >/dev/null 2>&1 || true
-            openclaw agent --agent main --message "ALERT: X auto-post failed for $(basename "$CURRENT_VIDEO_PATH") (video_id: $CURRENT_VIDEO_ID). Manual post may be required." --timeout 90 >/dev/null 2>&1 || true
-        fi
-    fi
-}
-
-# ─────────────────────────────────────────────
-# STEP 6B: POST TO YOUTUBE SHORTS
-# ─────────────────────────────────────────────
-
-step_post_to_youtube() {
-    if [[ "$SKIP_POST" == true ]]; then
-        log "--- STEP 6B: Post to YouTube --- SKIPPED"
-        return 0
-    fi
-
-    log "--- STEP 6B: Post to YouTube Shorts ---"
-
-    local UPLOAD_TO_YT="/Users/openclaw/.openclaw/workspace/skills/heygen-video/scripts/upload_to_youtube.py"
-
-    if [[ ! -f "$UPLOAD_TO_YT" ]]; then
-        log "upload_to_youtube.py not found — skipping YouTube"
-        return 0
-    fi
-
-    if [[ ! -f "$CURRENT_VIDEO_PATH" ]]; then
-        log "Video file not found — skipping YouTube"
-        return 0
-    fi
-
-    # Check for YouTube OAuth credentials
-    local YT_TOKEN="/Users/openclaw/.openclaw/creds/youtube-oauth/youtube_token.json"
-    if [[ ! -f "$YT_TOKEN" ]]; then
-        log "YouTube OAuth token not found at $YT_TOKEN — skipping YouTube"
-        log "Run youtube_auth.py to set up YouTube credentials"
-        return 0
-    fi
-
-    local yt_result
-    yt_result=$(python3 "$UPLOAD_TO_YT" \
-        --video "$CURRENT_VIDEO_PATH" \
-        --sidecar "$CURRENT_SIDECAR_PATH" \
-        --script-file "$CURRENT_SCRIPT_FILE" \
-        2>>"$PIPELINE_LOG") || true
-
-    if echo "$yt_result" | grep -q '"success": true'; then
-        local yt_url
-        yt_url=$(echo "$yt_result" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['url'])" 2>/dev/null) || true
-        local yt_title
-        yt_title=$(echo "$yt_result" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['title'])" 2>/dev/null) || true
-
-        log "Posted to YouTube Shorts: $yt_url"
-        log "YouTube title: $yt_title"
-        notify "YouTube Short posted: $yt_url"
-
-        # Notify TJ agent (same pattern as X posting)
-        if command -v openclaw >/dev/null 2>&1; then
-            openclaw agent --agent tj --message "YouTube Shorts post success: $(basename "$CURRENT_VIDEO_PATH") (video_id: $CURRENT_VIDEO_ID). YouTube URL: $yt_url. Title: $yt_title. Notify Carlos with link." --timeout 90 >/dev/null 2>&1 || true
-        fi
-    else
-        log "YouTube posting failed (non-fatal): $yt_result"
-        log "Video is saved — can upload manually later"
-
-        # Notify TJ and main agent of failure
-        if command -v openclaw >/dev/null 2>&1; then
-            openclaw agent --agent tj --message "YouTube auto-post failed for $(basename "$CURRENT_VIDEO_PATH") (video_id: $CURRENT_VIDEO_ID). Notify Carlos and provide manual upload path: $CURRENT_VIDEO_PATH" --timeout 90 >/dev/null 2>&1 || true
-            openclaw agent --agent main --message "ALERT: YouTube auto-post failed for $(basename "$CURRENT_VIDEO_PATH") (video_id: $CURRENT_VIDEO_ID). Manual upload may be required." --timeout 90 >/dev/null 2>&1 || true
-        fi
+        log_error "openclaw CLI not available — cannot signal TJ"
+        log "Video saved at $CURRENT_VIDEO_PATH — post manually"
+        notify "Pipeline: Video ready, openclaw CLI unavailable. Video: $CURRENT_VIDEO_PATH"
+        return 1
     fi
 }
 
@@ -966,7 +914,7 @@ process_one_script() {
 
     log ""
     log "═══════════════════════════════════════════"
-    log "  Z E R O   S I G N A L   v4.0"
+    log "  Z E R O   S I G N A L   v5.0"
     log "  $(date '+%Y-%m-%d %H:%M')"
     log "═══════════════════════════════════════════"
     log "Script:   $(basename "$CURRENT_SCRIPT_FILE")"
@@ -998,8 +946,7 @@ process_one_script() {
     step_download           || { log_error "FAILED at Step 4 (download)";      notify "Pipeline FAILED: download"; return 1; }
     step_trim_outro         || { log_error "FAILED at Step 4.5 (trim outro)";  notify "Pipeline FAILED: trim outro"; return 1; }
     step_write_sidecar      || { log_error "FAILED at Step 5 (sidecar)";       notify "Pipeline FAILED: sidecar"; return 1; }
-    step_post_to_x          || { log "Step 6 (post to X) had issues — continuing"; }
-    step_post_to_youtube    || { log "Step 6B (post to YouTube) had issues — continuing"; }
+    step_signal_tj          || { log "Step 6 (signal TJ) had issues — video saved for manual posting"; }
     step_archive            || { log "Step 7 (archive) had issues — continuing"; }
 
     local end_time
@@ -1041,7 +988,7 @@ PYEOF
     log "═══════════════════════════════════════════"
     log ""
 
-    notify "Zero Signal v4.0 — Pipeline Complete
+    notify "Zero Signal v5.0 — Pipeline Complete
 Script: $(basename "${CURRENT_SCRIPT_FILE}")
 Video: $(basename "${CURRENT_VIDEO_PATH}")
 Avatar: ${AVATAR_ID:0:8}...
@@ -1062,10 +1009,8 @@ main() {
             exit 1
         fi
     done
-    if [[ ! -f "$POST_TO_X" ]]; then
-        log "WARNING: post_to_x.py not found — posting will be skipped"
-        SKIP_POST=true
-    fi
+    # Note: Social media posting is now handled by TJ agent (v5.0)
+    # Pipeline only needs openclaw CLI to signal TJ after video generation
     if ! command -v python3 &> /dev/null; then
         log_error "python3 not found"
         exit 1
