@@ -1,9 +1,9 @@
 {
   "workflow": "zero-signal-news",
-  "run_id": "20260306_193153",
-  "stage": "video_pipeline",
-  "state": "running",
-  "note": "HeyGen/X pipeline started",
-  "log_file": "/Users/openclaw/.openclaw/workspace/zero-signal-news/logs/zero-signal-news_20260306_193153.log",
-  "updated_at": "2026-03-06T19:47:20-05:00"
+  "run_id": "20260307_080019",
+  "stage": "complete",
+  "state": "completed",
+  "note": "Pipeline 2026-03-07-cron-002 completed successfully",
+  "log_file": "/Users/openclaw/.openclaw/workspace/zero-signal-news/logs/zero-signal-news_20260307_080019.log",
+  "updated_at": "2026-03-07T09:50:33-05:00"
 }

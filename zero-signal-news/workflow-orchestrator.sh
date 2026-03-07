@@ -16,6 +16,14 @@ LOG_FILE="$LOG_DIR/zero-signal-news_${TIMESTAMP}.log"
 
 mkdir -p "$LOG_DIR" "$SCRIPTS_PENDING" "$SCRIPTS_APPROVED" "$WORKFLOW_DIR/lib"
 
+log() {
+  echo "[$(date -Iseconds)] $1" | tee -a "$LOG_FILE"
+}
+
+# Clean up stale .processing files (older than 2 hours) before each run
+find "$SCRIPTS_APPROVED" -name "*.processing" -type f -mmin +120 -exec sh -c 'mv "$1" "${1%.processing}"' _ {} \; 2>/dev/null || true
+log "Cleaned stale processing locks"
+
 # Generate Pipeline ID based on trigger source
 PIPELINE_SOURCE="${PIPELINE_SOURCE:-cron}"
 if [[ -f "$PIPELINE_ID_GEN" ]]; then
@@ -23,10 +31,6 @@ if [[ -f "$PIPELINE_ID_GEN" ]]; then
 else
     PIPELINE_ID="${TIMESTAMP}-${PIPELINE_SOURCE}"
 fi
-
-log() {
-  echo "[$(date -Iseconds)] $1" | tee -a "$LOG_FILE"
-}
 
 write_status() {
   local stage="$1"
@@ -104,9 +108,15 @@ run_agent_stage() {
   local agent_id="$1"
   local message="$2"
   local retries_done=0
+  local handoff_to="$3"
 
   # Prepend Pipeline ID context to agent message
   local full_message="Pipeline ID: $PIPELINE_ID | Source: $PIPELINE_SOURCE | Entry: $ENTRY_POINT
+HANDOFF PROTOCOL:
+- Acknowledge receipt within 5 minutes via Telegram group chat
+- Use structured handoff format with Pipeline ID
+- If you cannot proceed, immediately flag failure (don't hang silently)
+- Pass to: $handoff_to
 
 $message"
 
@@ -226,14 +236,14 @@ if [ "$SKIP_AGENTS" = false ]; then
 
   # Stage 1: Wendy
   if [ "$ENTRY_NUM" -le 1 ]; then
-    run_agent_stage "wendy" "Zero Signal News Stage 1 (Research): produce top 5 stories and handoff top 3 to Elizabeth now. ENFORCE COVERAGE MIX RULE: top 3 must include exactly one AI/Tech story, one Markets/Business story, and one Politics/Geopolitics/Policy story (when credible candidates exist). If one lane has no credible candidate, explicitly note the gap and substitute the strongest remaining lane once. Continue workflow to the next owner unless explicitly told to stop."
+    run_agent_stage "wendy" "Zero Signal News Stage 1 (Research): produce top 5 stories and handoff top 3 to Elizabeth now. ENFORCE COVERAGE MIX RULE: top 3 must include exactly one AI/Tech story, one Markets/Business story, and one Politics/Geopolitics/Policy story (when credible candidates exist). If one lane has no credible candidate, explicitly note the gap and substitute the strongest remaining lane once. Continue workflow to the next owner unless explicitly told to stop." "Elizabeth"
   else
     log "Skipping Wendy due to entry point: $ENTRY_POINT"
   fi
 
   # Stage 2: Elizabeth
   if [ "$ENTRY_NUM" -le 2 ]; then
-    run_agent_stage "elizabeth" "Zero Signal News Stage 2 (Writing): write 3 scripts with a hard max of 500 words each as .txt files into /Users/openclaw/.openclaw/workspace/scripts/pending and handoff to Lay. Continue workflow to the next owner unless explicitly told to stop."
+    run_agent_stage "elizabeth" "Zero Signal News Stage 2 (Writing): write 3 scripts with a hard max of 500 words each as .txt files into /Users/openclaw/.openclaw/workspace/scripts/pending and handoff to Lay. Continue workflow to the next owner unless explicitly told to stop." "Lay"
     wait_for_files "$SCRIPTS_PENDING" "scripts" 180 "pending scripts"
   else
     log "Skipping Elizabeth due to entry point: $ENTRY_POINT"
@@ -241,7 +251,7 @@ if [ "$SKIP_AGENTS" = false ]; then
 
   # Stage 3: Lay
   if [ "$ENTRY_NUM" -le 3 ]; then
-    run_agent_stage "lay" "Zero Signal News Stage 3 (Marketing QA): Use exec to list files in /Users/openclaw/.openclaw/workspace/scripts/pending. Review each script. For approved scripts, use exec to copy/move them to /Users/openclaw/.openclaw/workspace/scripts/approved (you must physically execute the file operation). Then handoff to TJ. Continue workflow to the next owner unless explicitly told to stop."
+    run_agent_stage "lay" "Zero Signal News Stage 3 (Marketing QA): Use exec to list files in /Users/openclaw/.openclaw/workspace/scripts/pending. Review each script. For approved scripts, use exec to MOVE (not copy) them to /Users/openclaw/.openclaw/workspace/scripts/approved. CRITICAL: Remove .processing extension if present. Then handoff to TJ. Continue workflow to the next owner unless explicitly told to stop." "TJ"
     wait_for_files "$SCRIPTS_APPROVED" "approved" 180 "approved scripts"
   else
     log "Skipping Lay due to entry point: $ENTRY_POINT"
@@ -249,7 +259,7 @@ if [ "$SKIP_AGENTS" = false ]; then
 
   # Stage 4: TJ
   if [ "$ENTRY_NUM" -le 4 ]; then
-    run_agent_stage "tj" "Zero Signal News Stage 4 (Compliance): perform final compliance check on approved scripts and mark ready for video pipeline run now. Continue workflow to pipeline unless explicitly told to stop."
+    run_agent_stage "tj" "Zero Signal News Stage 4 (Compliance): perform final compliance check on approved scripts and mark ready for video pipeline run now. Continue workflow to pipeline unless explicitly told to stop." "Video Pipeline"
   else
     log "Skipping TJ due to entry point: $ENTRY_POINT"
   fi

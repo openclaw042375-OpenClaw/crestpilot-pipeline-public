@@ -6,12 +6,13 @@ import sys
 import os
 from pathlib import Path
 
-def download_video(url, output_path, max_retries=3):
+def download_video(url, output_path, max_retries=5):
     """Download video with retry logic and MP4 validation."""
     for attempt in range(1, max_retries + 1):
         try:
             print(f"Downloading (attempt {attempt}/{max_retries})...")
-            response = requests.get(url, stream=True, timeout=120)
+            # Increased timeout for large files and slow CDN
+            response = requests.get(url, stream=True, timeout=300)
             response.raise_for_status()
             
             with open(output_path, 'wb') as f:
@@ -34,6 +35,19 @@ def download_video(url, output_path, max_retries=3):
         except Exception as e:
             print(f"✗ Attempt {attempt} failed: {e}")
             if attempt == max_retries:
+                # Last resort: try wget/curl as fallback
+                print("Attempting fallback download with curl...")
+                import subprocess
+                try:
+                    result = subprocess.run(
+                        ['curl', '-L', '-o', str(output_path), '--max-time', '600', url],
+                        capture_output=True, text=True, timeout=610
+                    )
+                    if result.returncode == 0 and os.path.getsize(output_path) > 1000:
+                        print(f"✓ Fallback download successful: {output_path}")
+                        return True
+                except Exception as curl_err:
+                    print(f"Fallback also failed: {curl_err}")
                 raise
     
     return False
@@ -44,6 +58,7 @@ def main():
     parser.add_argument('--output-dir', default='.')
     parser.add_argument('--filename', required=True)
     parser.add_argument('--url', help='Direct video URL (optional, fetches from API if omitted)')
+    parser.add_argument('--max-retries', type=int, default=5, help='Max retry attempts (default: 5)')
     args = parser.parse_args()
     
     output_path = Path(args.output_dir) / args.filename
