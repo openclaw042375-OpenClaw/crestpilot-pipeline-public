@@ -1,0 +1,62 @@
+[2026-03-06T01:59:07-05:00] === Zero Signal News Workflow Started ===
+[2026-03-06T01:59:07-05:00] Dry Run: false | Verbose: false | All: false | Skip Agents: false
+[2026-03-06T01:59:07-05:00] Approved scripts already present; skipping upstream agent stages.
+[2026-03-06T01:59:07-05:00] Triggering video production pipeline...
+[2026-03-06 01:59:08] Config loaded:
+[2026-03-06 01:59:08]   API keys: openclaw.json
+[2026-03-06 01:59:08]   HeyGen config: pipeline-config.json
+[2026-03-06 01:59:08]   Avatars: 5
+[2026-03-06 01:59:08]   Voice: 0f9d28d96367499192de60df46eec019
+[2026-03-06 01:59:08]   Dimensions: 720x1280
+[2026-03-06 01:59:08]   Poll: every 120s, timeout 2100s
+[2026-03-06 01:59:08] Preflight passed
+[2026-03-06 01:59:08] Processing 1: script_3_eu_whatsapp_open_access_20260305.txt
+[2026-03-06 01:59:08] Avatar rotation: index 3 of 5 → c47c01c77a19...
+[2026-03-06 01:59:08] 
+[2026-03-06 01:59:08] ═══════════════════════════════════════════
+[2026-03-06 01:59:08]   Z E R O   S I G N A L   v4.0
+[2026-03-06 01:59:08]   2026-03-06 01:59
+[2026-03-06 01:59:08] ═══════════════════════════════════════════
+[2026-03-06 01:59:08] Script:   script_3_eu_whatsapp_open_access_20260305.txt
+[2026-03-06 01:59:08] Avatar:   c47c01c77a19472ea241e0c50ea1b4b2 (rotation)
+[2026-03-06 01:59:08] Voice:    0f9d28d96367499192de60df46eec019
+[2026-03-06 01:59:08] Size:     720x1280
+[2026-03-06 01:59:08] 
+[2026-03-06 01:59:08] --- Extracting script text ---
+[2026-03-06 01:59:08] Script text: 122 words
+[2026-03-06 01:59:08] Estimated duration: 67s (base 51s + 16s buffer)
+[2026-03-06 01:59:08] --- STEP 1: Lock Script ---
+[2026-03-06 01:59:08] Locked: script_3_eu_whatsapp_open_access_20260305.txt → .processing
+[2026-03-06 01:59:08] --- STEP 2: Submit to HeyGen (Video Agent with B-roll) ---
+[2026-03-06 01:59:08] Avatar: c47c01c77a19472ea241e0c50ea1b4b2 | Voice: 0f9d28d96367499192de60df46eec019 | 720x1280 | Duration: 67s
+[2026-03-06 01:59:11] Submitted! video_id: 8ff7ec9dd7d84d31a5ab9cef2f6eb8eb
+[2026-03-06 01:59:11] --- STEP 3: Poll for Completion ---
+[2026-03-06 01:59:11] Checking every 120s (timeout: 2100s / ~35min)
+[2026-03-06 02:14:16] Still rendering... (120s elapsed, ~33min remaining)
+[2026-03-06 02:18:51] Video ready! URL obtained (552 chars)
+[2026-03-06 02:18:51] --- STEP 4: Download Video ---
+[02:18:51] Attempt 1/3
+[02:18:51] Downloading (552 char URL)...
+[02:18:54] Valid MP4: 146.8MB
+[2026-03-06 02:18:54] Downloaded: video_20260306_021851_8ff7ec9d.mp4 (160M) — validated as MP4
+[2026-03-06 02:18:54] --- STEP 5: Write Sidecar ---
+[2026-03-06 02:18:54] Sidecar: video_20260306_021851_8ff7ec9d.json
+[2026-03-06 02:18:54] --- STEP 6: Post to X ---
+[2026-03-06 02:19:29] Posted to X successfully
+[2026-03-06 02:19:29] --- STEP 7: Archive Script ---
+[2026-03-06 02:19:29] Archived: script_3_eu_whatsapp_open_access_20260305.txt.processing → processed/script_3_eu_whatsapp_open_access_20260305.txt.done
+[2026-03-06 02:19:29] 
+[2026-03-06 02:19:29] ═══════════════════════════════════════════
+[2026-03-06 02:19:29]   Z E R O   S I G N A L   — COMPLETE
+[2026-03-06 02:19:29] ═══════════════════════════════════════════
+[2026-03-06 02:19:29]   Script:   script_3_eu_whatsapp_open_access_20260305.txt
+[2026-03-06 02:19:29]   Video:    video_20260306_021851_8ff7ec9d.mp4
+[2026-03-06 02:19:29]   Video ID: 8ff7ec9dd7d84d31a5ab9cef2f6eb8eb
+[2026-03-06 02:19:29]   Avatar:   c47c01c77a19472ea241e0c50ea1b4b2
+[2026-03-06 02:19:29]   Duration: 20m 21s
+[2026-03-06 02:19:29] ═══════════════════════════════════════════
+[2026-03-06 02:19:29] 
+[2026-03-06 02:19:29] Processed 1 scripts
+/Users/openclaw/.openclaw/workspace/skills/heygen-video/scripts/run_pipeline.sh: line 889: unexpected EOF while looking for matching `"'
+[2026-03-06T02:19:29-05:00] === Zero Signal News Workflow Complete ===
+[2026-03-06T02:19:29-05:00] Full logs: /Users/openclaw/.openclaw/workspace/zero-signal-news/logs/zero-signal-news_20260306_015907.log

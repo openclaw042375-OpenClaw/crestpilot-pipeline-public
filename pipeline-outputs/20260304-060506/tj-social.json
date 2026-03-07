@@ -1,0 +1,39 @@
+{
+  "posts": [
+    {
+      "topic": "Turn Notes into a Podcast in 1 Click (NotebookLM Audio Overviews)",
+      "caption": "Your messy notes \u2192 a legit 2-host podcast in ~60 seconds. I dropped random notes into NotebookLM and got a surprisingly natural audio overview. Use this for study recaps, team briefs, or content ideation. What would you turn into a podcast first? Reply + save this.",
+      "hashtags": [
+        "#NotebookLM",
+        "#AITools",
+        "#ContentCreation",
+        "#ProductivityHacks"
+      ],
+      "full_post": "Your messy notes \u2192 a legit 2-host podcast in ~60 seconds. I dropped random notes into NotebookLM and got a surprisingly natural audio overview. Use this for study recaps, team briefs, or content ideation. What would you turn into a podcast first? Reply + save this. #NotebookLM #AITools #ContentCreation #ProductivityHacks"
+    },
+    {
+      "topic": "Text-to-Video Ads with AI (Sora + New Gen Video Models)",
+      "caption": "Can one sentence replace a full ad shoot? I tested text-to-video with Sora + next-gen models and compared outputs side-by-side. The speed is wild\u2014but so are the tradeoffs. Would you run paid ads with this today? Drop yes/no and why, then share with a marketer.",
+      "hashtags": [
+        "#Sora",
+        "#VideoMarketing",
+        "#GenerativeAI",
+        "#DigitalAds",
+        "#AIMarketing"
+      ],
+      "full_post": "Can one sentence replace a full ad shoot? I tested text-to-video with Sora + next-gen models and compared outputs side-by-side. The speed is wild\u2014but so are the tradeoffs. Would you run paid ads with this today? Drop yes/no and why, then share with a marketer. #Sora #VideoMarketing #GenerativeAI #DigitalAds #AIMarketing"
+    },
+    {
+      "topic": "AI That Can Use a Computer for You (Agentic 'Computer Use')",
+      "caption": "I gave an AI my most boring admin workflow\u2014and it did the clicks for me. This is \u201ccomputer use\u201d in action: navigating tools, filling fields, and completing tasks from plain-English instructions. What repetitive task would you automate first? Reply + repost for your ops team.",
+      "hashtags": [
+        "#AIagents",
+        "#Automation",
+        "#FutureOfWork",
+        "#Ops",
+        "#AITools"
+      ],
+      "full_post": "I gave an AI my most boring admin workflow\u2014and it did the clicks for me. This is \u201ccomputer use\u201d in action: navigating tools, filling fields, and completing tasks from plain-English instructions. What repetitive task would you automate first? Reply + repost for your ops team. #AIagents #Automation #FutureOfWork #Ops #AITools"
+    }
+  ]
+}

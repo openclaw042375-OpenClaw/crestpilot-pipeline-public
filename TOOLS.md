@@ -1,0 +1,1 @@
+## Firecrawl\n\nCLI: npx firecrawl-cli@latest scrape https://example.com\n\nNode SDK:\n```js\nconst FirecrawlApp = require('@mendable/firecrawl-js');\nconst app = new FirecrawlApp({ apiKey: process.env.FIRECRAWL_API_KEY });\n```\n\nAPI key → ~/.openclaw/creds/firecrawl/api_key.txt → export FIRECRAWL_API_KEY=$(cat ~/.openclaw/creds/firecrawl/api_key.txt)

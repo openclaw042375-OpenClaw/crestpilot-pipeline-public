@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-05T17:47:02.988938",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": "5 AI Tools Every Solopreneur Must Have | by Raj - Startup Stash",
+  "word_count": 162,
+  "char_count": 962,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_174702.txt"
+}

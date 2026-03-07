@@ -1,0 +1,39 @@
+{
+  "general_news": [
+    "https://www.reuters.com/rssFeed/worldNews",
+    "https://feeds.a.dj.com/rss/RSSWorldNews.xml",
+    "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+    "https://www.aljazeera.com/xml/rss/all.xml",
+    "http://feeds.bbci.co.uk/news/world/middle_east/rss.xml"
+  ],
+  "geopolitics": [
+    "https://www.aljazeera.com/xml/rss/all.xml",
+    "http://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+    "https://www.defenseone.com/rss/all/"
+  ],
+  "tech_news": [
+    "https://techcrunch.com/feed/",
+    "https://www.theverge.com/rss/index.xml",
+    "https://www.wired.com/feed/rss",
+    "https://arstechnica.com/feed/"
+  ],
+  "ai_news": [
+    "https://www.anthropic.com/news/rss.xml",
+    "https://openai.com/blog/rss.xml",
+    "https://blogs.nvidia.com/feed/",
+    "https://ai.googleblog.com/feeds/posts/default"
+  ],
+  "business": [
+    "https://feeds.bloomberg.com/markets/news.rss",
+    "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+    "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"
+  ],
+  "official_sources": [
+    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&CIK=&type=8-K&company=&dateb=&owner=include&start=0&count=40&output=atom",
+    "https://www.justice.gov/news/rss",
+    "https://www.whitehouse.gov/feed/"
+  ],
+  "removed_dead_links": [
+    "REMOVED: https://artificialintelligenceact.eu/timeline/ (404 Not Found)"
+  ]
+}

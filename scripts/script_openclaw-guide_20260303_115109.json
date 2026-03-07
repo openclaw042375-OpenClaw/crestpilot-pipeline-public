@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-03T11:51:09.178655",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": "top 5 productivity mistakes remote teams make",
+  "word_count": 166,
+  "char_count": 977,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260303_115109.txt"
+}

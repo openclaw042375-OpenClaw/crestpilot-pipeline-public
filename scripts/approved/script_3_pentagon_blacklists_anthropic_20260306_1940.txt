@@ -1,0 +1,9 @@
+Hook: What was a policy dispute is reportedly now an official ban. Reports indicate the Pentagon has made its move.
+
+In a major escalation, reports indicate the Pentagon has blacklisted AI lab Anthropic, labeling it a supply chain risk effective immediately. This follows weeks of public conflict over the company’s governance and AI safety policies related to military use.
+
+This is a landmark moment. For the first time, a major government body has enforced a commercial penalty on a leading AI developer not for technical failure, but for a stated policy position. It proves that in frontier AI, governance is no longer a theoretical debate—it’s an enforceable procurement reality.
+
+For any company building or buying AI, the lesson is clear: your vendor’s policy and ethical stance is now a direct business risk. A model can be best-in-class, but if its provider can be blacklisted overnight, relying on it for critical operations is a massive gamble.
+
+CTA: Follow for our live coverage as we track the fallout from this decision.

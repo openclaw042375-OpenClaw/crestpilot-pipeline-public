@@ -1,0 +1,37 @@
+{
+  "posts": [
+    {
+      "topic": "MCP Is Becoming the 'USB-C' for AI Tools",
+      "caption": "If your AI stack feels like spaghetti, MCP could be the USB-C moment for AI tools. One standard can replace brittle automations and simplify handoffs fast. We break it down in 60s. Would you adopt MCP? Reply \"MCP\" and share with your team.",
+      "hashtags": [
+        "AI",
+        "MCP",
+        "Automation",
+        "AITools"
+      ],
+      "full_post": "If your AI stack feels like spaghetti, MCP could be the USB-C moment for AI tools. One standard can replace brittle automations and simplify handoffs fast. We break it down in 60s. Would you adopt MCP? Reply \"MCP\" and share with your team. #AI #MCP #Automation #AITools"
+    },
+    {
+      "topic": "NotebookLM Audio Overviews = Instant Podcast From Your Notes",
+      "caption": "Notes are a mess? Turn them into a mini podcast before your coffee gets cold. This NotebookLM workflow shows the 3 steps to go from scattered docs to clear audio overviews in minutes. Want the exact setup? Comment \"AUDIO\" and save this post.",
+      "hashtags": [
+        "NotebookLM",
+        "Productivity",
+        "Learning",
+        "AIWorkflow"
+      ],
+      "full_post": "Notes are a mess? Turn them into a mini podcast before your coffee gets cold. This NotebookLM workflow shows the 3 steps to go from scattered docs to clear audio overviews in minutes. Want the exact setup? Comment \"AUDIO\" and save this post. #NotebookLM #Productivity #Learning #AIWorkflow"
+    },
+    {
+      "topic": "ChatGPT Search vs Traditional Google Workflow",
+      "caption": "Still opening 20 tabs for one question? Use this 4-step ChatGPT Search workflow to move faster without losing accuracy. Less tab chaos, better synthesis. Google-first or AI-first right now? Drop your take and repost for the debate.",
+      "hashtags": [
+        "ChatGPT",
+        "Search",
+        "Google",
+        "Research"
+      ],
+      "full_post": "Still opening 20 tabs for one question? Use this 4-step ChatGPT Search workflow to move faster without losing accuracy. Less tab chaos, better synthesis. Google-first or AI-first right now? Drop your take and repost for the debate. #ChatGPT #Search #Google #Research"
+    }
+  ]
+}

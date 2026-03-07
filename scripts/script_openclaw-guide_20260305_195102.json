@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-05T19:51:02.010790",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": "Pentagon Formally Labels Anthropic Supply-Chain Risk, Escalating Conflict",
+  "word_count": 159,
+  "char_count": 920,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_195102.txt"
+}

@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-05T19:47:16.424683",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": "Best Top 10 AI Tools for Solopreneurs 2025: Game-Changers",
+  "word_count": 175,
+  "char_count": 1005,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_194716.txt"
+}

@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-03T17:10:57.625240",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": "What are the alternatives?",
+  "word_count": 148,
+  "char_count": 863,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260303_171057.txt"
+}

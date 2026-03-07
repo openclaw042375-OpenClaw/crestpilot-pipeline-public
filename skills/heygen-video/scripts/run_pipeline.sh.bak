@@ -1,0 +1,597 @@
+#!/usr/bin/env bash
+# ═══════════════════════════════════════════════════════════════
+# run_pipeline.sh — Zero Signal Unified Pipeline
+# ═══════════════════════════════════════════════════════════════
+#
+# Location: /Users/openclaw/.openclaw/workspace/skills/heygen-video/scripts/run_pipeline.sh
+#
+# ONE script. ONE cron job. Does everything:
+#   1. Generate UGC script via Claude Sonnet 4.5 (OpenRouter)
+#   2. Submit to HeyGen with hardcoded avatar/voice
+#   3. Poll every 2 min until video is ready (35 min timeout)
+#   4. Download MP4 to video_library/
+#   5. Write sidecar .json metadata
+#   6. Post to X (Twitter) via post_to_x.py
+#   7. Archive script to processed/
+#   8. Log everything
+#
+# Usage:
+#   bash run_pipeline.sh                         # full pipeline, default product
+#   bash run_pipeline.sh --product ugc-services  # different product
+#   bash run_pipeline.sh --topic "custom topic"  # custom topic
+#   bash run_pipeline.sh --skip-post             # skip X posting
+#   bash run_pipeline.sh --dry-run               # preview only, no API calls
+#
+# Cron (3x daily):
+#   0 8 * * *  bash /Users/openclaw/.openclaw/workspace/skills/heygen-video/scripts/run_pipeline.sh >> /Users/openclaw/.openclaw/workspace/logs/pipeline.log 2>&1
+#   0 13 * * * bash /Users/openclaw/.openclaw/workspace/skills/heygen-video/scripts/run_pipeline.sh >> /Users/openclaw/.openclaw/workspace/logs/pipeline.log 2>&1
+#   0 18 * * * bash /Users/openclaw/.openclaw/workspace/skills/heygen-video/scripts/run_pipeline.sh >> /Users/openclaw/.openclaw/workspace/logs/pipeline.log 2>&1
+#
+# ═══════════════════════════════════════════════════════════════
+
+set -euo pipefail
+
+# ─────────────────────────────────────────────
+# PATHS — macOS OpenClaw (absolute, no guessing)
+# ─────────────────────────────────────────────
+
+OPENCLAW_ROOT="/Users/openclaw/.openclaw"
+WORKSPACE="${OPENCLAW_ROOT}/workspace"
+SCRIPTS_DIR="${WORKSPACE}/scripts"
+PROCESSED_DIR="${SCRIPTS_DIR}/processed"
+VIDEO_DIR="${WORKSPACE}/video_library"
+LOG_DIR="${WORKSPACE}/logs"
+PIPELINE_LOG="${LOG_DIR}/pipeline.log"
+SKILLS_DIR="${WORKSPACE}/skills/heygen-video/scripts"
+CONFIG_FILE="${WORKSPACE}/pipeline-config.json"
+
+# Python scripts
+SCRIPT_WRITER="${SKILLS_DIR}/run_script_writer.py"
+GENERATE_VIDEO="${SKILLS_DIR}/generate_video.py"
+POLL_VIDEO="${SKILLS_DIR}/poll_video.py"
+POST_TO_X="${SKILLS_DIR}/post_to_x.py"
+
+# ─────────────────────────────────────────────
+# HEYGEN CONFIG — hardcoded from handoff
+# ─────────────────────────────────────────────
+
+AVATAR_ID="5741f9010906413984ffe6d44e7c1987"
+VOICE_ID="f755b524eef344b6b8fae809d98b5400"
+WIDTH=720
+HEIGHT=1280
+
+# Poll settings
+POLL_INTERVAL=120     # 2 minutes
+POLL_TIMEOUT=2100     # 35 minutes
+
+# ─────────────────────────────────────────────
+# DEFAULTS
+# ─────────────────────────────────────────────
+
+PRODUCT="openclaw-guide"
+TOPIC=""
+SKIP_POST=false
+DRY_RUN=false
+
+# ─────────────────────────────────────────────
+# PARSE ARGS
+# ─────────────────────────────────────────────
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --product)   PRODUCT="$2"; shift 2 ;;
+        --topic)     TOPIC="$2"; shift 2 ;;
+        --skip-post) SKIP_POST=true; shift ;;
+        --dry-run)   DRY_RUN=true; shift ;;
+        --help|-h)
+            head -30 "$0" | tail -25
+            exit 0
+            ;;
+        *)
+            echo "Unknown option: $1"; exit 1
+            ;;
+    esac
+done
+
+# ─────────────────────────────────────────────
+# SETUP DIRECTORIES
+# ─────────────────────────────────────────────
+
+mkdir -p "$SCRIPTS_DIR" "$PROCESSED_DIR" "$VIDEO_DIR" "$LOG_DIR"
+
+# ─────────────────────────────────────────────
+# LOGGING
+# ─────────────────────────────────────────────
+
+log() {
+    local msg="[$(date '+%Y-%m-%d %H:%M:%S')] $1"
+    echo "$msg" | tee -a "$PIPELINE_LOG"
+}
+
+log_error() {
+    local msg="[$(date '+%Y-%m-%d %H:%M:%S')] ERROR: $1"
+    echo "$msg" | tee -a "$PIPELINE_LOG" >&2
+}
+
+# ─────────────────────────────────────────────
+# TELEGRAM (optional)
+# ─────────────────────────────────────────────
+
+notify() {
+    local message="$1"
+    if [[ -z "${TELEGRAM_BOT_TOKEN:-}" || -z "${TELEGRAM_CHAT_ID:-}" ]]; then
+        return 0
+    fi
+    curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+        -d "chat_id=${TELEGRAM_CHAT_ID}" \
+        -d "text=${message}" \
+        -d "parse_mode=Markdown" \
+        > /dev/null 2>&1 || true
+}
+
+# ─────────────────────────────────────────────
+# LOAD API KEYS FROM openclaw.json
+# ─────────────────────────────────────────────
+
+load_keys() {
+    local config="${OPENCLAW_ROOT}/openclaw.json"
+
+    if [[ ! -f "$config" ]]; then
+        log_error "openclaw.json not found at $config"
+        return 1
+    fi
+
+    # Load HEYGEN_API_KEY
+    if [[ -z "${HEYGEN_API_KEY:-}" ]]; then
+        HEYGEN_API_KEY=$(python3 -c "
+import json
+with open('${config}') as f:
+    cfg = json.load(f)
+# Check env block
+key = cfg.get('env', {}).get('HEYGEN_API_KEY', '')
+if not key:
+    key = cfg.get('agents', {}).get('defaults', {}).get('env', {}).get('HEYGEN_API_KEY', '')
+print(key)
+" 2>/dev/null) || true
+        export HEYGEN_API_KEY
+    fi
+
+    if [[ -z "$HEYGEN_API_KEY" ]]; then
+        log_error "HEYGEN_API_KEY not found"
+        return 1
+    fi
+    log "HEYGEN_API_KEY loaded"
+
+    # Load OPENROUTER_API_KEY
+    if [[ -z "${OPENROUTER_API_KEY:-}" ]]; then
+        OPENROUTER_API_KEY=$(python3 -c "
+import json
+with open('${config}') as f:
+    cfg = json.load(f)
+
+# Check 1: env block (preferred)
+key = cfg.get('env', {}).get('OPENROUTER_API_KEY', '')
+
+# Check 2: auth.profiles
+if not key:
+    profiles = cfg.get('auth', {}).get('profiles', {})
+    for name, profile in profiles.items():
+        if profile.get('provider') == 'openrouter' and profile.get('apiKey'):
+            key = profile['apiKey']
+            break
+
+# Check 3: agent auth-profiles files
+if not key:
+    import glob
+    for f in glob.glob('${OPENCLAW_ROOT}/agents/*/agent/auth-profiles.json'):
+        try:
+            with open(f) as af:
+                data = json.load(af)
+            for p in (data if isinstance(data, list) else data.get('profiles', [])):
+                k = p.get('key', '') if isinstance(p, dict) else ''
+                if k.startswith('sk-or-v1'):
+                    key = k
+                    break
+        except: pass
+        if key: break
+
+print(key)
+" 2>/dev/null) || true
+        export OPENROUTER_API_KEY
+    fi
+
+    if [[ -z "$OPENROUTER_API_KEY" ]]; then
+        log_error "OPENROUTER_API_KEY not found"
+        return 1
+    fi
+    log "OPENROUTER_API_KEY loaded"
+}
+
+# ─────────────────────────────────────────────
+# PREFLIGHT
+# ─────────────────────────────────────────────
+
+preflight() {
+    local errors=0
+
+    # Load keys from config
+    if ! load_keys; then
+        errors=$((errors + 1))
+    fi
+
+    # Check all required scripts exist
+    for script_path in "$SCRIPT_WRITER" "$GENERATE_VIDEO" "$POLL_VIDEO"; do
+        if [[ ! -f "$script_path" ]]; then
+            log_error "Missing: $script_path"
+            errors=$((errors + 1))
+        fi
+    done
+
+    # post_to_x.py is optional — warn but don't fail
+    if [[ ! -f "$POST_TO_X" ]]; then
+        log "WARNING: post_to_x.py not found — posting will be skipped"
+        SKIP_POST=true
+    fi
+
+    if ! command -v python3 &> /dev/null; then
+        log_error "python3 not found"
+        errors=$((errors + 1))
+    fi
+
+    if [[ $errors -gt 0 ]]; then
+        log_error "Preflight failed ($errors errors)"
+        exit 1
+    fi
+
+    log "Preflight passed"
+}
+
+# ─────────────────────────────────────────────
+# STEP 1: GENERATE SCRIPT
+# ─────────────────────────────────────────────
+
+step_generate_script() {
+    log "--- STEP 1: Generate Script ---"
+
+    local writer_args=("--product" "$PRODUCT")
+    if [[ -n "$TOPIC" ]]; then
+        writer_args=("--topic" "$TOPIC")
+    fi
+
+    # run_script_writer.py saves the .txt to SCRIPTS_DIR and prints to stdout
+    local script_text
+    script_text=$(python3 "$SCRIPT_WRITER" "${writer_args[@]}" 2>>"$PIPELINE_LOG")
+
+    if [[ -z "$script_text" ]]; then
+        log_error "Script writer returned empty output"
+        return 1
+    fi
+
+    local word_count
+    word_count=$(echo "$script_text" | wc -w | tr -d ' ')
+    log "Script generated: ${word_count} words"
+
+    # Find the file it just saved (most recent .txt)
+    local script_file
+    script_file=$(ls -t "${SCRIPTS_DIR}"/script_*.txt 2>/dev/null | head -1)
+
+    if [[ -z "$script_file" ]]; then
+        log_error "Script file not found after generation"
+        return 1
+    fi
+
+    log "Script file: $(basename "$script_file")"
+
+    # Return both via globals (bash limitation)
+    CURRENT_SCRIPT_TEXT="$script_text"
+    CURRENT_SCRIPT_FILE="$script_file"
+}
+
+# ─────────────────────────────────────────────
+# STEP 2: LOCK SCRIPT
+# ─────────────────────────────────────────────
+
+step_lock_script() {
+    log "--- STEP 2: Lock Script ---"
+
+    local locked="${CURRENT_SCRIPT_FILE}.processing"
+    mv "$CURRENT_SCRIPT_FILE" "$locked"
+    CURRENT_LOCKED_FILE="$locked"
+
+    log "Locked: $(basename "$CURRENT_SCRIPT_FILE") -> .processing"
+}
+
+# ─────────────────────────────────────────────
+# STEP 3: SUBMIT TO HEYGEN
+# ─────────────────────────────────────────────
+
+step_submit_heygen() {
+    log "--- STEP 3: Submit to HeyGen ---"
+    log "Avatar: $AVATAR_ID | Voice: $VOICE_ID | ${WIDTH}x${HEIGHT}"
+
+    local output
+    output=$(HEYGEN_API_KEY="$HEYGEN_API_KEY" python3 "$GENERATE_VIDEO" \
+        --avatar-id "$AVATAR_ID" \
+        --voice-id "$VOICE_ID" \
+        --script "$CURRENT_SCRIPT_TEXT" \
+        --width "$WIDTH" \
+        --height "$HEIGHT" \
+        2>>"$PIPELINE_LOG")
+
+    if [[ $? -ne 0 ]]; then
+        log_error "HeyGen submission failed"
+        log "Raw output: $output"
+        return 1
+    fi
+
+    # Extract video_id (hex32 or UUID format)
+    CURRENT_VIDEO_ID=$(echo "$output" | grep -oE '[a-f0-9]{32}' | head -1)
+    if [[ -z "$CURRENT_VIDEO_ID" ]]; then
+        CURRENT_VIDEO_ID=$(echo "$output" | grep -oE '[a-f0-9-]{36}' | head -1)
+    fi
+
+    if [[ -z "$CURRENT_VIDEO_ID" ]]; then
+        log_error "Could not extract video_id"
+        log "Raw output: $output"
+        return 1
+    fi
+
+    log "Submitted! video_id: $CURRENT_VIDEO_ID"
+}
+
+# ─────────────────────────────────────────────
+# STEP 4: POLL UNTIL READY
+# ─────────────────────────────────────────────
+
+step_poll() {
+    log "--- STEP 4: Poll for Completion ---"
+    log "Checking every ${POLL_INTERVAL}s (timeout: ${POLL_TIMEOUT}s / ~$((POLL_TIMEOUT / 60))min)"
+
+    local elapsed=0
+
+    while [[ $elapsed -lt $POLL_TIMEOUT ]]; do
+        local result
+        result=$(HEYGEN_API_KEY="$HEYGEN_API_KEY" python3 "$POLL_VIDEO" \
+            --video-id "$CURRENT_VIDEO_ID" \
+            2>>"$PIPELINE_LOG") || true
+
+        # Success — got a URL
+        if echo "$result" | grep -qE 'https?://'; then
+            CURRENT_DOWNLOAD_URL=$(echo "$result" | grep -oE 'https?://[^ ]+' | head -1)
+            log "Video ready! URL obtained"
+            return 0
+        fi
+
+        # Explicit failure
+        if echo "$result" | grep -qiE 'fail|error'; then
+            log_error "HeyGen reported failure: $result"
+            return 1
+        fi
+
+        elapsed=$((elapsed + POLL_INTERVAL))
+        local mins_left=$(( (POLL_TIMEOUT - elapsed) / 60 ))
+        log "Still rendering... (${elapsed}s elapsed, ~${mins_left}min remaining)"
+        sleep "$POLL_INTERVAL"
+    done
+
+    log_error "Timed out after ${POLL_TIMEOUT}s"
+    return 1
+}
+
+# ─────────────────────────────────────────────
+# STEP 5: DOWNLOAD VIDEO
+# ─────────────────────────────────────────────
+
+step_download() {
+    log "--- STEP 5: Download Video ---"
+
+    local timestamp
+    timestamp=$(date +"%Y%m%d_%H%M%S")
+    local filename="video_${timestamp}_${CURRENT_VIDEO_ID:0:8}.mp4"
+    CURRENT_VIDEO_PATH="${VIDEO_DIR}/${filename}"
+
+    curl -sL "$CURRENT_DOWNLOAD_URL" -o "$CURRENT_VIDEO_PATH"
+
+    if [[ ! -f "$CURRENT_VIDEO_PATH" ]]; then
+        log_error "Download failed — no file created"
+        return 1
+    fi
+
+    local file_size
+    file_size=$(du -h "$CURRENT_VIDEO_PATH" | cut -f1)
+    log "Downloaded: ${filename} (${file_size})"
+}
+
+# ─────────────────────────────────────────────
+# STEP 6: WRITE SIDECAR METADATA
+# ─────────────────────────────────────────────
+
+step_write_sidecar() {
+    log "--- STEP 6: Write Sidecar ---"
+
+    local sidecar_path="${CURRENT_VIDEO_PATH%.mp4}.json"
+
+    python3 << PYEOF
+import json
+from datetime import datetime
+
+data = {
+    "video_id": "$CURRENT_VIDEO_ID",
+    "video_file": "$CURRENT_VIDEO_PATH",
+    "script_file": "$CURRENT_SCRIPT_FILE",
+    "avatar_id": "$AVATAR_ID",
+    "voice_id": "$VOICE_ID",
+    "dimensions": "${WIDTH}x${HEIGHT}",
+    "product": "$PRODUCT",
+    "generated_at": datetime.now().isoformat(),
+    "posted": False,
+    "posted_to": [],
+}
+
+with open("$sidecar_path", "w") as f:
+    json.dump(data, f, indent=2)
+PYEOF
+
+    CURRENT_SIDECAR_PATH="$sidecar_path"
+    log "Sidecar: $(basename "$sidecar_path")"
+}
+
+# ─────────────────────────────────────────────
+# STEP 7: POST TO X (TWITTER)
+# ─────────────────────────────────────────────
+
+step_post_to_x() {
+    if [[ "$SKIP_POST" == true ]]; then
+        log "--- STEP 7: Post to X --- SKIPPED"
+        return 0
+    fi
+
+    log "--- STEP 7: Post to X ---"
+
+    # Check if pipeline-config.json has X credentials
+    if [[ -f "$CONFIG_FILE" ]]; then
+        local has_creds
+        has_creds=$(python3 -c "
+import json
+with open('$CONFIG_FILE') as f:
+    cfg = json.load(f)
+tw = cfg.get('twitter', {})
+if tw.get('consumer_key') and tw.get('access_token'):
+    print('yes')
+else:
+    print('no')
+" 2>/dev/null) || true
+
+        if [[ "$has_creds" != "yes" ]]; then
+            log "X credentials not configured in pipeline-config.json — skipping post"
+            return 0
+        fi
+    else
+        log "pipeline-config.json not found — skipping post"
+        return 0
+    fi
+
+    # Call post_to_x.py
+    local post_result
+    post_result=$(python3 "$POST_TO_X" \
+        --video "$CURRENT_VIDEO_PATH" \
+        --config "$CONFIG_FILE" \
+        2>>"$PIPELINE_LOG") || true
+
+    if echo "$post_result" | grep -qiE 'success|posted|tweet_id'; then
+        log "Posted to X successfully"
+
+        # Update sidecar
+        python3 << PYEOF
+import json
+with open("$CURRENT_SIDECAR_PATH") as f:
+    data = json.load(f)
+data["posted"] = True
+data["posted_to"].append("x")
+with open("$CURRENT_SIDECAR_PATH", "w") as f:
+    json.dump(data, f, indent=2)
+PYEOF
+    else
+        log "X posting failed (non-fatal): $post_result"
+        log "Video is saved — can post manually later"
+    fi
+}
+
+# ─────────────────────────────────────────────
+# STEP 8: ARCHIVE SCRIPT
+# ─────────────────────────────────────────────
+
+step_archive() {
+    log "--- STEP 8: Archive Script ---"
+
+    local base
+    base=$(basename "$CURRENT_LOCKED_FILE" .txt.processing)
+    local done_file="${PROCESSED_DIR}/${base}.done"
+
+    mv "$CURRENT_LOCKED_FILE" "$done_file"
+    log "Archived: $(basename "$CURRENT_LOCKED_FILE") -> processed/$(basename "$done_file")"
+}
+
+# ─────────────────────────────────────────────
+# FAILURE HANDLER — unlock script on crash
+# ─────────────────────────────────────────────
+
+cleanup_on_failure() {
+    if [[ -n "${CURRENT_LOCKED_FILE:-}" && -f "${CURRENT_LOCKED_FILE:-}" ]]; then
+        local original="${CURRENT_LOCKED_FILE%.processing}"
+        mv "$CURRENT_LOCKED_FILE" "$original"
+        log "Restored script after failure: $(basename "$original")"
+    fi
+}
+
+trap cleanup_on_failure ERR
+
+# ─────────────────────────────────────────────
+# MAIN
+# ─────────────────────────────────────────────
+
+main() {
+    local start_time
+    start_time=$(date +%s)
+
+    log ""
+    log "==========================================="
+    log "  ZERO SIGNAL PIPELINE — $(date '+%Y-%m-%d %H:%M')"
+    log "==========================================="
+    log "Product: $PRODUCT"
+    log ""
+
+    # Preflight
+    preflight
+
+    # Dry run
+    if [[ "$DRY_RUN" == true ]]; then
+        log "DRY RUN — showing what would happen"
+        python3 "$SCRIPT_WRITER" --product "$PRODUCT" --dry-run 2>&1 | tee -a "$PIPELINE_LOG"
+        log "DRY RUN complete"
+        exit 0
+    fi
+
+    # Initialize state globals
+    CURRENT_SCRIPT_TEXT=""
+    CURRENT_SCRIPT_FILE=""
+    CURRENT_LOCKED_FILE=""
+    CURRENT_VIDEO_ID=""
+    CURRENT_DOWNLOAD_URL=""
+    CURRENT_VIDEO_PATH=""
+    CURRENT_SIDECAR_PATH=""
+
+    # Run the pipeline
+    step_generate_script  || { log_error "FAILED at Step 1 (script generation)";  notify "Pipeline FAILED: script generation"; exit 1; }
+    step_lock_script      || { log_error "FAILED at Step 2 (lock)";               notify "Pipeline FAILED: lock"; exit 1; }
+    step_submit_heygen    || { log_error "FAILED at Step 3 (HeyGen submit)";      notify "Pipeline FAILED: HeyGen submit"; exit 1; }
+    step_poll             || { log_error "FAILED at Step 4 (poll)";               notify "Pipeline FAILED: poll timeout"; exit 1; }
+    step_download         || { log_error "FAILED at Step 5 (download)";           notify "Pipeline FAILED: download"; exit 1; }
+    step_write_sidecar    || { log_error "FAILED at Step 6 (sidecar)";            notify "Pipeline FAILED: sidecar"; exit 1; }
+    step_post_to_x        || { log "Step 7 (post) had issues — continuing"; }
+    step_archive          || { log "Step 8 (archive) had issues — continuing"; }
+
+    # Done
+    local end_time
+    end_time=$(date +%s)
+    local duration=$(( end_time - start_time ))
+    local mins=$(( duration / 60 ))
+    local secs=$(( duration % 60 ))
+
+    log ""
+    log "==========================================="
+    log "  PIPELINE COMPLETE"
+    log "==========================================="
+    log "  Script:   $(basename "${CURRENT_SCRIPT_FILE}")"
+    log "  Video:    $(basename "${CURRENT_VIDEO_PATH}")"
+    log "  Video ID: ${CURRENT_VIDEO_ID}"
+    log "  Duration: ${mins}m ${secs}s"
+    log "==========================================="
+    log ""
+
+    notify "Zero Signal pipeline complete
+Video: $(basename "${CURRENT_VIDEO_PATH}")
+Duration: ${mins}m ${secs}s"
+}
+
+main

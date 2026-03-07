@@ -1,0 +1,31 @@
+{
+  "topics": [
+    {
+      "topic": "Turn Notes into a Podcast in 1 Click (NotebookLM Audio Overviews)",
+      "angle": "Hook: \"Did you know your messy Google Docs can become a two-host podcast automatically?\" Show a before/after in 30 seconds.",
+      "why_trending": "Creators and solopreneurs are using AI to repurpose research into audio content fast. Audio Overviews made 'content recycling' visual and viral, and it\u2019s easy to demo in short-form video.",
+      "sources": [
+        "https://blog.google/technology/ai/notebooklm-audio-overviews/",
+        "https://notebooklm.google/"
+      ]
+    },
+    {
+      "topic": "Text-to-Video Ads with AI (Sora + New Gen Video Models)",
+      "angle": "Hook: \"I made a product ad from one prompt\u2014no camera, no editor.\" Compare prompt, output clip, and a practical use case.",
+      "why_trending": "AI video generation is moving from novelty to creator workflow. Short-form audiences are highly responsive to side-by-side demos of how fast AI can produce B-roll, hooks, and ad creatives.",
+      "sources": [
+        "https://openai.com/sora",
+        "https://runwayml.com/research/gen-3-alpha"
+      ]
+    },
+    {
+      "topic": "AI That Can Use a Computer for You (Agentic 'Computer Use')",
+      "angle": "Hook: \"This AI doesn\u2019t just chat\u2014it clicks buttons, fills forms, and completes tasks on-screen.\" Demo a simple repetitive workflow.",
+      "why_trending": "Agentic AI is one of the most shared AI shifts because it changes productivity expectations for solo teams. It\u2019s educational and viral when shown as a real task automation in under 60 seconds.",
+      "sources": [
+        "https://www.anthropic.com/news/introducing-computer-use-a-new-way-for-claude-to-interact-with-computers",
+        "https://openai.com/index/hello-gpt-4o/"
+      ]
+    }
+  ]
+}

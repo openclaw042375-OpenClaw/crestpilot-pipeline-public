@@ -1,0 +1,11 @@
+Hook: In AI, the strongest moat may be distribution partnerships—not just model IQ.
+
+The OpenAI–Amazon alignment highlights a bigger strategic truth: whoever combines high-capability models with embedded enterprise distribution can compress go-to-market time and lock in usage faster.
+
+Why it matters: better models don’t win by default. They win when they’re easy to buy, deploy, and scale inside existing infrastructure buyers already trust.
+
+That’s moat mechanics in 2026: capability + channel + integration surface. If one player owns all three, competitors face a harder fight even with comparable benchmarks.
+
+For operators, the move is clear: evaluate vendors on model quality and distribution durability together.
+
+CTA: Follow for a practical scorecard to assess where your AI stack is exposed on distribution risk.

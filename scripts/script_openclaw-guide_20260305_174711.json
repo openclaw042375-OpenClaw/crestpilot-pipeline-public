@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-05T17:47:11.740016",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": "AI Productivity Tools for Solo Creators: Best Strategies in 2027",
+  "word_count": 144,
+  "char_count": 886,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_174711.txt"
+}

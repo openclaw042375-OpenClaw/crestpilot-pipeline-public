@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-05T19:47:57.172046",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": "Which AI tools are actually useful for solopreneurs? - Reddit",
+  "word_count": 151,
+  "char_count": 904,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_194757.txt"
+}

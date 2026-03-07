@@ -1,0 +1,197 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Mission Control&lt;/title&gt;
+  &lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;
+  &lt;script&gt;
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0a0b0f',
+            sidebar: '#0d0f14',
+            card: '#111318',
+            border: '#1e2130',
+            cyan: '#00d4ff',
+            green: '#22c55e',
+            amber: '#f59e0b',
+            red: '#ef4444',
+            gray: '#4b5563',
+            text: '#e2e8f0',
+            textMuted: '#94a3b8',
+          }
+        }
+      }
+    }
+  &lt;/script&gt;
+  &lt;style&gt;
+    body { 
+      background-color: #0a0b0f; 
+      background-image: linear-gradient(rgba(30,33,48,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(30,33,48,0.3) 1px, transparent 1px); 
+      background-size: 40px 40px; 
+    }
+    @keyframes pulse-green { 0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.4);}50%{box-shadow:0 0 8px 4px rgba(34,197,94,0.1);}}
+    .pulse-live { animation: pulse-green 2s ease-in-out infinite; }
+    @keyframes pulse-red { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.4);}50%{box-shadow:0 0 8px 4px rgba(239,68,68,0.1);}}
+    .pulse-offline { animation: pulse-red 2s ease-in-out infinite; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body class="text-text bg-bg min-h-screen p-6 font-mono"&gt;
+  &lt;header class="mb-8 flex items-center justify-between bg-card p-4 rounded-lg border border-border"&gt;
+    &lt;h1 class="text-2xl font-bold text-cyan"&gt;Mission Control&lt;/h1&gt;
+    &lt;div class="flex items-center gap-4"&gt;
+      &lt;div id="status-dot" class="w-4 h-4 rounded-full pulse-live bg-green"&gt;&lt;/div&gt;
+      &lt;span id="server-status" class="text-sm"&gt;Server: Online&lt;/span&gt;
+      &lt;div id="weather" class="flex items-center gap-2 text-sm text-textMuted hidden"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;div id="kanban" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4"&gt;
+    &lt;!-- Dynamic kanban columns --&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    const SERVER_URL = 'http://localhost:8899';
+    const STORAGE_KEY = 'mcData';
+    const CITY = 'Canton, GA';
+    const SYNC_INTERVAL = 5 * 60 * 1000; // 5min
+    let isOnline = true;
+    let data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      boards: ['Backlog', 'Queued', 'In Progress', 'Review', 'Complete', 'Failed'],
+      tasks: [
+        {id:1, title:'Sample Task', board:0, priority:'high'},
+        {id:2, title:'Phase 4 Coding', board:2, priority:'med'}
+      ]
+    };
+
+    // Merge server data with local (local primary)
+    async function loadData() {
+      try {
+        const res = await fetch(`${SERVER_URL}/mc/data`);
+        if (res.ok) {
+          const serverData = await res.json();
+          data = { ...data, ...serverData }; // Local overrides server
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          updateUI();
+        }
+      } catch (e) {
+        console.log('Server offline, using localStorage');
+        isOnline = false;
+        updateStatus();
+      }
+    }
+
+    // Backup local to server
+    async function backupData() {
+      if (!isOnline) return;
+      try {
+        await fetch(`${SERVER_URL}/mc/data`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(data)
+        });
+      } catch (e) {}
+    }
+
+    // Activity log
+    async function logActivity(desc) {
+      if (!isOnline) return;
+      try {
+        await fetch(`${SERVER_URL}/mc/activity`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({description: desc, timestamp: new Date().toISOString()})
+        });
+      } catch (e) {}
+    }
+
+    // Weather
+    async function loadWeather() {
+      try {
+        const res = await fetch(`${SERVER_URL}/mc/weather?city=${encodeURIComponent(CITY)}`);
+        if (res.ok) {
+          const w = await res.json();
+          document.getElementById('weather').innerHTML = `${w.temp}° ${w.condition}`;
+          document.getElementById('weather').classList.remove('hidden');
+        }
+      } catch (e) {}
+    }
+
+    function updateStatus() {
+      const dot = document.getElementById('status-dot');
+      const status = document.getElementById('server-status');
+      if (isOnline) {
+        dot.className = 'w-4 h-4 rounded-full pulse-live bg-green';
+        status.textContent = 'Server: Online';
+      } else {
+        dot.className = 'w-4 h-4 rounded-full pulse-offline bg-red';
+        status.textContent = 'Server: Offline (local mode)';
+      }
+    }
+
+    function updateUI() {
+      const kanban = document.getElementById('kanban');
+      kanban.innerHTML = '';
+      data.boards.forEach((board, i) => {
+        const col = document.createElement('div');
+        col.className = 'bg-card p-4 rounded-lg border border-border min-h-[200px]';
+        col.innerHTML = `&lt;h3 class="font-bold text-cyan mb-4"&gt;${board}&lt;/h3&gt;&lt;div class="space-y-2"&gt;`;
+        const tasks = data.tasks.filter(t => t.board === i);
+        tasks.forEach(t => {
+          const task = document.createElement('div');
+          task.className = 'p-3 bg-sidebar rounded text-sm cursor-move hover:bg-border select-none';
+          task.draggable = true;
+          task.dataset.board = i;
+          task.dataset.id = t.id;
+          task.innerHTML = `&lt;span class="font-medium"&gt;${t.title}&lt;/span&gt; &lt;span class="text-xs text-amber"&gt;${t.priority}&lt;/span&gt;`;
+          task.ondragstart = handleDragStart;
+          col.appendChild(task);
+        });
+        col.innerHTML += '&lt;/div&gt;';
+        kanban.appendChild(col);
+      });
+      logActivity(`UI updated: ${data.tasks.length} tasks`);
+    }
+
+    let draggedTask = null;
+    function handleDragStart(e) {
+      draggedTask = {id: e.target.dataset.id, board: parseInt(e.target.dataset.board)};
+      e.dataTransfer.effectAllowed = 'move';
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      if (!draggedTask) return;
+      const newBoard = parseInt(e.target.closest('[data-board]').dataset.board || e.currentTarget.dataset.board);
+      if (newBoard !== draggedTask.board) {
+        data.tasks = data.tasks.map(t => t.id == draggedTask.id ? {...t, board: newBoard} : t);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        updateUI();
+        logActivity(`Task ${draggedTask.id} moved to ${data.boards[newBoard]}`);
+      }
+      draggedTask = null;
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      loadWeather();
+      updateUI();
+      updateStatus();
+      setInterval(backupData, SYNC_INTERVAL);
+      // Add dragover/drop to columns
+      document.querySelectorAll('#kanban > div').forEach(col => {
+        col.ondragover = handleDragOver;
+        col.ondrop = handleDrop;
+      });
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;

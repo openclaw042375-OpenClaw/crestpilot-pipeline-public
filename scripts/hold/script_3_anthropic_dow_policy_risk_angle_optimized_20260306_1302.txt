@@ -1,0 +1,13 @@
+Hook: Your AI vendor can be technically excellent—and still risky to scale.
+
+Anthropic’s Department-of-War-adjacent policy pressure signals a broader shift: enterprise AI decisions now include political exposure, governance posture, and continuity risk, not just benchmark scores.
+
+This is where teams get blindsided. They optimize for model quality, then hit friction from legal review delays, compliance uncertainty, or stakeholder risk concerns when headlines spike.
+
+The new evaluation standard is two-layered:
+1) Technical performance
+2) Resilience under policy volatility
+
+If a provider can’t keep you shipping through scrutiny, the “best model” still loses in production.
+
+CTA: Follow for a resilience checklist you can use before your next vendor commitment.

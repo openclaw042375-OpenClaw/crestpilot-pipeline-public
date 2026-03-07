@@ -1,0 +1,31 @@
+{
+  "video_id": "7fe83520e9c14cb5ab2f09a368198b8e",
+  "file": "openclaw-yt_everything-you-need-to-know_20260301_1405.mp4",
+  "video_file": "openclaw-yt_everything-you-need-to-know_20260301_1405.mp4",
+  "script": "script_openclaw-yt_everything-you-need-to-know_20260301_1405.txt",
+  "avatar_id": "ac45376bf474407eb4fe69b10073dd71",
+  "voice_id": "dacd522bc52c4a689f1a83011040fe1a",
+  "duration": 60.4212,
+  "timestamp": "2026-03-01T14:07:32-05:00",
+  "product": "openclaw-guide",
+  "source": "youtube_research",
+  "youtube_videos_analyzed": [
+    "https://www.youtube.com/watch?v=BI034QtdmTo",
+    "https://www.youtube.com/watch?v=s1-2QISKmj8",
+    "https://www.youtube.com/watch?v=sO6NSSOWDO0"
+  ],
+  "key_themes": [
+    "225,000+ GitHub stars - most viral AI project of 2026",
+    "OpenAI acquisition",
+    "Action vs suggestions differentiation",
+    "Full computer control",
+    "Messaging app integration",
+    "Security hardening"
+  ],
+  "posted": true,
+  "platforms": [
+    "x"
+  ],
+  "posted_at": "2026-03-02 16:21:38",
+  "tweet_id": "2028581520303079520"
+}

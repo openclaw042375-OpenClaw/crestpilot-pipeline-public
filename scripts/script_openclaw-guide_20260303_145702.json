@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-03T14:57:02.876906",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": "top AI infrastructure trends 2026",
+  "word_count": 156,
+  "char_count": 925,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260303_145702.txt"
+}

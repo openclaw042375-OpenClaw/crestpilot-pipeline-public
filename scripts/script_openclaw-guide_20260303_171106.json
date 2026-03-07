@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-03T17:11:06.518457",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": "It must hurt really bad or idk",
+  "word_count": 139,
+  "char_count": 833,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260303_171106.txt"
+}

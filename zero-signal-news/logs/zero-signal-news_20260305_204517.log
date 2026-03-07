@@ -1,0 +1,16 @@
+[2026-03-05T20:45:17-05:00] === Zero Signal News Workflow Started ===
+[2026-03-05T20:45:17-05:00] Dry Run: false | Verbose: false | All: false | Skip Agents: false
+[2026-03-05T20:45:17-05:00] Approved scripts already present; skipping upstream agent stages.
+[2026-03-05T20:45:17-05:00] Triggering video production pipeline...
+[2026-03-05 20:45:17] Config loaded:
+[2026-03-05 20:45:17]   API keys: openclaw.json
+[2026-03-05 20:45:17]   HeyGen config: pipeline-config.json
+[2026-03-05 20:45:17]   Avatars: 7
+[2026-03-05 20:45:18]   Voice: 0f9d28d96367499192de60df46eec019
+[2026-03-05 20:45:18]   Dimensions: 720x1280
+[2026-03-05 20:45:18]   Poll: every 120s, timeout 2100s
+[2026-03-05 20:45:18] Preflight passed
+[2026-03-05 20:45:18] No approved scripts found in /Users/openclaw/.openclaw/workspace/scripts/approved
+[2026-03-05 20:45:18] Waiting for agent team (Wendy → Elizabeth → Lay → TJ) to produce approved scripts.
+[2026-03-05T20:45:18-05:00] === Zero Signal News Workflow Complete ===
+[2026-03-05T20:45:18-05:00] Full logs: /Users/openclaw/.openclaw/workspace/zero-signal-news/logs/zero-signal-news_20260305_204517.log

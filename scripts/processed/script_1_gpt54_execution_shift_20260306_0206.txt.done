@@ -1,0 +1,11 @@
+Hook: GPT‑5.4 just changed the question from “Can AI answer?” to “Can AI execute?”
+
+OpenAI rolled GPT‑5.4 into ChatGPT, API, and Codex with a headline feature operators care about: up to a 1M-token context window. That matters because most teams don’t fail from lack of ideas—they fail from context loss. The model forgets constraints, work gets duplicated, and people spend more time re-explaining than shipping.
+
+The practical shift is workflow continuity. Instead of using AI for isolated tasks like one-off drafts or summaries, teams can run longer, connected sequences: research synthesis, script drafting, revision variants, and output formatting in one thread with fewer resets.
+
+But bigger context alone won’t save a messy process. If your inputs are noisy, contradictory, or stale, you’ll just get faster confusion.
+
+Winning teams this cycle won’t be the loudest about model launches. They’ll be the ones that redesign one painful workflow first, define clear “done” states, and use AI to remove handoff drag.
+
+Bottom line: GPT‑5.4 is less a chatbot upgrade, more an operating-system moment for knowledge work.

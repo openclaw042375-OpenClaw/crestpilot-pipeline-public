@@ -1,0 +1,31 @@
+{
+  "topics": [
+    {
+      "topic": "MCP Is Becoming the 'USB-C' for AI Tools",
+      "angle": "Hook: \"Did you know one open standard can let ChatGPT/Claude connect to your apps without custom hacks?\" Show a quick example: AI pulls data from Notion, drafts in Docs, and logs tasks in Linear.",
+      "why_trending": "Model Context Protocol (MCP) is rapidly becoming the default way to connect AI assistants to external tools and data. For solopreneurs, this means faster automations, fewer brittle Zap-style chains, and easier multi-tool workflows.",
+      "sources": [
+        "https://www.anthropic.com/news/model-context-protocol",
+        "https://modelcontextprotocol.io/introduction"
+      ]
+    },
+    {
+      "topic": "NotebookLM Audio Overviews = Instant Podcast From Your Notes",
+      "angle": "Hook: \"Turn messy research into a podcast-style summary in under a minute.\" Demo: drop in docs/links, generate audio overview, then repurpose into reel scripts and carousel posts.",
+      "why_trending": "Creators are using AI to compress research time and repurpose content across formats. NotebookLM\u2019s audio summaries made this workflow highly shareable because the before/after transformation is easy to show in 30\u201360 seconds.",
+      "sources": [
+        "https://blog.google/technology/ai/notebooklm-audio-overviews/",
+        "https://notebooklm.google/"
+      ]
+    },
+    {
+      "topic": "ChatGPT Search vs Traditional Google Workflow",
+      "angle": "Hook: \"Stop opening 20 tabs\u2014ask once, get cited answers, then verify fast.\" Show a side-by-side: old search process vs AI search + source checking.",
+      "why_trending": "AI-powered search is changing daily research habits for freelancers and creators. The trend is timely because people are actively comparing trust, speed, and citation quality between AI answers and classic search engines.",
+      "sources": [
+        "https://openai.com/index/introducing-chatgpt-search/",
+        "https://www.perplexity.ai/"
+      ]
+    }
+  ]
+}

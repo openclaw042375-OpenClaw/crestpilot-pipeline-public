@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-05T19:50:52.460100",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": "LLMs can unmask pseudonymous users at scale with surprising accuracy",
+  "word_count": 172,
+  "char_count": 986,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_195052.txt"
+}

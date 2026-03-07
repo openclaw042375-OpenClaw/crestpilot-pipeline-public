@@ -1,0 +1,20 @@
+{
+  "video_id": "2286d40bcb9741f5a575990dad3e0502",
+  "file": "/Users/openclaw/.openclaw/workspace/video_library/video_20260306_132312_2286d40b.mp4",
+  "video_file": "/Users/openclaw/.openclaw/workspace/video_library/video_20260306_132312_2286d40b.mp4",
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/approved/script_2_openai_amazon_distribution_moat_20260306_1302.txt",
+  "avatar_id": "c47c01c77a19472ea241e0c50ea1b4b2",
+  "voice_id": "0f9d28d96367499192de60df46eec019",
+  "dimensions": "720x1280",
+  "content_mode": "agent-produced",
+  "generated_at": "2026-03-06T13:23:14.200244",
+  "posted": true,
+  "posted_to": [
+    "x"
+  ],
+  "platforms": [
+    "x"
+  ],
+  "posted_at": "2026-03-06 13:23:23",
+  "tweet_id": "2029986213793341847"
+}

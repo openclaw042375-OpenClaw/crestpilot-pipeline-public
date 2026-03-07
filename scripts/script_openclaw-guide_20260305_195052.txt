@@ -1,0 +1,9 @@
+Did you guys see this? Researchers just found that AI language models can figure out who you are online even when you're trying to stay anonymous — and it's kind of scary how good they are at it.
+
+So here's what happened: they tested whether LLMs could match anonymous posts to real identities by analyzing writing style, word choice, and patterns. And yeah, they could do it at scale with way higher accuracy than we'd expect.
+
+Why does this matter? If you've ever posted anonymously online — whether it's a Reddit confession, a whistleblower tip, or just venting about your job — that layer of protection might not be as solid as you think anymore.
+
+One practical takeaway: if anonymity actually matters to you, assume your writing style is like a fingerprint. Mix it up, use different tones, or use tools specifically designed for anonymity.
+
+What do you think — does this change how you post online? Drop a comment and let me know if you've ever relied on being anonymous somewhere.

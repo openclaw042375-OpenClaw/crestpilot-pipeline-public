@@ -1,0 +1,22 @@
+{
+  "scripts": [
+    {
+      "topic": "AI \u201cDeep Research\u201d Agents Are Replacing Manual Google Rabbit Holes",
+      "script": "I asked 3 AI research agents to do what used to take me 2 hours of competitor research\u2014and I gave them just 10 minutes. Here\u2019s what happened. I tested OpenAI Deep Research, Google\u2019s Gemini research flow, and Perplexity. Same prompt for all three: analyze 5 competitors, pricing, positioning, content angles, and gaps I can exploit this week. First, speed: Perplexity came back fastest with clean citations. Second, depth: OpenAI gave the strongest strategic breakdown, especially messaging gaps and offer ideas. Third, source trust: Google pulled broad web coverage, but needed more filtering for relevance. My takeaway? If you want quick market scanning, use Perplexity. If you want decision-ready insights, OpenAI wins. If you want widest discovery, run Google first, then refine. Best workflow: stack them, don\u2019t pick just one. Start broad, validate sources, then ask one agent to turn everything into a 7-day content plan. Want my exact prompt template and scoring sheet? Comment \u201cRESEARCH\u201d and I\u2019ll send it.",
+      "hook": "I asked 3 AI research agents to do 2 hours of competitor research in 10 minutes\u2014here\u2019s who won.",
+      "duration_estimate": "55s"
+    },
+    {
+      "topic": "Text-to-Video for Creators: AI B-Roll in Minutes",
+      "script": "Did you know you can generate custom B-roll from one sentence and post today? Here\u2019s the 3-step pipeline I use when I don\u2019t want to film. Step one: prompt. Be specific\u2014subject, camera move, lighting, and mood. Example: \u201cClose-up of hands packaging a skincare product, soft morning light, slow dolly-in, clean minimalist background.\u201d Step two: generate. Use your text-to-video tool and create 3 to 5 variations, not one. Pick the clip with the cleanest motion and least weird artifacts. Step three: edit in CapCut or Reels. Trim to 1-2 second cuts, add subtle zoom, layer captions, and pair with a voiceover hook. Pro tip: mix AI clips with one real clip from your phone so it feels authentic, not robotic. This works insanely well for faceless channels, explainers, product ads, and niche education pages. If you\u2019ve been stuck because you \u201cdon\u2019t have footage,\u201d that excuse is gone. Want 10 ready-to-copy prompts for your niche? Comment \u201cBROLL\u201d and I\u2019ll drop them.",
+      "hook": "Did you know you can generate custom B-roll from one sentence and post today?",
+      "duration_estimate": "50s"
+    },
+    {
+      "topic": "MCP (Model Context Protocol): The \u2018USB-C for AI Tools\u2019",
+      "script": "One hidden AI standard is about to make your assistant actually useful across your real tools\u2014without custom coding. It\u2019s called MCP, and the easiest way to think about it is USB-C for AI. Before MCP, your chatbot was mostly stuck in its own little box. With MCP, your assistant can securely connect to tools like Notion, Slack, docs, and databases through a common interface. Why this matters: point one, less copy-paste chaos. Point two, more accurate answers because the model can pull live context. Point three, automation gets practical\u2014you can ask one assistant to summarize project updates, draft a response, and push it to the right workspace. For creators and founders, this means fewer disconnected apps and faster execution. Start simple: connect one model to one source of truth, like your Notion knowledge base, then test prompts around your weekly workflow. If it saves you even 20 minutes a day, that compounds fast. Want a beginner MCP setup checklist in plain English? Comment \u201cMCP\u201d and I\u2019ll send it.",
+      "hook": "One hidden AI standard is making your assistant useful across Notion, Slack, and docs\u2014without custom coding.",
+      "duration_estimate": "50s"
+    }
+  ]
+}

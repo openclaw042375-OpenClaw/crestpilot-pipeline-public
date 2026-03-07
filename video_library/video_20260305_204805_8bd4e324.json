@@ -1,0 +1,18 @@
+{
+  "video_id": "8bd4e324848f4c5594abe17800b2fe99",
+  "file": "/Users/openclaw/.openclaw/workspace/video_library/video_20260305_204805_8bd4e324.mp4",
+  "video_file": "/Users/openclaw/.openclaw/workspace/video_library/video_20260305_204805_8bd4e324.mp4",
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/approved/script_1_gpt54_workflow_shift_20260305_2042.txt",
+  "avatar_id": "2fbf6cb5918b4948b60efff54825d45a",
+  "voice_id": "0f9d28d96367499192de60df46eec019",
+  "dimensions": "720x1280",
+  "content_mode": "agent-produced",
+  "generated_at": "2026-03-05T20:48:06.804567",
+  "posted": true,
+  "posted_to": [],
+  "platforms": [
+    "x"
+  ],
+  "posted_at": "2026-03-05 21:54:55",
+  "tweet_id": "2029752557086691478"
+}

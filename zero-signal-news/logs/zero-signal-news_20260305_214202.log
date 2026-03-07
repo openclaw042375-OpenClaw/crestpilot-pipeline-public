@@ -1,0 +1,35 @@
+[2026-03-05T21:42:02-05:00] === Zero Signal News Workflow Started ===
+[2026-03-05T21:42:02-05:00] Dry Run: true | Verbose: false | All: false | Skip Agents: false
+[2026-03-05T21:42:02-05:00] Approved scripts already present; skipping upstream agent stages.
+[2026-03-05T21:42:02-05:00] Triggering video production pipeline...
+[2026-03-05 21:42:02] Config loaded:
+[2026-03-05 21:42:02]   API keys: openclaw.json
+[2026-03-05 21:42:03]   HeyGen config: pipeline-config.json
+[2026-03-05 21:42:03]   Avatars: 5
+[2026-03-05 21:42:03]   Voice: 0f9d28d96367499192de60df46eec019
+[2026-03-05 21:42:03]   Dimensions: 720x1280
+[2026-03-05 21:42:03]   Poll: every 120s, timeout 2100s
+[2026-03-05 21:42:03] Preflight passed
+[2026-03-05 21:42:03] Found approved script: script_2_defense_policy_pressure_20260305.txt
+[2026-03-05 21:42:03] Avatar rotation: index 0 of 5 → 2fbf6cb5918b...
+[2026-03-05 21:42:03] 
+[2026-03-05 21:42:03] ═══════════════════════════════════════════
+[2026-03-05 21:42:03]   Z E R O   S I G N A L   v4.0
+[2026-03-05 21:42:03]   2026-03-05 21:42
+[2026-03-05 21:42:03] ═══════════════════════════════════════════
+[2026-03-05 21:42:03] Script:   script_2_defense_policy_pressure_20260305.txt
+[2026-03-05 21:42:03] Avatar:   2fbf6cb5918b4948b60efff54825d45a (rotation)
+[2026-03-05 21:42:03] Voice:    0f9d28d96367499192de60df46eec019
+[2026-03-05 21:42:03] Size:     720x1280
+[2026-03-05 21:42:03] 
+[2026-03-05 21:42:03] --- Extracting script text ---
+[2026-03-05 21:42:03] Script text: 116 words
+[2026-03-05 21:42:03] DRY RUN — would submit to HeyGen:
+[2026-03-05 21:42:03]   Script: Hook: What if your AI stack risk isn’t model quality—it’s geopolitics?
+
+We’re watching defense-policy pressure move from background noise to boardroom issue. Anthropic has published multiple official updates tied to Department of War developments, and the signal is clear: policy exposure is now part of vendor evaluation....
+[2026-03-05 21:42:03]   Avatar: 2fbf6cb5918b4948b60efff54825d45a
+[2026-03-05 21:42:03]   Voice: 0f9d28d96367499192de60df46eec019
+[2026-03-05 21:42:03] DRY RUN complete
+[2026-03-05T21:42:03-05:00] === Zero Signal News Workflow Complete ===
+[2026-03-05T21:42:03-05:00] Full logs: /Users/openclaw/.openclaw/workspace/zero-signal-news/logs/zero-signal-news_20260305_214202.log

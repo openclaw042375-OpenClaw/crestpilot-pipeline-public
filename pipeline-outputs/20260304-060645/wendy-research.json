@@ -1,0 +1,34 @@
+{
+  "topics": [
+    {
+      "topic": "AI \u201cDeep Research\u201d Agents Are Replacing Manual Google Rabbit Holes",
+      "angle": "Hook: \u201cI asked 3 AI research agents to do 2 hours of competitor research in 10 minutes\u2014here\u2019s who won.\u201d",
+      "why_trending": "OpenAI, Google, and Perplexity have all pushed automated multi-step research features, making this one of the most shareable AI workflows for solopreneurs right now. It\u2019s timely because creators can instantly turn this into a side-by-side test video with clear outcomes.",
+      "sources": [
+        "https://openai.com",
+        "https://blog.google/products/gemini/",
+        "https://www.perplexity.ai/hub"
+      ]
+    },
+    {
+      "topic": "Text-to-Video for Creators: AI B-Roll in Minutes",
+      "angle": "Hook: \u201cDid you know you can generate custom B-roll from one sentence and post today?\u201d Show a 3-step pipeline: prompt \u2192 generate clip \u2192 edit in CapCut/Reels.",
+      "why_trending": "AI video generation quality and speed have improved fast, and short-form creators are actively adopting it for faceless content, explainers, and ad creatives. This is highly shareable because viewers can immediately copy the workflow for their own niche.",
+      "sources": [
+        "https://openai.com/sora",
+        "https://deepmind.google/technologies/veo/",
+        "https://runwayml.com"
+      ]
+    },
+    {
+      "topic": "MCP (Model Context Protocol): The \u2018USB-C for AI Tools\u2019",
+      "angle": "Hook: \u201cOne hidden AI standard is making your assistant actually useful across Notion, Slack, and docs\u2014without custom coding.\u201d",
+      "why_trending": "MCP is becoming a major interoperability story in AI: instead of isolated chatbots, users can connect models to real tools and data sources. It\u2019s a perfect 30\u201360s educational topic because the metaphor is simple, surprising, and actionable for productivity-focused audiences.",
+      "sources": [
+        "https://www.anthropic.com/news/model-context-protocol",
+        "https://modelcontextprotocol.io",
+        "https://github.com/modelcontextprotocol"
+      ]
+    }
+  ]
+}

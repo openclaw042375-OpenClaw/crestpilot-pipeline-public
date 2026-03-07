@@ -1,0 +1,31 @@
+{
+  "topics": [
+    {
+      "topic": "Turn one long video into 20 short clips with long-context AI",
+      "angle": "Hook: \"Did you know AI can scan an entire 2-hour recording in one prompt and find your most viral moments?\" Show a workflow using Gemini 1.5 or Claude to pull hooks, timestamps, and caption drafts.",
+      "why_trending": "Long-context models made \"repurpose at scale\" realistic for solo creators. This is timely because creators are under pressure to publish daily across TikTok/Reels/Shorts without hiring editors.",
+      "sources": [
+        "https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/",
+        "https://www.anthropic.com/news/claude-3-5-sonnet"
+      ]
+    },
+    {
+      "topic": "Real-time voice AI is replacing basic customer support scripts",
+      "angle": "Hook: \"Your next assistant might answer calls in real time\u2014with human-like voice, emotion, and interruption handling.\" Demo idea: creator sets up a voice agent to qualify leads or answer FAQs.",
+      "why_trending": "Multimodal models (text + voice + vision) made conversational AI feel dramatically more natural, which is highly shareable and directly useful for solopreneurs handling sales/support alone.",
+      "sources": [
+        "https://openai.com/index/hello-gpt-4o/",
+        "https://openai.com/index/new-tools-for-building-agents/"
+      ]
+    },
+    {
+      "topic": "AI disclosure is becoming mandatory: what creators must label now",
+      "angle": "Hook: \"Using AI images or deepfake-style edits? In many places, labeling is no longer optional.\" Break down what to disclose in 3 simple rules for posts/ads.",
+      "why_trending": "AI policy moved from theory to enforcement timelines. This is timely because creators, freelancers, and small brands increasingly face platform and legal transparency requirements for AI-generated or manipulated media.",
+      "sources": [
+        "https://www.europarl.europa.eu/news/en/press-room/20240308IPR19015/artificial-intelligence-act-meps-adopt-landmark-law",
+        "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+      ]
+    }
+  ]
+}

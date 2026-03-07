@@ -1,0 +1,22 @@
+{
+  "scripts": [
+    {
+      "topic": "MCP Is Becoming the 'USB-C' for AI Tools",
+      "hook": "Did you know one open standard can let ChatGPT or Claude connect to your apps without custom hacks?",
+      "script": "Did you know one open standard can let ChatGPT or Claude connect to your apps without custom hacks? That standard is MCP, and it\u2019s basically becoming USB-C for AI tools. Here\u2019s why this matters if you run a business solo. First, one protocol can connect your assistant to multiple apps in a clean way. Example: ask AI to pull meeting notes from Notion, draft a follow-up in Google Docs, and create a task in Linear\u2014without building three separate automations. Second, it\u2019s less brittle than chained zaps. Instead of wiring dozens of triggers that break when one field changes, MCP gives AI a more direct, structured way to use tools. Third, it\u2019s model-flexible. If you switch from one assistant to another, your workflow doesn\u2019t need a total rebuild. Translation: faster setup, fewer maintenance headaches, and better multi-tool execution. If you want, I can break down a beginner MCP stack you can set up this week.",
+      "duration_estimate": "55s"
+    },
+    {
+      "topic": "NotebookLM Audio Overviews = Instant Podcast From Your Notes",
+      "hook": "Turn messy research into a podcast-style summary in under a minute.",
+      "script": "Turn messy research into a podcast-style summary in under a minute. Here\u2019s the workflow creators are using right now with NotebookLM. Step one: drop in your raw inputs\u2014Google Docs, PDFs, links, even rough notes. Step two: hit Audio Overview, and NotebookLM generates a conversational summary you can listen to like a mini podcast. Step three: repurpose immediately. Pull key points for a Reel script, extract quote cards for a carousel, and turn the same research into a newsletter intro. The big win is compression: what used to take an hour of rereading and outlining now becomes a fast listen with clearer structure. It also helps you catch gaps in your thinking because hearing your ideas out loud exposes weak arguments fast. This is why the before-and-after demo performs so well on short-form video: chaotic notes in, polished content plan out. Want me to share a 15-minute content repurposing template using this exact flow?",
+      "duration_estimate": "50s"
+    },
+    {
+      "topic": "ChatGPT Search vs Traditional Google Workflow",
+      "hook": "Stop opening 20 tabs\u2014ask once, get cited answers, then verify fast.",
+      "script": "Stop opening 20 tabs\u2014ask once, get cited answers, then verify fast. Here\u2019s the side-by-side. Old workflow: search Google, skim headlines, open a bunch of tabs, compare conflicting takes, then manually assemble the answer. New workflow: ask ChatGPT Search a focused question, get a synthesized response with sources, then verify the top two or three citations directly. You\u2019re not skipping trust checks\u2014you\u2019re front-loading speed. For freelancers and creators, that means faster research for client briefs, scripts, and strategy docs. But here\u2019s the rule: use AI search for first-pass synthesis, not final truth. Always click through high-stakes claims, stats, and anything time-sensitive. When you do that, you get the best of both worlds: AI speed plus source-level confidence. My quick framework is simple: Ask, Scan, Verify, Save. One prompt, quick source audit, then store the best references in your notes system. If you want, I\u2019ll share my exact prompt formula for more reliable cited answers.",
+      "duration_estimate": "52s"
+    }
+  ]
+}

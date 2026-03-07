@@ -1,0 +1,25 @@
+{
+  "scripts": [
+    {
+      "topic": "Turn Notes into a Podcast in 1 Click (NotebookLM Audio Overviews)",
+      "script": "Your random notes can sound like a real 2-host podcast in 60 seconds\u2014watch this transformation. Left side: my messy research doc (bullets, links, unfinished thoughts). Right side: NotebookLM. I paste the doc, hit \"Audio Overview,\" and it generates a two-host conversation that summarizes the key ideas, connects gaps, and explains confusing parts like a show you\u2019d actually listen to. Why this is powerful: 1) you can consume your own thinking while walking or driving, 2) one doc becomes multiple assets fast\u2014audio clips, hooks, newsletter angles, 3) hearing your ideas out loud instantly exposes weak logic. Pro tip: add clear headings before generating so the hosts follow your structure better. Want my exact system to turn one rough doc into 5 content pieces in under 20 minutes? Comment \"PODCAST\" and I\u2019ll share the step-by-step workflow.",
+      "hook": "Your random notes can sound like a real 2-host podcast in 60 seconds\u2014watch this transformation.",
+      "duration_estimate": "50s",
+      "improvements": "Stronger curiosity hook with a clear time promise, faster visual setup for retention, benefits reframed around outcomes (save time, repurpose, think clearer), and CTA upgraded to a specific comment keyword for higher engagement and easier follow-up."
+    },
+    {
+      "topic": "Text-to-Video Ads with AI (Sora + New Gen Video Models)",
+      "script": "I tested whether one sentence could replace a full ad shoot\u2014and the result surprised me. Side-by-side here: left is the exact prompt, right is the generated ad clip. Prompt: \"Cinematic close-up of a minimalist water bottle on a gym bench, morning light, sweat droplets, energetic pacing, text space on top.\" In under a minute, I got usable B-roll for a Reel ad. If you want better outputs, remember this: 1) specificity wins\u2014camera angle, lighting, mood, and context matter, 2) generate batches and keep only the best 2\u20133 shots, 3) AI gives speed, but you still add brand text, offer, and CTA to make it convert. Biggest win: you can test 5 ad concepts in one afternoon before paying for a real shoot. Comment \"PROMPT\" and I\u2019ll send my plug-and-play template for hooks, demos, and testimonial-style scenes. Save this for your next launch.",
+      "hook": "I tested whether one sentence could replace a full ad shoot\u2014and the result surprised me.",
+      "duration_estimate": "55s",
+      "improvements": "Hook now creates a curiosity gap with a bold claim, script flow is tighter with proof-first framing, tactical points are more actionable, and CTA adds both comment trigger and save behavior to boost engagement and shareability."
+    },
+    {
+      "topic": "AI That Can Use a Computer for You (Agentic 'Computer Use')",
+      "script": "I gave this AI my most boring admin task\u2014and watched it do the clicks for me. I told it: \"Take these leads from this sheet, enter them into my CRM, and draft follow-up emails.\" Then it opened tabs, copied fields, pasted data, and moved through the workflow step by step like a fast intern. Why this changes the game: 1) it performs UI actions, not just chat responses, 2) it handles multi-step tasks across tools, 3) it can save solo teams hours every week on repetitive ops. Important: start with low-risk tasks and review everything before anything gets sent. Best first use cases: data entry, scheduling, expense categorization, status updates. If you want my safe setup, comment \"CHECKLIST\" and I\u2019ll share the exact guardrails I use. Send this to your ops-heavy friend.",
+      "hook": "I gave this AI my most boring admin task\u2014and watched it do the clicks for me.",
+      "duration_estimate": "55s",
+      "improvements": "Hook is more relatable and vivid, demo is framed as a real-world before/after moment, trust is improved with a safety caveat, and CTA now drives comments plus shares with a clear keyword and audience callout."
+    }
+  ]
+}

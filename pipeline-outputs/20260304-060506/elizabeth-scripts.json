@@ -1,0 +1,22 @@
+{
+  "scripts": [
+    {
+      "topic": "Turn Notes into a Podcast in 1 Click (NotebookLM Audio Overviews)",
+      "script": "Did you know your messy Google Docs can become a two-host podcast automatically? Watch this. On the left: my chaotic research doc\u2014bullets, links, half-finished thoughts. On the right: NotebookLM. I drop in the doc, click \u201cAudio Overview,\u201d and in about a minute it generates a podcast-style conversation with two AI hosts. They summarize the key ideas, connect the dots, and even explain confusing parts like they\u2019re co-hosting a show. Here\u2019s why this matters: first, it turns boring notes into content you can actually consume while walking or driving. Second, it\u2019s instant repurposing\u2014you can turn one research doc into audio clips, hooks, or a newsletter outline. Third, it helps you spot weak arguments fast because you hear your ideas out loud. Quick tip: organize your source doc with clear headings before generating audio for better results. If you want, I\u2019ll post my exact workflow to go from raw notes to 5 pieces of content in under 20 minutes.",
+      "hook": "Did you know your messy Google Docs can become a two-host podcast automatically?",
+      "duration_estimate": "50s"
+    },
+    {
+      "topic": "Text-to-Video Ads with AI (Sora + New Gen Video Models)",
+      "script": "I made a product ad from one prompt\u2014no camera, no editor. Here\u2019s the side-by-side. Left: the exact prompt. Right: the generated clip. My prompt was simple: \u201cCinematic close-up of a minimalist water bottle on a gym bench, morning light, sweat droplets, energetic pacing, text space on top.\u201d In under a minute, I got usable B-roll I could drop into a Reel ad. Three things to know: first, specificity wins\u2014include camera angle, lighting, mood, and scene context. Second, generate multiple versions, then pick the 2\u20133 strongest shots instead of hoping for one perfect output. Third, treat AI video as a creative accelerator, not autopilot\u2014add your brand text, CTA, and product truth so it actually converts. Practical use case: creators can test five ad concepts in one afternoon before spending money on a full shoot. If you want, I\u2019ll share a plug-and-play prompt template for hooks, product demos, and testimonial-style ad scenes.",
+      "hook": "I made a product ad from one prompt\u2014no camera, no editor.",
+      "duration_estimate": "55s"
+    },
+    {
+      "topic": "AI That Can Use a Computer for You (Agentic 'Computer Use')",
+      "script": "This AI doesn\u2019t just chat\u2014it clicks buttons, fills forms, and completes tasks on-screen. Let me show you a real workflow: I give it one instruction, \u201cTake these leads from this sheet, enter them into my CRM, and draft follow-up emails.\u201d Then it opens tabs, copies fields, pastes data, and moves step-by-step through the same repetitive process I\u2019d normally do myself. Why this is a big deal: first, it handles UI tasks, not just text answers. Second, it follows multi-step goals across different tools. Third, it saves solo teams serious time on admin work. Important caveat: start with low-risk tasks and always review before sending or submitting anything. Think of it like a fast intern\u2014you still need guardrails. Best first use cases are data entry, scheduling, expense categorization, and status updates. If you want, I\u2019ll do a follow-up with my \u201csafe automation checklist\u201d so you can deploy this without breaking your workflow.",
+      "hook": "This AI doesn\u2019t just chat\u2014it clicks buttons, fills forms, and completes tasks on-screen.",
+      "duration_estimate": "55s"
+    }
+  ]
+}

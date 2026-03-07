@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "skills": {
+    "agentmail": {
+      "version": "1.1.1",
+      "installedAt": 1772476120476
+    },
+    "gog": {
+      "version": "1.0.0",
+      "installedAt": 1772600374004
+    },
+    "reddit-readonly": {
+      "version": "1.0.0",
+      "installedAt": 1772748835988
+    },
+    "slack": {
+      "version": "1.0.0",
+      "installedAt": 1772776901646
+    }
+  }
+}

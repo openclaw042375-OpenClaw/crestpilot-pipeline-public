@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "modules": {
+    "ops": [
+      {
+        "id": "ops.mission-control",
+        "name": "Mission Control",
+        "route": "/ops/mission-control",
+        "owner": "main",
+        "status": "active",
+        "dependencies": ["openclaw status", "openclaw sessions", "openclaw cron"]
+      },
+      {
+        "id": "ops.cron-overview",
+        "name": "Cron Overview",
+        "route": "/ops/crons",
+        "owner": "main",
+        "status": "active",
+        "dependencies": ["openclaw cron list"]
+      }
+    ],
+    "brain": [
+      {
+        "id": "brain.model-router",
+        "name": "Model Router",
+        "route": "/brain/models",
+        "owner": "main",
+        "status": "planned",
+        "dependencies": []
+      }
+    ],
+    "laboratory": [
+      {
+        "id": "lab.experiments",
+        "name": "Experiments",
+        "route": "/lab/experiments",
+        "owner": "main",
+        "status": "planned",
+        "dependencies": []
+      }
+    ]
+  }
+}

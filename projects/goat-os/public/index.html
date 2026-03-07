@@ -1,0 +1,541 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>goat-OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Condensed&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg-1:#0b101a;--bg-2:#111b2b;--glass:rgba(25,34,52,.45);--glass-2:rgba(18,26,41,.62);--stroke:rgba(173,194,226,.18);--text:#e8edf7;--muted:#a8b4c8;--accent:#f4b44e;--font-ui:"Ubuntu",sans-serif;--font-alt:"Ubuntu Condensed","Ubuntu",sans-serif;--font-mono:"Ubuntu Mono",monospace}
+    body[data-module="ops"]{--accent:#f4b44e} body[data-module="brain"]{--accent:#72b7ff} body[data-module="laboratory"]{--accent:#57d67a}
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;color:var(--text);font-family:var(--font-ui);background:radial-gradient(1200px 600px at 20% -20%, #1f2e47 0%, transparent 50%),radial-gradient(900px 500px at 90% 0%, #1b2940 0%, transparent 45%),linear-gradient(180deg,var(--bg-2),var(--bg-1));overflow:hidden}
+    .topbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:var(--glass);border-bottom:1px solid var(--stroke);backdrop-filter:blur(12px) saturate(140%)}
+    .title{font-weight:700;color:var(--accent);text-shadow:0 0 14px color-mix(in srgb, var(--accent) 50%, transparent)} .sub{font-size:12px;color:var(--muted)}
+    .window{position:absolute;inset:56px 22px 108px;border-radius:18px;overflow:hidden;background:var(--glass-2);border:1px solid var(--stroke);backdrop-filter:blur(16px) saturate(140%);display:flex;flex-direction:column}
+    .tabs{display:flex;gap:10px;padding:10px;border-bottom:1px solid var(--stroke);background:rgba(14,21,34,.55);overflow-x:auto;user-select:none;cursor:grab}
+    .tab{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;color:#cbd8ef;background:rgba(44,59,89,.35);border:1px solid rgba(130,156,203,.2);white-space:nowrap;font-size:13px;font-family:var(--font-ui)}
+    .tab.active{background:color-mix(in srgb, var(--accent) 28%, rgba(22,30,46,.7));border-color:color-mix(in srgb, var(--accent) 55%, rgba(140,165,210,.35));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%, transparent)}
+    .content{padding:14px;display:grid;grid-template-columns:1.2fr 1fr;gap:12px;overflow:auto}
+    .card{background:rgba(15,23,37,.55);border:1px solid var(--stroke);border-radius:14px;padding:12px}
+    .card h3{margin:0 0 8px 0;font-size:14px} .muted{color:var(--muted);font-size:12px}
+    pre{margin:0;padding:10px;border-radius:10px;border:1px solid rgba(146,170,214,.14);background:rgba(10,16,27,.6);color:#b8c4da;white-space:pre-wrap;word-break:break-word;max-height:280px;overflow:auto;font-size:11px;line-height:1.45;font-family:var(--font-mono)}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.metric{background:rgba(20,30,48,.55);border:1px solid var(--stroke);border-radius:10px;padding:10px}.metric .k{font-size:18px;font-weight:700}.metric .t{font-size:11px;color:var(--muted)}
+    .dock-wrap{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 14px;border-radius:22px;background:rgba(22,31,48,.45);border:1px solid rgba(170,190,224,.22);backdrop-filter:blur(16px) saturate(150%)}
+    .dock{display:flex;gap:30px}.module{width:86px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}.module-hit{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;background:rgba(56,77,114,.25);border:1px solid rgba(152,176,218,.2);transition:.16s}.module:hover .module-hit{background:color-mix(in srgb,var(--accent) 18%, rgba(43,57,85,.46));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 55%, transparent)}.module.active .module-hit{background:color-mix(in srgb,var(--accent) 25%, rgba(55,74,110,.56));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 60%, transparent)}
+    .module label{font-family:var(--font-alt)}
+    .hidden{display:none !important}
+
+    .lab-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+    .list{border:1px solid var(--stroke);border-radius:10px;background:rgba(10,16,27,.45);overflow:auto;max-height:52vh;padding:8px}
+    .row{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid rgba(146,170,214,.14);border-radius:10px;background:rgba(14,21,34,.55);margin-bottom:8px}
+    .row .meta{font-size:11px;color:var(--muted);font-family:var(--font-mono)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+    .mini-card{border:1px solid rgba(146,170,214,.14);border-radius:10px;background:rgba(14,21,34,.55);padding:10px}
+    .mini-card .title{font-size:13px;font-weight:700;color:var(--text);text-shadow:none}
+    .mini-card .meta{font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-top:4px}
+    .pill{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--stroke)}
+    .pill.success{color:#7de4ae}.pill.failed{color:#ff9a9a}.pill.unknown{color:#c8d2e4}
+    .btn{border:none;background:#3f6dd0;color:#fff;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:12px}
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:40}
+    .overlay.open{display:flex}
+    .overlay-card{width:75vw;height:75vh;background:rgba(8,12,20,.92);border:1px solid var(--stroke);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+    .overlay-top{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid var(--stroke)}
+    .overlay-card iframe{flex:1;border:0;background:#0b101a}
+    .agent-overlay-body{padding:10px;overflow:auto;height:100%}
+    .agent-session-card{border:1px solid rgba(146,170,214,.14);border-radius:10px;background:rgba(14,21,34,.55);padding:10px;margin-bottom:8px}
+    .agent-session-card .k{font-size:12px;font-family:var(--font-mono);color:#d2def3}
+    .agent-session-card .m{font-size:11px;color:var(--muted)}
+
+    .briefs-layout{display:grid;grid-template-columns:320px 1fr;gap:12px;height:100%}
+    .brief-list-wrap{display:flex;flex-direction:column;gap:10px}
+    .brief-toolbar{display:flex;gap:8px;align-items:center}
+    .brief-toolbar input{width:100%;background:rgba(12,18,30,.7);border:1px solid var(--stroke);border-radius:8px;color:var(--text);padding:8px 10px;font-family:var(--font-ui)}
+    .brief-list{border:1px solid var(--stroke);border-radius:10px;background:rgba(10,16,27,.45);overflow:auto;max-height:60vh}
+    .brief-item{padding:10px 12px;border-bottom:1px solid rgba(146,170,214,.12);cursor:pointer;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+    .brief-item small{color:var(--muted);font-family:var(--font-mono)}
+    .brief-item:hover{background:rgba(70,95,140,.2)} .brief-item.active{background:color-mix(in srgb,var(--accent) 25%, rgba(35,50,76,.4))}
+    .brief-meta{display:flex;gap:10px;flex-wrap:wrap}
+    .chip{font-size:11px;padding:4px 8px;border:1px solid var(--stroke);border-radius:999px;color:var(--muted);background:rgba(12,18,30,.6)}
+    .markdown{border:1px solid var(--stroke);border-radius:10px;background:rgba(10,16,27,.45);padding:14px;overflow:auto;max-height:60vh}
+    .markdown h1,.markdown h2,.markdown h3{color:var(--accent)}
+    .markdown code{font-family:var(--font-mono);background:rgba(255,255,255,.06);padding:2px 5px;border-radius:5px}
+  </style>
+</head>
+<body data-module="ops">
+  <div class="topbar"><div class="title">goat-OS</div><div class="sub" id="moduleSub">ops / mission-control</div></div>
+  <div class="window">
+    <div class="tabs" id="tabs">
+      <div class="tab active" data-tab="mission-control"><i data-lucide="radar"></i>Mission Control</div>
+      <div class="tab" data-tab="team-room"><i data-lucide="users"></i>Team Room</div>
+      <div class="tab" data-tab="cron-overview"><i data-lucide="clock-3"></i>Cron Overview</div>
+      <div class="tab hidden" data-tab="daily-briefs"><i data-lucide="notebook-pen"></i>Daily Briefs</div>
+    </div>
+
+    <div class="content" id="opsView">
+      <div class="card">
+        <h3>Mission Control Preview</h3>
+        <div class="metrics">
+          <div class="metric"><div class="k" id="model">loading</div><div class="t">Model</div></div>
+          <div class="metric"><div class="k" id="sessionCount">-</div><div class="t">Active Sessions</div></div>
+          <div class="metric"><div class="k" id="cronCount">-</div><div class="t">Cron Jobs</div></div>
+        </div>
+      </div>
+      <div class="card"><h3>Sessions (live)</h3><div class="cards" id="sessionsCards"></div></div>
+      <div class="card"><h3>Crons (live)</h3><div class="cards" id="cronsCards"></div></div>
+      <div class="card"><h3>Agents (live)</h3><div class="cards" id="agentsCards"></div></div>
+      <div class="card"><h3>Status</h3><div class="muted" id="statusLine">loading…</div></div>
+    </div>
+
+    <div class="content hidden" id="teamRoomView">
+      <div class="card" style="grid-column:1 / span 2">
+        <h3>Zero Signal Team Room</h3>
+        <div class="muted">Interactive room to message Zero Signal employees directly.</div>
+        <div class="lab-grid" style="margin-top:10px">
+          <div class="card">
+            <h3>Members</h3>
+            <div class="list" id="teamMembers"></div>
+          </div>
+          <div class="card">
+            <h3>Conversation</h3>
+            <div style="display:flex;gap:8px;margin-bottom:8px">
+              <input id="teamMessage" placeholder="Type a message to selected employees..." style="width:100%;background:rgba(12,18,30,.7);border:1px solid var(--stroke);border-radius:8px;color:var(--text);padding:8px 10px;font-family:var(--font-ui)">
+              <button class="btn" onclick="sendTeamMessage()">Send</button>
+            </div>
+            <div style="display:flex;gap:8px;margin-bottom:8px">
+              <input id="meetingAgenda" placeholder="Meeting agenda (natural language)..." style="width:100%;background:rgba(12,18,30,.7);border:1px solid var(--stroke);border-radius:8px;color:var(--text);padding:8px 10px;font-family:var(--font-ui)">
+              <select id="meetingRounds" class="btn" style="min-width:92px"><option value="1">1 round</option><option value="2" selected>2 rounds</option><option value="3">3 rounds</option></select>
+              <button class="btn" onclick="startMeetingMode()">Start Meeting Mode</button>
+            </div>
+            <div class="list" id="teamReplies"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content hidden" id="brainView">
+      <div class="card" style="grid-column:1 / span 2">
+        <h3>Daily Briefs</h3>
+        <div class="muted">Latest brief loads by default. Left menu is full history.</div>
+        <div class="brief-meta" style="margin-top:8px">
+          <span class="chip" id="briefCount">0 briefs</span>
+          <span class="chip" id="latestBrief">Latest: -</span>
+          <span class="chip" id="selectedBrief">Selected: -</span>
+        </div>
+        <div class="briefs-layout" style="margin-top:10px">
+          <div class="brief-list-wrap">
+            <div class="brief-toolbar">
+              <input id="briefSearch" placeholder="Filter briefs by name..." />
+            </div>
+            <div class="brief-list" id="briefList"></div>
+          </div>
+          <div class="markdown" id="briefRender">No daily briefs yet. Add markdown files under <code>projects/goat-os/data/daily-briefs</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content hidden" id="labView">
+      <div class="card" style="grid-column:1 / span 2">
+        <h3>Laboratory Dashboard</h3>
+        <div class="muted">Prototype staging, overnight build logs, and self-improvement build tracking.</div>
+        <div class="lab-grid" style="margin-top:10px">
+          <div class="card">
+            <h3>Prototypes</h3>
+            <div class="list" id="protoList"></div>
+          </div>
+          <div class="card">
+            <h3>Overnight + Self-Improvement Builds</h3>
+            <div class="list" id="buildList"></div>
+          </div>
+          <div class="card">
+            <h3>Staged Ideas</h3>
+            <div class="list" id="ideaList"></div>
+          </div>
+          <div class="card">
+            <h3>Agents (live)</h3>
+            <div class="list" id="labAgents"></div>
+          </div>
+          <div class="card">
+            <h3>Actions</h3>
+            <div class="muted">Add prototype folders under <code>projects/goat-os/data/lab/prototypes</code> with <code>prototype.json</code>.</div>
+            <div style="margin-top:10px"><button class="btn" onclick="loadLab()">Refresh Lab</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="protoOverlay">
+    <div class="overlay-card">
+      <div class="overlay-top"><strong id="overlayTitle">Prototype Preview</strong><button class="btn" onclick="closeOverlay()">Close</button></div>
+      <iframe id="protoFrame" src="about:blank"></iframe>
+    </div>
+  </div>
+
+  <div class="overlay" id="agentOverlay">
+    <div class="overlay-card">
+      <div class="overlay-top"><strong id="agentOverlayTitle">Agent Activity</strong><button class="btn" onclick="closeAgentOverlay()">Close</button></div>
+      <div class="agent-overlay-body" id="agentOverlayBody">Loading...</div>
+    </div>
+  </div>
+
+  <div class="dock-wrap"><div class="dock">
+    <div class="module active" data-module="ops"><div class="module-hit"><i data-lucide="wrench"></i></div><label>Ops</label></div>
+    <div class="module" data-module="brain"><div class="module-hit"><i data-lucide="brain"></i></div><label>Brain</label></div>
+    <div class="module" data-module="laboratory"><div class="module-hit"><i data-lucide="flask-conical"></i></div><label>Lab</label></div>
+  </div></div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    lucide.createIcons();
+    const tabs = document.getElementById('tabs');
+    let drag=false,startX=0;
+    tabs.addEventListener('mousedown',e=>{drag=true;startX=e.clientX;tabs.style.cursor='grabbing';});
+    window.addEventListener('mouseup',()=>{drag=false;tabs.style.cursor='grab';});
+    window.addEventListener('mousemove',e=>{if(!drag)return;tabs.scrollLeft -= (e.clientX-startX);startX=e.clientX;});
+
+    const modules=[...document.querySelectorAll('.module')];
+    const tabsEls=[...document.querySelectorAll('.tab')];
+    const opsView=document.getElementById('opsView');
+    const teamRoomView=document.getElementById('teamRoomView');
+    const brainView=document.getElementById('brainView');
+    const labView=document.getElementById('labView');
+    let teamMembers=[];
+
+    function setModule(mod){
+      document.body.setAttribute('data-module',mod);
+      modules.forEach(m=>m.classList.toggle('active', m.dataset.module===mod));
+      document.getElementById('moduleSub').textContent = `${mod} / ${mod==='brain'?'daily-briefs':'dashboard'}`;
+
+      // Dashboard is default root view per module (no dashboard tab).
+      opsView.classList.toggle('hidden', mod!=='ops');
+      teamRoomView.classList.add('hidden');
+      brainView.classList.toggle('hidden', mod!=='brain');
+      labView.classList.toggle('hidden', mod!=='laboratory');
+
+      tabsEls.forEach(t=>{
+        if(mod==='ops') {
+          t.classList.toggle('hidden', !(t.dataset.tab==='mission-control' || t.dataset.tab==='team-room' || t.dataset.tab==='cron-overview'));
+        } else if(mod==='brain') {
+          t.classList.toggle('hidden', t.dataset.tab!=='daily-briefs');
+        } else {
+          t.classList.add('hidden');
+        }
+      });
+
+      tabsEls.forEach(t=>t.classList.remove('active'));
+      const defaultTab = tabsEls.find(t=>!t.classList.contains('hidden'));
+      if(defaultTab) defaultTab.classList.add('active');
+
+      if(mod==='brain') loadBriefs();
+      if(mod==='laboratory') loadLab();
+    }
+
+    async function refreshMission(){
+      const d = await (await fetch('/api/mission-control')).json();
+      document.getElementById('model').textContent = (d.model||'unknown').replace(/^.*\//,'');
+      document.getElementById('sessionCount').textContent = d.activeSessions ?? '-';
+      document.getElementById('cronCount').textContent = d.cronTotal ?? '-';
+      const sessionsOut = (d.sessions.stdout || d.sessions.stderr || '').split('\n').filter(Boolean);
+      const cronsOut = (d.crons.stdout || d.crons.stderr || '').split('\n').filter(Boolean);
+
+      const sessionsCards = document.getElementById('sessionsCards');
+      sessionsCards.innerHTML = '';
+      sessionsOut.slice(0,12).forEach(line=>{
+        const card=document.createElement('div'); card.className='mini-card';
+        const parts=line.split('|').map(x=>x.trim());
+        card.innerHTML = `<div class="title">${parts[0]||line}</div><div class="meta">${(parts.slice(1).join(' | ')||'live')}</div>`;
+        sessionsCards.appendChild(card);
+      });
+
+      const cronsCards = document.getElementById('cronsCards');
+      cronsCards.innerHTML = '';
+      cronsOut.forEach(line=>{
+        const card=document.createElement('div'); card.className='mini-card';
+        const parts=line.split('|').map(x=>x.trim());
+        card.innerHTML = `<div class="title">${parts[0]||line}</div><div class="meta">${(parts.slice(1).join(' | ')||'live')}</div>`;
+        cronsCards.appendChild(card);
+      });
+
+      const agentsCards = document.getElementById('agentsCards');
+      agentsCards.innerHTML = '';
+      (d.agents||[]).forEach(a=>{
+        const card=document.createElement('div'); card.className='mini-card';
+        card.style.cursor = (a.state==='active' || a.state==='online') ? 'pointer' : 'default';
+        card.innerHTML = `<div class="title">${a.id} <span class="pill ${a.state==='active'?'success':a.state==='offline'?'failed':'unknown'}">${a.state}</span></div><div class="meta">${a.model} | ${a.lastSeenMinutes==null?'never':a.lastSeenMinutes+'m ago'}</div>`;
+        if(a.state==='active' || a.state==='online') card.onclick = ()=>openAgentOverlay(a.id);
+        agentsCards.appendChild(card);
+      });
+
+      document.getElementById('statusLine').textContent = d.cronFailures > 0 ? `${d.cronFailures} cron failure(s) detected.` : 'No cron failures reported.';
+    }
+
+    let briefCache=[];
+    let selectedBriefName=null;
+
+    function fmtDate(ms){
+      try { return new Date(ms).toLocaleDateString(); } catch { return '-'; }
+    }
+
+    function renderBriefList(filter=''){
+      const listEl=document.getElementById('briefList');
+      const q=(filter||'').toLowerCase().trim();
+      const rows = briefCache.filter(i=>i.name.toLowerCase().includes(q));
+      listEl.innerHTML='';
+      rows.forEach(item=>{
+        const row=document.createElement('div');
+        row.className='brief-item'+(item.name===selectedBriefName?' active':'');
+        row.innerHTML=`<span>${item.name}</span><small>${fmtDate(item.mtimeMs)}</small>`;
+        row.onclick=()=>openBrief(item.name);
+        listEl.appendChild(row);
+      });
+    }
+
+    async function loadBriefs(){
+      const renderEl=document.getElementById('briefRender');
+      const resp = await fetch('/api/daily-briefs');
+      const data = await resp.json();
+      briefCache = data.items || [];
+      document.getElementById('briefCount').textContent = `${briefCache.length} brief${briefCache.length===1?'':'s'}`;
+      document.getElementById('latestBrief').textContent = `Latest: ${data.latest || '-'}`;
+
+      if(!briefCache.length){
+        renderEl.innerHTML='No daily briefs yet. Add markdown files under <code>projects/goat-os/data/daily-briefs</code>.';
+        document.getElementById('selectedBrief').textContent='Selected: -';
+        renderBriefList('');
+        return;
+      }
+
+      selectedBriefName = selectedBriefName && briefCache.find(b=>b.name===selectedBriefName) ? selectedBriefName : (data.latest || briefCache[0].name);
+      renderBriefList(document.getElementById('briefSearch')?.value || '');
+      openBrief(selectedBriefName);
+    }
+
+    async function openBrief(name){
+      selectedBriefName = name;
+      const renderEl=document.getElementById('briefRender');
+      const res=await fetch(`/api/daily-briefs/${encodeURIComponent(name)}`);
+      const data=await res.json();
+      if(!data.markdown){ renderEl.textContent='Brief unavailable.'; return; }
+      renderEl.innerHTML = marked.parse(data.markdown);
+
+      // Rule: brief links never replace the OS tab.
+      renderEl.querySelectorAll('a').forEach(a => {
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener noreferrer');
+      });
+
+      document.getElementById('selectedBrief').textContent = `Selected: ${name}`;
+      renderBriefList(document.getElementById('briefSearch')?.value || '');
+    }
+
+    function closeOverlay(){
+      document.getElementById('protoOverlay').classList.remove('open');
+      document.getElementById('protoFrame').src = 'about:blank';
+    }
+
+    function closeAgentOverlay(){
+      document.getElementById('agentOverlay').classList.remove('open');
+      document.getElementById('agentOverlayBody').innerHTML = 'Loading...';
+    }
+
+    function cleanText(t=''){
+      return String(t)
+        .replace(/\[\[reply_to_current\]\]/gi,'')
+        .replace(/`{1,3}/g,'')
+        .replace(/\s+/g,' ')
+        .trim();
+    }
+
+    function shortPathAware(t=''){
+      const c = cleanText(t);
+      return c
+        .replace(/\/Users\/openclaw\/\.openclaw\/workspace\//g,'workspace/')
+        .slice(0, 380);
+    }
+
+    function humanAge(ageMs){
+      if(ageMs == null) return 'unknown time';
+      const m = Math.round(ageMs/60000);
+      if(m < 1) return 'just now';
+      if(m < 60) return `${m} minute${m===1?'':'s'} ago`;
+      const h = Math.round(m/60);
+      return `${h} hour${h===1?'':'s'} ago`;
+    }
+
+    async function openAgentOverlay(agentId){
+      document.getElementById('agentOverlayTitle').textContent = `Agent Activity: ${agentId}`;
+      document.getElementById('agentOverlay').classList.add('open');
+      const body = document.getElementById('agentOverlayBody');
+      body.innerHTML = 'Loading...';
+      const r = await fetch(`/api/agents/${encodeURIComponent(agentId)}/activity`);
+      const d = await r.json();
+      const sessions = d.sessions || [];
+      if(!sessions.length){
+        body.innerHTML = '<div class="agent-session-card"><div class="k">No sessions found for this agent.</div></div>';
+        return;
+      }
+      body.innerHTML = sessions.slice(0,20).map((s, idx)=>{
+        const when = humanAge(s.ageMs);
+        const task = shortPathAware(s.task || 'No recent task captured');
+        const out = shortPathAware(s.latestOutput || 'No assistant output captured yet');
+        const model = `${s.modelProvider || 'provider'} / ${s.model || 'model'}`;
+        const toolPart = s.lastTool ? ` Last tool used: ${s.lastTool}.` : '';
+        return `<div class="agent-session-card"><div class="k">Session ${idx+1}</div><div class="m">${s.kind || 'direct'} session from ${when}. Model: ${model}.${toolPart}</div><div class="m" style="margin-top:8px"><strong>What it was asked to do</strong><br>${task}</div><div class="m" style="margin-top:8px"><strong>What it last reported</strong><br>${out}</div></div>`;
+      }).join('');
+    }
+
+    function openPrototype(name, url){
+      if(!url) return;
+      document.getElementById('overlayTitle').textContent = `Prototype: ${name}`;
+      document.getElementById('protoFrame').src = url;
+      document.getElementById('protoOverlay').classList.add('open');
+    }
+
+    async function loadTeamMembers(){
+      const d = await (await fetch('/api/team-room/members')).json();
+      teamMembers = d.members || [];
+      const el = document.getElementById('teamMembers');
+      el.innerHTML = '';
+      if(!teamMembers.length){
+        el.innerHTML = '<div class="row"><span>No Zero Signal members found.</span></div>';
+        return;
+      }
+      teamMembers.forEach(m=>{
+        const row=document.createElement('div');
+        row.className='row';
+        row.innerHTML = `<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-member="${m.id}" checked> <span>${m.id}</span></label><div class="meta">${m.model||'-'}</div>`;
+        el.appendChild(row);
+      });
+    }
+
+    async function sendTeamMessage(){
+      const text = (document.getElementById('teamMessage').value || '').trim();
+      if(!text) return;
+      const targets = [...document.querySelectorAll('#teamMembers input[type=checkbox]:checked')].map(i=>i.dataset.member);
+      if(!targets.length) return;
+      const r = await fetch('/api/team-room/send', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ text, targets }) });
+      const d = await r.json();
+      const replies = document.getElementById('teamReplies');
+      (d.results||[]).forEach(x=>{
+        const row=document.createElement('div');
+        row.className='row';
+        row.innerHTML = `<div><div>${x.agentId}</div><div class="meta">${x.ok?'responded':'error'}</div></div><div style="max-width:70%" class="meta">${(x.reply||'').slice(0,420).replace(/\n/g,' ')}</div>`;
+        replies.prepend(row);
+      });
+      document.getElementById('teamMessage').value='';
+    }
+
+    async function startMeetingMode(){
+      const agenda = (document.getElementById('meetingAgenda').value || '').trim();
+      if(!agenda) return;
+      const rounds = Number(document.getElementById('meetingRounds').value || 2);
+      const targets = [...document.querySelectorAll('#teamMembers input[type=checkbox]:checked')].map(i=>i.dataset.member);
+      if(!targets.length) return;
+      const replies = document.getElementById('teamReplies');
+      const hdr=document.createElement('div'); hdr.className='row';
+      hdr.innerHTML = `<div><div>Meeting Mode</div><div class="meta">${targets.join(' → ')} | ${rounds} round(s)</div></div><div class="meta">${agenda}</div>`;
+      replies.prepend(hdr);
+
+      const r = await fetch('/api/team-room/meeting', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ facilitator:'Carlos', agenda, targets, rounds })
+      });
+      const d = await r.json();
+      (d.turns||[]).slice().reverse().forEach(t=>{
+        const row=document.createElement('div');
+        row.className='row';
+        row.innerHTML = `<div><div>Round ${t.round} · ${t.agentId}</div><div class="meta">${t.ok?'spoke':'error'}</div></div><div style="max-width:70%" class="meta">${(t.reply||'').slice(0,420).replace(/\n/g,' ')}</div>`;
+        replies.prepend(row);
+      });
+      const sum=document.createElement('div'); sum.className='row';
+      sum.innerHTML = `<div><div>Meeting Summary</div><div class="meta">auto</div></div><div style="max-width:70%" class="meta">${(d.summary||'').slice(0,700).replace(/\n/g,' ')}</div>`;
+      replies.prepend(sum);
+    }
+
+    async function loadLab(){ 
+      const [d, mc] = await Promise.all([
+        (await fetch('/api/lab/overview')).json(),
+        (await fetch('/api/mission-control')).json()
+      ]);
+
+      const protoList = document.getElementById('protoList');
+      protoList.innerHTML = '';
+      if(!d.prototypes?.length){
+        protoList.innerHTML = '<div class="row"><span>No prototypes staged yet.</span></div>';
+      } else {
+        d.prototypes.forEach(p => {
+          const row = document.createElement('div');
+          row.className = 'row';
+          row.innerHTML = `<div><div>${p.name}</div><div class="meta">${p.devCommand || 'No dev command'}</div></div><div>${p.url ? '<button class="btn">Open</button>' : '<span class="pill unknown">No URL</span>'}</div>`;
+          if(p.url) row.querySelector('button').onclick = ()=>openPrototype(p.name, p.url);
+          protoList.appendChild(row);
+        });
+      }
+
+      const buildList = document.getElementById('buildList');
+      buildList.innerHTML = '';
+      if(!d.overnightBuilds?.length){
+        buildList.innerHTML = '<div class="row"><span>No overnight build logs yet.</span></div>';
+      } else {
+        d.overnightBuilds.slice(0, 20).forEach(b => {
+          const row = document.createElement('div');
+          row.className = 'row';
+          row.innerHTML = `<div><div>${b.name}</div><div class="meta">${new Date(b.mtimeMs).toLocaleString()}</div></div><span class="pill ${b.status}">${b.status}</span>`;
+          buildList.appendChild(row);
+        });
+      }
+
+      const ideaList = document.getElementById('ideaList');
+      ideaList.innerHTML = '';
+      if(!d.ideas?.length){
+        ideaList.innerHTML = '<div class="row"><span>No staged ideas yet.</span></div>';
+      } else {
+        d.ideas.forEach(name => {
+          const row = document.createElement('div');
+          row.className = 'row';
+          row.innerHTML = `<div>${name}</div><div class="meta">staged</div>`;
+          ideaList.appendChild(row);
+        });
+      }
+
+      const labAgents = document.getElementById('labAgents');
+      labAgents.innerHTML = '';
+      (mc.agents||[]).forEach(a=>{
+        const row = document.createElement('div');
+        row.className = 'row';
+        row.style.cursor = (a.state==='active' || a.state==='online') ? 'pointer' : 'default';
+        row.innerHTML = `<div><div>${a.id}</div><div class="meta">${a.model}</div></div><div><span class="pill ${a.state==='active'?'success':a.state==='offline'?'failed':'unknown'}">${a.state}</span></div>`;
+        if(a.state==='active' || a.state==='online') row.onclick = ()=>openAgentOverlay(a.id);
+        labAgents.appendChild(row);
+      });
+    }
+
+    modules.forEach(m=>m.addEventListener('click',()=>setModule(m.dataset.module)));
+    tabsEls.forEach(t=>t.addEventListener('click', ()=>{
+      tabsEls.forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      if(t.dataset.tab==='daily-briefs') {
+        setModule('brain');
+      } else if(t.dataset.tab==='team-room') {
+        setModule('ops');
+        opsView.classList.add('hidden');
+        teamRoomView.classList.remove('hidden');
+        loadTeamMembers();
+      } else {
+        teamRoomView.classList.add('hidden');
+        if(document.body.getAttribute('data-module')==='ops') opsView.classList.remove('hidden');
+      }
+    }));
+
+    document.getElementById('briefSearch').addEventListener('input', (e)=>renderBriefList(e.target.value));
+
+    setModule('ops');
+    refreshMission();
+    setInterval(()=>{ if(document.body.getAttribute('data-module')==='brain') loadBriefs(); }, 30000);
+  </script>
+</body>
+</html>

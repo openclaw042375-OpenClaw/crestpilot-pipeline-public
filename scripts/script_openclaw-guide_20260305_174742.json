@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-05T17:47:42.017932",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": null,
+  "word_count": 152,
+  "char_count": 854,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_174742.txt"
+}

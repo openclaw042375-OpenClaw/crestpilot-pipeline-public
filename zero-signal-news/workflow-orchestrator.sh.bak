@@ -1,0 +1,74 @@
+#!/bin/bash
+# Zero Signal News Workflow Orchestrator
+# Triggers the full pipeline using existing HeyGen video pipeline infrastructure
+
+set -e
+
+WORKFLOW_DIR="/Users/openclaw/.openclaw/workspace/zero-signal-news"
+HEYGEN_PIPELINE="/Users/openclaw/.openclaw/workspace/skills/heygen-video/scripts/run_pipeline.sh"
+LOG_DIR="$WORKFLOW_DIR/logs"
+TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+LOG_FILE="$LOG_DIR/zero-signal-news_${TIMESTAMP}.log"
+
+# Logging functions
+log() {
+    echo "[$(date -Iseconds)] $1" | tee -a "$LOG_FILE"
+}
+
+error() {
+    echo "[$(date -Iseconds)] ERROR: $1" | tee -a "$LOG_FILE" >&2
+}
+
+# Parse arguments
+DRY_RUN=false
+VERBOSE=false
+
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        --dry-run)
+            DRY_RUN=true
+            shift
+            ;;
+        --verbose)
+            VERBOSE=true
+            shift
+            ;;
+        *)
+            shift
+            ;;
+    esac
+done
+
+log "=== Zero Signal News Workflow Started ==="
+log "Dry Run: $DRY_RUN | Verbose: $VERBOSE"
+log "Using HeyGen pipeline: $HEYGEN_PIPELINE"
+
+# The existing HeyGen pipeline already handles:
+# 1. Research (via research_topics.py)
+# 2. Script generation (via run_script_writer.py / video_agent.py)
+# 3. HeyGen submission
+# 4. Polling & download
+# 5. X posting
+# 6. Archiving
+
+# Simply invoke the existing pipeline with informational mode
+log "Triggering HeyGen video pipeline in informational mode..."
+
+PIPELINE_ARGS="--content-mode informational"
+
+if [ "$DRY_RUN" = true ]; then
+    PIPELINE_ARGS="$PIPELINE_ARGS --dry-run"
+fi
+
+if [ "$VERBOSE" = true ]; then
+    PIPELINE_ARGS="$PIPELINE_ARGS --verbose"
+fi
+
+# Run the pipeline
+if ! bash "$HEYGEN_PIPELINE" $PIPELINE_ARGS 2>&1 | tee -a "$LOG_FILE"; then
+    error "Pipeline failed"
+    exit 1
+fi
+
+log "=== Zero Signal News Workflow Complete ==="
+log "Full logs: $LOG_FILE"

@@ -1,0 +1,9 @@
+Did you guys see this? Scientists just released an open-source AI that was trained on trillions of DNA bases — like, literally the building blocks of all life on Earth.
+
+So here's what happened: Instead of training AI on words or images, they trained it on genetic sequences from millions of organisms. And now this model can predict things like how mutations might affect diseases or how proteins will fold — stuff that used to take researchers years to figure out.
+
+Why does this matter? Because it's open source. That means any researcher anywhere can use it to speed up drug development, understand rare diseases, or even work on personalized medicine without needing a billion-dollar lab.
+
+The practical takeaway? We're entering an era where AI doesn't just write our emails — it could literally help cure diseases faster.
+
+What do you think — does this excite you or freak you out a little? Drop a comment and follow for more science news that actually affects your life.

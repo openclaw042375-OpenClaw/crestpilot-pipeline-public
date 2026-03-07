@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-05T19:02:17.190610",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": "15 AI Tools for Solopreneurs to Scale Smarter in 2025 - Reddit",
+  "word_count": 166,
+  "char_count": 962,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_190217.txt"
+}

@@ -1,0 +1,16 @@
+[2026-03-05T20:22:40-05:00] === Zero Signal News Workflow Started ===
+[2026-03-05T20:22:40-05:00] Dry Run: true | Verbose: false | All: false
+[2026-03-05T20:22:40-05:00] Using HeyGen pipeline: /Users/openclaw/.openclaw/workspace/skills/heygen-video/scripts/run_pipeline.sh
+[2026-03-05T20:22:40-05:00] Triggering video production pipeline...
+[2026-03-05 20:22:40] Config loaded:
+[2026-03-05 20:22:40]   API keys: openclaw.json
+[2026-03-05 20:22:40]   HeyGen config: pipeline-config.json
+[2026-03-05 20:22:40]   Avatars: 7
+[2026-03-05 20:22:40]   Voice: 0f9d28d96367499192de60df46eec019
+[2026-03-05 20:22:40]   Dimensions: 720x1280
+[2026-03-05 20:22:40]   Poll: every 120s, timeout 2100s
+[2026-03-05 20:22:40] Preflight passed
+[2026-03-05 20:22:40] No approved scripts found in /Users/openclaw/.openclaw/workspace/scripts/approved
+[2026-03-05 20:22:40] Waiting for agent team (Wendy → Elizabeth → Lay → TJ) to produce approved scripts.
+[2026-03-05T20:22:40-05:00] === Zero Signal News Workflow Complete ===
+[2026-03-05T20:22:40-05:00] Full logs: /Users/openclaw/.openclaw/workspace/zero-signal-news/logs/zero-signal-news_20260305_202240.log

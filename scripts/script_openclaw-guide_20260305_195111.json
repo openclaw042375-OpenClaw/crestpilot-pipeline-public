@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-05T19:51:11.147087",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": "Large genome model: Open source AI trained on trillions of bases",
+  "word_count": 167,
+  "char_count": 977,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_195111.txt"
+}

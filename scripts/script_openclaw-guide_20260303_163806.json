@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-03T16:38:06.244659",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": "Best ai tools for solopreneurs: Comparison for 2026 | siift",
+  "word_count": 167,
+  "char_count": 992,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260303_163806.txt"
+}

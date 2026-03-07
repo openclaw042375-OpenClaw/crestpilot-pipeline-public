@@ -1,0 +1,47 @@
+{
+  "heygen": {
+    "avatars": [
+      "2fbf6cb5918b4948b60efff54825d45a",
+      "9935dab6ee4943bf8f23a6a08a3844ee",
+      "a12eda9aa6444d9eaef2dbb378b8135d",
+      "c47c01c77a19472ea241e0c50ea1b4b2",
+      "10a871bdce7c4e969c150f1be2a916fb"
+    ],
+    "rotation": "sequential",
+    "rotationIndexFile": "/Users/openclaw/.openclaw/workspace/video_library/.avatar_rotation_index",
+    "voice": "0f9d28d96367499192de60df46eec019",
+    "dimensions": {
+      "width": 720,
+      "height": 1280
+    },
+    "polling": {
+      "intervalSeconds": 120,
+      "timeoutSeconds": 2100
+    },
+    "downloadRetries": 3,
+    "minFileSize": 50000,
+    "postprocess": {
+      "removeOutroSeconds": 2.2
+    }
+  },
+  "pipeline": {
+    "content_schedule": {
+      "06:00": "informational",
+      "08:00": "informational",
+      "12:00": "informational",
+      "16:00": "informational",
+      "18:00": "informational",
+      "20:00": "informational"
+    },
+    "log_file": "/Users/openclaw/.openclaw/workspace/logs/pipeline.log",
+    "video_library_dir": "/Users/openclaw/.openclaw/workspace/video_library"
+  },
+  "twitter": {
+    "consumer_key": "S3QEN8nZPpPIKLo8BIDU2LaC0",
+    "consumer_secret": "kRlSwpXp0bn4ybUcUd5ghauA9WcxgAbFSaQFFcfjpBYTZ1o7XB",
+    "access_token": "2025434788090576900-2dwz2YuSF8VlyNidfCSaytOK5csHlI",
+    "access_token_secret": "Q8rsYBfTqptJl3Amj2D0S2i1lG8ip8AHC3nEJMDajzOPX",
+    "oauth2_client_id": "SFZiX0hxdUFwQTNGTHBBNFhrZ0M6MTpjaQ",
+    "oauth2_client_secret": "JDMANhcPQQit3Egxp4uFDNTBdPYeBIpIb_aavGNif0fVoDrw1w"
+  }
+}

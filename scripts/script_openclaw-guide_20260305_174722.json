@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-05T17:47:22.614488",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": "7 AI Tools Solopreneurs Are Using to Build 7-Figure Businesses ...",
+  "word_count": 175,
+  "char_count": 1069,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_174722.txt"
+}

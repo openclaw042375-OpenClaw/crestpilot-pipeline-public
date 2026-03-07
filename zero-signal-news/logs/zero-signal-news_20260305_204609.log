@@ -1,0 +1,42 @@
+[2026-03-05T20:46:09-05:00] === Zero Signal News Workflow Started ===
+[2026-03-05T20:46:09-05:00] Dry Run: false | Verbose: false | All: false | Skip Agents: false
+[2026-03-05T20:46:09-05:00] Approved scripts already present; skipping upstream agent stages.
+[2026-03-05T20:46:09-05:00] Triggering video production pipeline...
+[2026-03-05 20:46:09] Config loaded:
+[2026-03-05 20:46:09]   API keys: openclaw.json
+[2026-03-05 20:46:09]   HeyGen config: pipeline-config.json
+[2026-03-05 20:46:09]   Avatars: 7
+[2026-03-05 20:46:09]   Voice: 0f9d28d96367499192de60df46eec019
+[2026-03-05 20:46:09]   Dimensions: 720x1280
+[2026-03-05 20:46:09]   Poll: every 120s, timeout 2100s
+[2026-03-05 20:46:09] Preflight passed
+[2026-03-05 20:46:09] Found approved script: script_1_gpt54_workflow_shift_20260305_2042.txt
+[2026-03-05 20:46:09] Avatar rotation: index 0 of 7 → 2fbf6cb5918b...
+[2026-03-05 20:46:09] 
+[2026-03-05 20:46:09] ═══════════════════════════════════════════
+[2026-03-05 20:46:09]   Z E R O   S I G N A L   v4.0
+[2026-03-05 20:46:09]   2026-03-05 20:46
+[2026-03-05 20:46:09] ═══════════════════════════════════════════
+[2026-03-05 20:46:09] Script:   script_1_gpt54_workflow_shift_20260305_2042.txt
+[2026-03-05 20:46:09] Avatar:   2fbf6cb5918b4948b60efff54825d45a (rotation)
+[2026-03-05 20:46:09] Voice:    0f9d28d96367499192de60df46eec019
+[2026-03-05 20:46:09] Size:     720x1280
+[2026-03-05 20:46:09] 
+[2026-03-05 20:46:09] --- Extracting script text ---
+[2026-03-05 20:46:09] Script text: 120 words
+[2026-03-05 20:46:09] --- STEP 1: Lock Script ---
+[2026-03-05 20:46:09] Locked: script_1_gpt54_workflow_shift_20260305_2042.txt → .processing
+[2026-03-05 20:46:09] --- STEP 2: Submit to HeyGen ---
+[2026-03-05 20:46:09] Avatar: 2fbf6cb5918b4948b60efff54825d45a | Voice: 0f9d28d96367499192de60df46eec019 | 720x1280
+[2026-03-05 20:46:11] Submitted! video_id: 8bd4e324848f4c5594abe17800b2fe99
+[2026-03-05 20:46:11] --- STEP 3: Poll for Completion ---
+[2026-03-05 20:46:11] Checking every 120s (timeout: 2100s / ~35min)
+[2026-03-05 20:48:05] Video ready! URL obtained (518 chars)
+[2026-03-05 20:48:05] --- STEP 4: Download Video ---
+[20:48:05] Attempt 1/3
+[20:48:05] Downloading (518 char URL)...
+[20:48:06] Valid MP4: 14.8MB
+[2026-03-05 20:48:06] Downloaded: video_20260305_204805_8bd4e324.mp4 ( 15M) — validated as MP4
+[2026-03-05 20:48:06] --- STEP 5: Write Sidecar ---
+[2026-03-05 20:48:06] Sidecar: video_20260305_204805_8bd4e324.json
+[2026-03-05T20:48:06-05:00] ERROR: Pipeline failed

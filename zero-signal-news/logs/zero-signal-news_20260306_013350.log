@@ -1,0 +1,59 @@
+[2026-03-06T01:33:50-05:00] === Zero Signal News Workflow Started ===
+[2026-03-06T01:33:50-05:00] Dry Run: false | Verbose: false | All: false | Skip Agents: false
+[2026-03-06T01:33:50-05:00] Approved scripts already present; skipping upstream agent stages.
+[2026-03-06T01:33:50-05:00] Triggering video production pipeline...
+[2026-03-06 01:33:50] Config loaded:
+[2026-03-06 01:33:50]   API keys: openclaw.json
+[2026-03-06 01:33:50]   HeyGen config: pipeline-config.json
+[2026-03-06 01:33:50]   Avatars: 5
+[2026-03-06 01:33:50]   Voice: 0f9d28d96367499192de60df46eec019
+[2026-03-06 01:33:50]   Dimensions: 720x1280
+[2026-03-06 01:33:50]   Poll: every 120s, timeout 2100s
+[2026-03-06 01:33:50] Preflight passed
+[2026-03-06 01:33:50] Found approved script: script_2_defense_policy_pressure_20260305.txt
+[2026-03-06 01:33:50] Avatar rotation: index 2 of 5 → a12eda9aa644...
+[2026-03-06 01:33:50] 
+[2026-03-06 01:33:50] ═══════════════════════════════════════════
+[2026-03-06 01:33:50]   Z E R O   S I G N A L   v4.0
+[2026-03-06 01:33:50]   2026-03-06 01:33
+[2026-03-06 01:33:50] ═══════════════════════════════════════════
+[2026-03-06 01:33:50] Script:   script_2_defense_policy_pressure_20260305.txt
+[2026-03-06 01:33:50] Avatar:   a12eda9aa6444d9eaef2dbb378b8135d (rotation)
+[2026-03-06 01:33:50] Voice:    0f9d28d96367499192de60df46eec019
+[2026-03-06 01:33:50] Size:     720x1280
+[2026-03-06 01:33:50] 
+[2026-03-06 01:33:50] --- Extracting script text ---
+[2026-03-06 01:33:50] Script text: 116 words
+[2026-03-06 01:33:50] Estimated duration: 48s (dynamic from word count)
+[2026-03-06 01:33:50] --- STEP 1: Lock Script ---
+[2026-03-06 01:33:50] Locked: script_2_defense_policy_pressure_20260305.txt → .processing
+[2026-03-06 01:33:50] --- STEP 2: Submit to HeyGen (Video Agent with B-roll) ---
+[2026-03-06 01:33:50] Avatar: a12eda9aa6444d9eaef2dbb378b8135d | Voice: 0f9d28d96367499192de60df46eec019 | 720x1280 | Duration: 48s
+[2026-03-06 01:33:53] Submitted! video_id: 9231da0a77c442858d8380a34dcbd6ad
+[2026-03-06 01:33:53] --- STEP 3: Poll for Completion ---
+[2026-03-06 01:33:53] Checking every 120s (timeout: 2100s / ~35min)
+[2026-03-06 01:41:59] Video ready! URL obtained (552 chars)
+[2026-03-06 01:41:59] --- STEP 4: Download Video ---
+[01:42:00] Attempt 1/3
+[01:42:00] Downloading (552 char URL)...
+[01:42:01] Valid MP4: 43.6MB
+[2026-03-06 01:42:01] Downloaded: video_20260306_014159_9231da0a.mp4 ( 44M) — validated as MP4
+[2026-03-06 01:42:01] --- STEP 5: Write Sidecar ---
+[2026-03-06 01:42:01] Sidecar: video_20260306_014159_9231da0a.json
+[2026-03-06 01:42:01] --- STEP 6: Post to X ---
+[2026-03-06 01:42:13] Posted to X successfully
+[2026-03-06 01:42:13] --- STEP 7: Archive Script ---
+[2026-03-06 01:42:13] Archived: script_2_defense_policy_pressure_20260305.txt.processing → processed/script_2_defense_policy_pressure_20260305.txt.done
+[2026-03-06 01:42:13] 
+[2026-03-06 01:42:13] ═══════════════════════════════════════════
+[2026-03-06 01:42:13]   Z E R O   S I G N A L   — COMPLETE
+[2026-03-06 01:42:13] ═══════════════════════════════════════════
+[2026-03-06 01:42:13]   Script:   script_2_defense_policy_pressure_20260305.txt
+[2026-03-06 01:42:13]   Video:    video_20260306_014159_9231da0a.mp4
+[2026-03-06 01:42:13]   Video ID: 9231da0a77c442858d8380a34dcbd6ad
+[2026-03-06 01:42:13]   Avatar:   a12eda9aa6444d9eaef2dbb378b8135d
+[2026-03-06 01:42:13]   Duration: 8m 23s
+[2026-03-06 01:42:13] ═══════════════════════════════════════════
+[2026-03-06 01:42:13] 
+[2026-03-06T01:42:13-05:00] === Zero Signal News Workflow Complete ===
+[2026-03-06T01:42:13-05:00] Full logs: /Users/openclaw/.openclaw/workspace/zero-signal-news/logs/zero-signal-news_20260306_013350.log

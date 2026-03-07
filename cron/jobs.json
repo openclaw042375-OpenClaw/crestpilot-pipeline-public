@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "1d8fc137-a8b8-4432-89df-3f19fc70b8bf",
+      "agentId": "default",
+      "name": "pipeline-1",
+      "description": "Video pipeline run 1 of 3 (8 AM ET)",
+      "enabled": true,
+      "createdAtMs": 1772467247627,
+      "updatedAtMs": 1772467247627,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * *",
+        "tz": "America/New_York"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "bash /Users/openclaw/.openclaw/workspace/skills/heygen-video/scripts/run_pipeline.sh"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1772542800000
+      }
+    },
+    {
+      "id": "fcdfe925-4459-47f5-89d3-5cb4a2202f51",
+      "agentId": "default",
+      "name": "pipeline-2",
+      "description": "Video pipeline run 2 of 3 (1 PM ET)",
+      "enabled": true,
+      "createdAtMs": 1772467250322,
+      "updatedAtMs": 1772474422904,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 13 * * *",
+        "tz": "America/New_York"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "bash /Users/openclaw/.openclaw/workspace/skills/heygen-video/scripts/run_pipeline.sh"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1772560800000,
+        "lastRunAtMs": 1772474400005,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 22899,
+        "lastError": "cron announce delivery failed",
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 1
+      }
+    },
+    {
+      "id": "d4cefc03-da2b-412d-b2c5-ab35e398da27",
+      "agentId": "default",
+      "name": "pipeline-3",
+      "description": "Video pipeline run 3 of 3 (6 PM ET)",
+      "enabled": true,
+      "createdAtMs": 1772467253029,
+      "updatedAtMs": 1772467253029,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 18 * * *",
+        "tz": "America/New_York"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "bash /Users/openclaw/.openclaw/workspace/skills/heygen-video/scripts/run_pipeline.sh"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1772492400000
+      }
+    },
+    {
+      "id": "44ba0538-be31-4b05-94b4-adc6c0e74bbc",
+      "agentId": "default",
+      "name": "script-pipeline-daily",
+      "description": "Daily research and script generation - runs at 5:45 AM ET before first video pipeline",
+      "enabled": true,
+      "createdAtMs": 1772467320744,
+      "updatedAtMs": 1772467320744,
+      "schedule": {
+        "kind": "cron",
+        "expr": "45 5 * * *",
+        "tz": "America/New_York"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "bash /Users/openclaw/.openclaw/workspace/skills/heygen-video/scripts/run_script_pipeline.sh"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1772534700000
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "scripts": [
+    {
+      "topic": "Turn one long video into 20 short clips with long-context AI",
+      "script": "Did you know AI can scan a full two-hour recording in one prompt and pull your most viral moments? If you are still scrubbing your timeline manually, this will save you hours. Step one: upload your transcript or video to Gemini 1.5 or Claude and use one master prompt: find 20 high-retention clips, include exact timestamps, hook lines, and target audience. Step two: ask it to rank each moment by scroll-stopping potential, controversy, and clarity, so you know what to post first. Step three: have it draft caption options, on-screen text, and a quick B-roll suggestion for each clip. Step four: export your top 5 today, schedule the rest this week, and now one recording becomes a full content pipeline across Reels, TikTok, and Shorts. Solo creator math just changed. Want my exact prompt template and scoring format? Comment PROMPT and I will send the copy-paste version.",
+      "hook": "Did you know AI can scan a full two-hour recording in one prompt and find your most viral moments?",
+      "duration_estimate": "55s"
+    },
+    {
+      "topic": "Real-time voice AI is replacing basic customer support scripts",
+      "script": "Your next assistant might answer calls in real time, with a human-like voice, emotion, and interruption handling. This is not a future demo, it is already usable for solo businesses. Here is the simple setup: first, feed the agent your FAQs, pricing, and booking rules so it answers consistently. Second, build a call flow that qualifies leads: budget, timeline, and service fit. Third, turn on interruption support so people can cut in naturally, and use sentiment detection so the voice slows down when someone sounds frustrated. Fourth, set a smart handoff rule: if the caller asks for custom pricing or legal details, route to a human instantly and log a summary to your CRM. That means fewer missed calls, faster follow-up, and less copy-paste support work at 9 p.m. If you want, I can share a starter voice-agent script you can customize in 10 minutes. Comment VOICE and I will drop the template.",
+      "hook": "Your next assistant might answer calls in real time with human-like voice and emotion.",
+      "duration_estimate": "50s"
+    },
+    {
+      "topic": "AI disclosure is becoming mandatory: what creators must label now",
+      "script": "Using AI images or deepfake-style edits? In many places, labeling is no longer optional. Here are three simple rules creators should follow right now. Rule one: if media is AI-generated or materially manipulated, label it clearly where people see it first, on-screen text or post description, not hidden in comments. Rule two: if it is an ad or sponsored post, disclose both the sponsorship and the AI involvement. People need to know what is paid and what is synthetic. Rule three: keep a basic record of what tools you used and what was edited, because platforms and clients may ask for proof later, especially for political, financial, health, or identity-related content. Bonus: platform rules differ, so check each upload flow for tags like synthetic media or altered content before you post. This is about trust and risk, not just compliance. Save this checklist, share it with your team, and follow for weekly creator-safe AI updates.",
+      "hook": "Using AI images or deepfake edits? Labeling is no longer optional in many places.",
+      "duration_estimate": "52s"
+    }
+  ]
+}

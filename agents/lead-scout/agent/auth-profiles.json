@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "profiles": {
+    "openai-codex:default": {
+      "type": "oauth",
+      "provider": "openai-codex",
+      "access": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjE5MzQ0ZTY1LWJiYzktNDRkMS1hOWQwLWY5NTdiMDc5YmQwZSIsInR5cCI6IkpXVCJ9.eyJhdWQiOlsiaHR0cHM6Ly9hcGkub3BlbmFpLmNvbS92MSJdLCJjbGllbnRfaWQiOiJhcHBfRU1vYW1FRVo3M2YwQ2tYYVhwN2hyYW5uIiwiZXhwIjoxNzcyODQxOTYxLCJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiZjVkZmY5YzctYmYxZC00YzZjLWFiMzgtYThmOGNkODUyOWMzIiwiY2hhdGdwdF9hY2NvdW50X3VzZXJfaWQiOiJ1c2VyLXg2ZUQwZENVeldKQ3B5dktQdWQwY1VDN19fZjVkZmY5YzctYmYxZC00YzZjLWFiMzgtYThmOGNkODUyOWMzIiwiY2hhdGdwdF9jb21wdXRlX3Jlc2lkZW5jeSI6Im5vX2NvbnN0cmFpbnQiLCJjaGF0Z3B0X3BsYW5fdHlwZSI6InBsdXMiLCJjaGF0Z3B0X3VzZXJfaWQiOiJ1c2VyLXg2ZUQwZENVeldKQ3B5dktQdWQwY1VDNyIsInVzZXJfaWQiOiJ1c2VyLXg2ZUQwZENVeldKQ3B5dktQdWQwY1VDNyJ9LCJodHRwczovL2FwaS5vcGVuYWkuY29tL3Byb2ZpbGUiOnsiZW1haWwiOiJjYXJsb3Mucm9kcmlndWV6LmpqQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlfSwiaWF0IjoxNzcxOTc3OTYwLCJpc3MiOiJodHRwczovL2F1dGgub3BlbmFpLmNvbSIsImp0aSI6IjM5MWQxYTVmLWI1YzctNDQ3OC1hODQzLTMwMTg5NDc1NzVhYyIsIm5iZiI6MTc3MTk3Nzk2MCwicHdkX2F1dGhfdGltZSI6MTc3MTk3Nzk1OTg2MCwic2NwIjpbIm9wZW5pZCIsInByb2ZpbGUiLCJlbWFpbCIsIm9mZmxpbmVfYWNjZXNzIl0sInNlc3Npb25faWQiOiJhdXRoc2Vzc180S2tkTTQwRllxcE1HaGpxQXpHQUt0N0UiLCJzdWIiOiJnb29nbGUtb2F1dGgyfDEwNzIxODc1OTg5NjY3MjUwMDAzOSJ9.NI8VBANi4HyMp1cu4YR7e6NXYnHKNFUbLesbS9BRrw1yomdltmFLIMHNCT47ixK8StR0D3yv6hZ5y4-cXAoynECqUeEFQ5QmwC_xCyxYLaG2f2tzyQq-4bHlvooQdD2cBUv-pe-IG2k6XCu-oAhvErWjWO1Z_1Gl_3E0wed-sC5oOztSuG3mJ1upHlGzpIXCKD8PL1yhKNuvx4eNKIjdDreC-5dVbaB6HLZm-qRLaFzxYkKksFmcktlmXBxRqGWvwdQpG6LbGqi2MoMc3ddTifBcCR95r_KoInyOoZ5mT4obz2FXZh9kceDPsHgTCNUKSqY6jSBIkGJU_SmhYiXGuRE_WXIKHuZv8MHXES4Zrp-PwfemAxKO6Bl06ht5uBsnWxt-MevBdANKClER6KkLb28h_VkmFE1NS7avvaHARrm5LAWETfsMCCtx45wcH43Jn4DQNaI6C4Ah0cabI6N34b1cA2z3y_AVbDGaSKJv5bfyRr7lhTkhts6vEmntK-lGLBoGyI2jaME-54WxCmp33jkzTaBCYU_W_vHfHTJg2UlUUaG6uKzprDfng07wePe2k-fyaWXqQ4bf2oc4zrXT88sWAVQAZxXTL5vqUyDQwLFLpVIpQzhdl8l_5NbCQyW5cuUllqUNDGv2ef--UP0znoXgevn9JKuYk3Sei2g2tcU",
+      "refresh": "rt_4-Uw84mlI3GGzfYSCpkeiD06XbdoPrgsMBwk_nTaKMA.sof7S7kXUSgCqOeulJI_CrRFlEBTebP49hn-XPiMI2I",
+      "expires": 1772841960706,
+      "accountId": "f5dff9c7-bf1d-4c6c-ab38-a8f8cd8529c3"
+    },
+    "openrouter:default": {
+      "type": "api_key",
+      "provider": "openrouter",
+      "key": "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"
+    }
+  },
+  "lastGood": {
+    "openai-codex": "openai-codex:default",
+    "openrouter": "openrouter:default"
+  },
+  "usageStats": {
+    "openai-codex:default": {
+      "errorCount": 0,
+      "lastFailureAt": 1772074211364,
+      "lastUsed": 1772074211370
+    },
+    "openrouter:default": {
+      "lastUsed": 1772401691188,
+      "errorCount": 0
+    }
+  }
+}

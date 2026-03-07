@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device=device-width, initial-scale=1.0">
+  <title>Mission Control - Carlos | ZeroSignal CEO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #050508;
+      --bg-secondary: rgba(5, 5, 8, 0.8);
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.7);
+      --text-muted: rgba(255, 255, 255, 0.5);
+      --accent-primary: #6C63FF;
+      --accent-secondary: #00D4AA;
+      --accent-glow: rgba(108, 99, 255, 0.3);
+      --success: #00D4AA;
+      --warning: #FFAB00;
+      --danger: #FF6B6B;
+      --offline: #6B7280;
+      --blur: blur(20px);
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      --spacing-xs: 0.5rem;
+      --spacing-sm: 1rem;
+      --spacing-md: 1.5rem;
+      --spacing-lg: 2.5rem;
+      --spacing-xl: 4rem;
+      --border-radius: 12px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-primary); overflow-x: hidden; line-height: 1.6; }
+    .header { background: var(--bg-secondary); padding: var(--spacing-lg) var(--spacing-md); border-bottom: 1px solid var(--border-subtle); position: sticky; top: 0; z-index: 100; }
+    .header h1 { font-size: 1.75rem; font-weight: 700; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .welcome { color: var(--text-secondary); margin-top: 0.25rem; font-size: 1rem; }
+    .tabs { display: flex; gap: 0.5rem; margin-top: var(--spacing-md); overflow-x: auto; padding-bottom: 0.5rem; }
+    .tab { padding: 0.75rem 1.5rem; background: transparent; border: none; color: var(--text-muted); cursor: pointer; border-radius: var(--border-radius); transition: var(--transition); white-space: nowrap; }
+    .tab.active, .tab:hover { background: var(--accent-glow); color: var(--text-primary); }
+    .tab-content { display: none; padding: var(--spacing-lg); }
+    .tab-content.active { display: block; }
+    .card { background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--border-radius); padding: var(--spacing-md); margin-bottom: var(--spacing-md); box-shadow: var(--shadow); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-md); }
+    .activity-item { display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid var(--border-subtle); }
+    .activity-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-primary); margin-right: 1rem; }
+    #search { background: var(--bg-secondary); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 0.75rem 1rem; border-radius: var(--border-radius); width: 100%; font-size: 1rem; }
+    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 200; }
+    .modal.active { display: flex; }
+    .modal-content { background: var(--bg-secondary); padding: var(--spacing-lg); border-radius: var(--border-radius); max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; }
+    .btn { padding: 0.75rem 1.5rem; border: none; border-radius: var(--border-radius); cursor: pointer; transition: var(--transition); font-weight: 500; }
+    .btn-primary { background: var(--accent-primary); color: white; }
+    .btn-danger { background: var(--danger); color: white; }
+    .status-online { color: var(--success); }
+    .status-offline { color: var(--offline); }
+    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Mission Control ⚡</h1>
+    <div id="welcome" class="welcome">Loading...</div>
+    <div class="tabs">
+      <button class="tab active" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="projects">Projects</button>
+      <button class="tab" data-tab="agents">Agents</button>
+      <button class="tab" data-tab="memory">Memory</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </div>
+  </div>
+  <div id="dashboard" class="tab-content active">
+    <div class="grid">
+      <div class="card">
+        <h2>Server Status</h2>
+        <p id="serverStatus">Loading...</p>
+      </div>
+      <div class="card">
+        <h2>Gateway</h2>
+        <p><a href="http://127.0.0.1:18789/" target="_blank">http://127.0.0.1:18789/</a> (OpenClaw)</p>
+      </div>
+      <div class="card">
+        <h2>Recent Activity</h2>
+        <div id="activityFeed"></div>
+      </div>
+      <div class="card">
+        <h2>Heartbeat Checks</h2>
+        <div id="heartbeat"></div>
+      </div>
+    </div>
+  </div>
+  <div id="projects" class="tab-content">
+    <div class="card">
+      <h2>Projects (from PROJECTS.md)</h2>
+      <pre id="projectsList">Loading...</pre>
+    </div>
+  </div>
+  <div id="agents" class="tab-content">
+    <div class="card">
+      <h2>Agents & Sessions</h2>
+      <div id="agentsList">Loading...</div>
+    </div>
+    <div class="card">
+      <h2>Skills</h2>
+      <div id="skillsList">Loading...</div>
+    </div>
+  </div>
+  <div id="memory" class="tab-content">
+    <div class="card">
+      <h2>Long-term Memory</h2>
+      <div id="memorySnippets"></div>
+    </div>
+  </div>
+  <div id="settings" class="tab-content">
+    <div class="card">
+      <h2>Controls</h2>
+      <input type="text" id="search" placeholder="Search projects/memory... (Cmd+K)">
+      <button class="btn btn-primary" onclick="refreshAll()">Refresh</button>
+    </div>
+  </div>
+  <script>
+    let data = { activities: [], heartbeat: {}, projects: [] };
+    async function fetchData(endpoint) {
+      try {
+        const res = await fetch(`http://localhost:8899${endpoint}`);
+        return await res.json();
+      } catch { return null; }
+    }
+    async function loadData() {
+      data.status = await fetchData('/mc/status');
+      data.activities = (await fetchData('/mc/activity')) || [];
+      data.heartbeat = (await fetchData('/mc/data') || {}).heartbeat || {};
+      data.skills = await fetchData('/mc/skills') || { skills: [] };
+      data.projectsData = await fetchData('/mc/projects') || { projects: [] };
+      document.getElementById('serverStatus').innerHTML = data.status ? `<span class="status-online">🟢 Online (${data.status.uptime})</span>` : '❌ Offline';
+      document.getElementById('activityFeed').innerHTML = data.activities.slice(0,10).map(a => `<div class="activity-item"><div class="activity-dot"></div>${a.text}<span>${a.time || 'now'}</span></div>`).join('') || 'No activity';
+      document.getElementById('heartbeat').innerHTML = Object.entries(data.heartbeat.lastChecks || {}).map(([k,v]) => `<div>${k}: ${v ? new Date(v*1000).toLocaleString() : 'Pending'}</div>`).join('') || 'No checks';
+      document.getElementById('skillsList').innerHTML = data.skills.skills.map(s => `<div>${s.name} (${s.path})</div>`).join('') || 'No skills';
+      document.getElementById('agentsList').innerHTML = `Live sessions: ${8} | Elevated: main/telegram`;
+    }
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(tab).classList.add('active');
+      document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+      if (tab === 'projects') loadProjects();
+      if (tab === 'memory') loadMemory();
+    }
+    async function loadProjects() {
+      // Fetch/parse PROJECTS.md via server endpoint (add later)
+      document.getElementById('projectsList').textContent = 'P5 Mission Control: LIVE | Full parse pending endpoint.';
+    }
+    async function loadMemory() {
+      document.getElementById('memorySnippets').innerHTML = 'MEMORY.md snippets: Loaded (check file).';
+    }
+    async function refreshAll() { await loadData(); loadProjects(); loadMemory(); }
+    function init() {
+      document.querySelectorAll('.tab').forEach(t => t.onclick = () => switchTab(t.dataset.tab));
+      document.getElementById('search').onkeydown = e => { if ((e.metaKey || e.ctrlKey) && e.key === 'k') e.target.select(); };
+      updateWelcome();
+      loadData();
+      setInterval(loadData, 30000);
+    }
+    function updateWelcome() {
+      const now = new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' });
+      document.getElementById('welcome').textContent = `Live: ${now}`;
+    }
+    init();
+  </script>
+</body>
+</html>

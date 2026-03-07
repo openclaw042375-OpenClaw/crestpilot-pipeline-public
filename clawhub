@@ -1,0 +1,50 @@
+#!/usr/bin/env node
+const axios = require('axios');
+const cheerio = require('cheerio');
+const fs = require('fs-extra');
+const path = require('path');
+const unzipper = require('unzipper');
+const https = require('https');
+
+const SKILLS_DIR = path.join(process.cwd(), 'skills');
+const BRAVE_KEY = 'BSAd_N3Jd4u3gDrpTTyxz16cUJ1_r6g';
+
+async function searchSkills(query) {
+  const url = `https://api.search.brave.com/res/v1/web/search?q=clawhub+${query}+skill`;
+  const { data } = await axios.get(url, {
+    headers: { 'X-Subscription-Token': BRAVE_KEY }
+  });
+  return data.web?.results || [];
+}
+
+async function installSkill(name) {
+  console.log(`Installing skill-guard from ClawHub...`);
+  fs.ensureDirSync(SKILLS_DIR);
+  const skillDir = path.join(SKILLS_DIR, name);
+  fs.removeSync(skillDir);
+
+  // Search ClawHub
+  const results = await searchSkills(name);
+  const skillUrl = results.find(r => r.url.includes('clawhub.com/skills') && r.url.includes(name))?.url;
+  if (!skillUrl) {
+    console.log('No exact match. Top results:');
+    results.slice(0, 5).forEach(r => console.log(`- ${r.title}: ${r.url}`));
+    return;
+  }
+
+  console.log(`Found: ${skillUrl}`);
+  // Assume ZIP download link (placeholder - manual for now)
+  const zipUrl = skillUrl.replace('/skills/', '/api/skills/download/') + '.zip'; // Hypothetical API
+  const res = await axios.get(zipUrl, { responseType: 'arraybuffer' });
+  fs.writeFileSync(path.join(skillDir, 'skill.zip'), res.data);
+  fs.createReadStream(path.join(skillDir, 'skill.zip')).pipe(unzipper.Extract({ path: skillDir })).on('close', () => {
+    fs.removeSync(path.join(skillDir, 'skill.zip'));
+    console.log(`Installed to ${skillDir}`);
+    console.log('Read SKILL.md to activate.');
+  });
+}
+
+const [, , command, ...args] = process.argv;
+if (command === 'install') installSkill(args[0]);
+else if (command === 'search') console.log('Search: ', searchSkills(args[0]));
+else console.log('clawhub install <skill> | search <query>');

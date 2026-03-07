@@ -1,0 +1,25 @@
+{
+  "scripts": [
+    {
+      "topic": "Turn one long video into 20 short clips with long-context AI",
+      "script": "One 2-hour video can become a month of shorts in 15 minutes if you prompt AI the right way. If you are still scrubbing your timeline manually, you are burning creator hours. Do this instead: Step 1, upload the full transcript or video to Gemini 1.5 or Claude and use one master prompt: find 20 high-retention moments with exact timestamps, opening hook line, and ideal viewer type. Step 2, make it score each clip for scroll-stop power, clarity, and controversy so you know what to post first. Step 3, have it generate 3 caption options, on-screen text, and one B-roll idea per clip. Step 4, publish your top 5 today and schedule the rest this week across Reels, TikTok, and Shorts. That is one recording turned into a full content engine. Want my exact prompt plus scoring sheet? Comment CLIPMAP and your niche, and I will send the copy-paste version. Save this before your next edit day.",
+      "hook": "One 2-hour video can become a month of shorts in 15 minutes if you prompt AI this way.",
+      "duration_estimate": "56s",
+      "improvements": "Made the hook outcome-focused and specific for curiosity. Tightened the pain point early to increase retention. Added clearer step labels and stronger payoff language. Upgraded CTA to include a keyword plus niche for higher comment quality, and added Save prompt for shareability and future recall."
+    },
+    {
+      "topic": "Real-time voice AI is replacing basic customer support scripts",
+      "script": "If you miss calls, you are losing sales, and a real-time voice agent can fix that this week. This is no longer demo tech. Solo businesses are already using it to answer, qualify, and book in real conversations. Setup is simple: Step 1, feed it your FAQs, pricing guardrails, and booking rules so answers stay consistent. Step 2, build a qualification flow around budget, timeline, and fit. Step 3, enable interruption handling and sentiment detection so callers can talk naturally and the agent adapts tone when someone is frustrated. Step 4, add handoff rules: custom pricing, legal, or edge cases go to a human instantly, and call notes are logged to your CRM. Result: fewer missed calls, faster follow-up, and fewer late-night support replies. Want a starter script you can customize in 10 minutes? Comment VOICEKIT and your industry. I will send a plug-and-play version. Share this with anyone still losing leads to voicemail.",
+      "hook": "If you miss calls, you are losing sales, and a real-time voice agent can answer like a human 24-7.",
+      "duration_estimate": "53s",
+      "improvements": "Shifted the hook to direct revenue loss for stronger emotional urgency. Added social proof style framing to reduce skepticism. Improved flow with concise step sequencing and clearer business outcomes. CTA now asks for keyword plus industry to drive actionable engagement and includes Share prompt for virality."
+    },
+    {
+      "topic": "AI disclosure is becoming mandatory: what creators must label now",
+      "script": "One unlabeled AI post can cost you trust, reach, or a brand deal. Here is the quick creator-safe checklist. Rule 1, if content is AI-generated or materially edited, label it where people see it first, on-screen or in the main description, not buried in comments. Rule 2, if it is sponsored, disclose both the sponsor and the AI use. People should know what is paid and what is synthetic. Rule 3, keep a simple record of tools and edits, because platforms, clients, or regulators may ask, especially in political, finance, health, or identity content. Bonus rule, every platform is different, so check upload tags like synthetic media or altered content before posting. This is not about fear. It is about protecting trust and reducing legal risk. Comment LABEL and I will send a one-page disclosure checklist. Save this and share it with your team before your next campaign.",
+      "hook": "One unlabeled AI post can cost you trust, reach, or a brand deal.",
+      "duration_estimate": "51s",
+      "improvements": "Reframed the hook around immediate downside risk to increase attention. Simplified legal language into creator-friendly rules for better retention. Added a practical bonus rule for platform variance and positioned compliance as trust protection. CTA now combines comment keyword with save and team-share actions for stronger engagement and distribution."
+    }
+  ]
+}

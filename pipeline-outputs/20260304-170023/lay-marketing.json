@@ -1,0 +1,25 @@
+{
+  "scripts": [
+    {
+      "topic": "MCP Is Becoming the 'USB-C' for AI Tools",
+      "hook": "If your AI workflow feels like spaghetti, this one standard might replace 10 fragile automations overnight.",
+      "script": "If your AI workflow feels like spaghetti, this one standard might replace 10 fragile automations overnight. It\u2019s called MCP, and it\u2019s becoming the USB-C for AI tools. Why that matters: you connect once, then your assistant can work across your apps without custom glue code every time. Real example: ask AI to grab meeting notes from Notion, draft a follow-up in Google Docs, and create a task in Linear\u2014in one flow. Second, it\u2019s more stable than long chains of zaps. One field change shouldn\u2019t break your whole system. MCP gives AI a cleaner, structured way to use tools. Third, it\u2019s model-flexible. Switch assistants later, keep the same tool layer. That means faster setup, less maintenance, and fewer \u201cwhy is this broken?\u201d days. If you want a beginner MCP stack you can build this week, comment \"MCP\" and I\u2019ll share the exact setup. Save this for your next automation sprint, and send it to the most tool-fatigued founder you know.",
+      "duration_estimate": "58s",
+      "improvements": "Strengthened the hook with a pain-point pattern interrupt (spaghetti workflow), added clearer business outcomes (less breakage, less maintenance), included a vivid real-world example for retention, and upgraded the CTA to drive comments, saves, and shares."
+    },
+    {
+      "topic": "NotebookLM Audio Overviews = Instant Podcast From Your Notes",
+      "hook": "Your notes are a mess? Turn them into a mini podcast before your coffee gets cold.",
+      "script": "Your notes are a mess? Turn them into a mini podcast before your coffee gets cold. Here\u2019s the 3-step NotebookLM workflow creators are using right now. Step 1: drop in your raw inputs\u2014Docs, PDFs, links, voice notes, whatever you have. Step 2: tap Audio Overview, and NotebookLM turns it into a conversational summary you can actually listen to. Step 3: repurpose instantly\u2014pull a Reel script, quote cards, and a newsletter intro from the same source. The big win is mental compression: instead of rereading for an hour, you get structured clarity in minutes. And hearing your ideas out loud exposes weak logic fast, so your final content is sharper. That\u2019s why before-and-after demos crush on short-form: chaos in, content plan out. Want my 15-minute repurposing template for this exact flow? Comment \"AUDIO\" and I\u2019ll send it. Save this for your next research day, and share it with a creator who\u2019s drowning in notes.",
+      "duration_estimate": "52s",
+      "improvements": "Made the hook more emotional and relatable, tightened the 3-step flow for faster comprehension, emphasized transformation (chaos to clarity), and added a stronger CTA with a keyword trigger plus save/share prompts."
+    },
+    {
+      "topic": "ChatGPT Search vs Traditional Google Workflow",
+      "hook": "Still opening 20 tabs to answer one question? Use this faster 4-step method without sacrificing accuracy.",
+      "script": "Still opening 20 tabs to answer one question? Use this faster 4-step method without sacrificing accuracy. Old way: Google search, skim, open endless tabs, compare conflicting takes, then stitch the answer yourself. New way: ask ChatGPT Search one focused question, get a synthesized response with citations, then verify only the top 2\u20133 sources. You\u2019re not skipping trust checks\u2014you\u2019re cutting wasted steps. For freelancers and creators, that means faster briefs, scripts, and strategy docs. But keep this rule: AI search is for first-pass synthesis, not final truth. Always click through high-stakes stats, medical/legal claims, and time-sensitive info. Use this framework: Ask. Scan. Verify. Save. One prompt, quick source audit, then store trusted references in your notes system. Want my exact prompt formula + verification checklist? Comment \"SEARCH\" and I\u2019ll drop it. Save this for your next research sprint, and send it to a teammate stuck in tab hell.",
+      "duration_estimate": "55s",
+      "improvements": "Upgraded the hook with a strong pain-point and promise, improved flow with a clear old-vs-new contrast, reinforced credibility with a safety rule, and used an action-oriented CTA designed for comments, saves, and shares."
+    }
+  ]
+}

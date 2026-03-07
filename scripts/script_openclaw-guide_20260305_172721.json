@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-03-05T17:27:21.918664",
+  "model": "anthropic/claude-sonnet-4.5",
+  "temperature": 1.0,
+  "product": "openclaw-guide",
+  "topic": "Best AI Tools for Solopreneurs in 2026 - Fueler",
+  "word_count": 172,
+  "char_count": 1027,
+  "script_file": "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_172721.txt"
+}

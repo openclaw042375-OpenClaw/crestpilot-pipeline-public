@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "goat-os/mission-control.schema.json",
+  "title": "MissionControlResponse",
+  "type": "object",
+  "required": ["model", "activeSessions", "cronTotal", "cronFailures", "agents", "status", "sessions", "crons", "updatedAt"],
+  "properties": {
+    "model": { "type": "string", "minLength": 1 },
+    "activeSessions": { "type": "integer", "minimum": 0 },
+    "cronTotal": { "type": "integer", "minimum": 0 },
+    "cronFailures": { "type": "integer", "minimum": 0 },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "model", "state", "isDefault"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "model": { "type": "string" },
+          "state": { "type": "string", "enum": ["active", "online", "idle", "offline"] },
+          "lastSeenMinutes": { "type": ["integer", "null"] },
+          "isDefault": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "status": { "$ref": "#/$defs/commandResult" },
+    "sessions": { "$ref": "#/$defs/commandResult" },
+    "crons": { "$ref": "#/$defs/commandResult" }
+  },
+  "$defs": {
+    "commandResult": {
+      "type": "object",
+      "required": ["ok", "stdout", "stderr", "error"],
+      "properties": {
+        "ok": { "type": "boolean" },
+        "stdout": { "type": "string" },
+        "stderr": { "type": "string" },
+        "error": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

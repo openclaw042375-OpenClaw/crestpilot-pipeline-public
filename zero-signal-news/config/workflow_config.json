@@ -1,0 +1,118 @@
+{
+  "workflow_name": "zero-signal-news",
+  "version": "1.0.0",
+  "description": "Autonomous news video production pipeline",
+  
+  "team": {
+    "wendy": {
+      "role": "Research",
+      "agent_id": "wendy",
+      "stage": 1,
+      "output_path": "research/briefs",
+      "handoff_to": "elizabeth"
+    },
+    "elizabeth": {
+      "role": "Script Writing",
+      "agent_id": "elizabeth",
+      "stage": 2,
+      "output_path": "scripts/pending",
+      "handoff_to": "lay"
+    },
+    "lay": {
+      "role": "Marketing QA",
+      "agent_id": "lay",
+      "stage": 3,
+      "output_path": "scripts/approved",
+      "handoff_to": "tj",
+      "max_revisions": 1
+    },
+    "tj": {
+      "role": "Compliance",
+      "agent_id": "tj",
+      "stage": 4,
+      "handoff_to": "video-pipeline"
+    },
+    "jarvis": {
+      "role": "Technical Support",
+      "agent_id": "jarvis",
+      "escalation_only": true
+    }
+  },
+  
+  "schedule": {
+    "cron": "0 6,12,18 * * *",
+    "timezone": "America/New_York",
+    "runs_per_day": 3,
+    "times": ["06:00", "12:00", "18:00"]
+  },
+  
+  "paths": {
+    "base": "/Users/openclaw/.openclaw/workspace/zero-signal-news",
+    "scripts_pending": "scripts/pending",
+    "scripts_approved": "scripts/approved",
+    "scripts_processed": "scripts/processed",
+    "scripts_failed": "scripts/failed",
+    "videos_rendered": "videos/rendered",
+    "research_briefs": "research/briefs",
+    "logs": "logs",
+    "config": "config"
+  },
+  
+  "targets": {
+    "scripts_per_cycle": 3,
+    "videos_per_cycle": 3,
+    "max_cycle_duration_minutes": 60,
+    "script_word_target_min": 100,
+    "script_word_target_max": 150,
+    "script_word_hard_max": 160,
+    "target_duration_seconds_min": 45,
+    "target_duration_seconds_max": 60,
+    "video_dimensions": "1080x1920"
+  },
+  
+  "notifications": {
+    "telegram_group": true,
+    "carlos_dm_on_success": true,
+    "carlos_dm_on_failure": true,
+    "jarvis_dm_on_tech_failure": true
+  },
+
+  "avatar_rotation": {
+    "tracking_file": "/videos/.avatar_rotation_index",
+    "ids": [
+      "2fbf6cb5918b4948b60efff54825d45a",
+      "37a2a014cdfc4e59b9ff05f51f6a8a3e",
+      "9935dab6ee4943bf8f23a6a08a3844ee",
+      "a12eda9aa6444d9eaef2dbb378b8135d",
+      "c47c01c77a19472ea241e0c50ea1b4b2",
+      "10a871bdce7c4e969c150f1be2a916fb",
+      "23b542c8ddd64ad79add9e2fcdd76238"
+    ]
+  },
+  
+  "external_services": {
+    "heygen": {
+      "polling_interval_seconds": 120,
+      "timeout_seconds": 1800,
+      "max_retries": 3,
+      "max_payload_chars": 10000,
+      "safe_payload_chars": 9800,
+      "orientation": "portrait",
+      "duration_seconds_default": 50
+    },
+    "twitter": {
+      "auto_post": true,
+      "fallback_to_manual": true
+    },
+    "youtube": {
+      "api_env_file": "config/youtube.env",
+      "api_key_env_var": "YOUTUBE_API_KEY"
+    },
+    "news_sources": {
+      "rss_feeds": "config/rss_feeds.json",
+      "youtube_api": true,
+      "twitter_monitoring": true,
+      "reddit_monitoring": false
+    }
+  }
+}

@@ -1,0 +1,37 @@
+[2026-03-05T17:46:41-05:00] === Zero Signal News Workflow Started ===
+[2026-03-05T17:46:41-05:00] Dry Run: false | Verbose: false
+[2026-03-05T17:46:41-05:00] Using HeyGen pipeline: /Users/openclaw/.openclaw/workspace/skills/heygen-video/scripts/run_pipeline.sh
+[2026-03-05T17:46:41-05:00] Triggering HeyGen video pipeline in informational mode...
+[2026-03-05 17:46:41] Content mode: informational (explicit)
+[2026-03-05 17:46:41] 
+[2026-03-05 17:46:41] ═══════════════════════════════════════════
+[2026-03-05 17:46:41]   Z E R O   S I G N A L   v3.0
+[2026-03-05 17:46:41]   2026-03-05 17:46
+[2026-03-05 17:46:41] ═══════════════════════════════════════════
+[2026-03-05 17:46:41] Content:  informational
+[2026-03-05 17:46:41] Product:  openclaw-guide
+[2026-03-05 17:46:41] Avatar:   3e26e8895e45472bae5aa941a817f12c (of 9 looks)
+[2026-03-05 17:46:41] Voice:    0f9d28d96367499192de60df46eec019
+[2026-03-05 17:46:41] 
+[2026-03-05 17:46:41] HEYGEN_API_KEY loaded
+[2026-03-05 17:46:41] OPENROUTER_API_KEY loaded
+[2026-03-05 17:46:41] Preflight passed
+[2026-03-05 17:46:41] --- STEP 0: Research Pipeline (informational) ---
+{"status": "ok", "topics_found": 15, "scripts_generated": 5, "script_files": ["/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_174653.txt", "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_174702.txt", "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_174711.txt", "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_174722.txt", "/Users/openclaw/.openclaw/workspace/scripts/script_openclaw-guide_20260305_174732.txt"]}
+[2026-03-05 17:47:34] Research brief: brief_informational_20260303_170223.txt
+[2026-03-05 17:47:34] --- STEP 1: Generate Script (informational) ---
+[2026-03-05 17:47:34] Using research brief: brief_informational_20260303_170223.txt
+[2026-03-05 17:47:42] Script generated: 152 words
+[2026-03-05 17:47:42] Script file: script_openclaw-guide_20260305_174742.txt
+[2026-03-05 17:47:42] --- STEP 2: Lock Script ---
+[2026-03-05 17:47:42] Locked: script_openclaw-guide_20260305_174742.txt -> .processing
+[2026-03-05 17:47:42] --- STEP 3: Submit to HeyGen (Video Agent, domain-specific B-roll prompting) ---
+[2026-03-05 17:47:42] Avatar: 3e26e8895e45472bae5aa941a817f12c | Orientation: portrait | Duration: 45s
+[2026-03-05 17:47:42] ERROR: HeyGen submission failed
+[2026-03-05 17:47:43] Raw output: {
+  "success": false,
+  "error": "HTTP 400: {'code': 400175, 'message': \"Invalid avatar_id: '3e26e8895e45472bae5aa941a817f12c'. Avatar not found or you don't have access to it.\"}"
+}
+[2026-03-05 17:47:43] ERROR: FAILED at Step 3 (HeyGen submit)
+[2026-03-05T17:47:43-05:00] === Zero Signal News Workflow Complete ===
+[2026-03-05T17:47:43-05:00] Full logs: /Users/openclaw/.openclaw/workspace/zero-signal-news/logs/zero-signal-news_20260305_174641.log

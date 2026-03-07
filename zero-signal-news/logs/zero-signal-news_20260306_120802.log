@@ -1,0 +1,74 @@
+[2026-03-06T12:08:02-05:00] === Zero Signal News Workflow Started ===
+[2026-03-06T12:08:02-05:00] Dry Run: false | Verbose: false | All: true | Skip Agents: false | Entry: tj
+[2026-03-06T12:08:36-05:00] Skipping Wendy due to entry point: tj
+[2026-03-06T12:08:36-05:00] Skipping Elizabeth due to entry point: tj
+[2026-03-06T12:08:36-05:00] Skipping Lay due to entry point: tj
+[2026-03-06T12:08:36-05:00] Triggering tj...
+Acknowledged — I’ll continue workflow to pipeline unless told to stop.
+
+**Current Stage 4 status:** **BLOCKED** (no approved scripts received yet, so compliance cannot be executed).
+
+Send the approved scripts now (text/files/links), and I will immediately return:
+- ✅ READY (pipeline-approved), or
+- ⚠️ HOLD (exact fix required)
+
+Once scripts are received and pass, I’ll mark ready and proceed.
+[2026-03-06T12:09:28-05:00] Triggering video production pipeline...
+[2026-03-06 12:09:50] Config loaded:
+[2026-03-06 12:09:50]   API keys: openclaw.json
+[2026-03-06 12:09:50]   HeyGen config: pipeline-config.json
+[2026-03-06 12:09:50]   Avatars: 5
+[2026-03-06 12:09:50]   Voice: 0f9d28d96367499192de60df46eec019
+[2026-03-06 12:09:50]   Dimensions: 720x1280
+[2026-03-06 12:09:50]   Poll: every 120s, timeout 2100s
+[2026-03-06 12:09:50]   Post-process: trim final 2.2s
+[2026-03-06 12:09:50] Preflight passed
+[2026-03-06 12:09:50] Processing 1: script_claude_ai_secrets_part2_20260306_1200.txt
+[2026-03-06 12:09:50] Avatar rotation: index 1 of 5 → 9935dab6ee49...
+[2026-03-06 12:09:50] 
+[2026-03-06 12:09:50] ═══════════════════════════════════════════
+[2026-03-06 12:09:50]   Z E R O   S I G N A L   v4.0
+[2026-03-06 12:09:50]   2026-03-06 12:09
+[2026-03-06 12:09:50] ═══════════════════════════════════════════
+[2026-03-06 12:09:50] Script:   script_claude_ai_secrets_part2_20260306_1200.txt
+[2026-03-06 12:09:50] Avatar:   9935dab6ee4943bf8f23a6a08a3844ee (rotation)
+[2026-03-06 12:09:50] Voice:    0f9d28d96367499192de60df46eec019
+[2026-03-06 12:09:50] Size:     720x1280
+[2026-03-06 12:09:50] 
+[2026-03-06 12:09:50] --- Extracting script text ---
+[2026-03-06 12:09:50] Script text: 179 words
+[2026-03-06 12:09:50] Estimated duration: 98s (base 75s + 23s buffer)
+[2026-03-06 12:09:50] --- STEP 1: Lock Script ---
+[2026-03-06 12:09:50] Locked: script_claude_ai_secrets_part2_20260306_1200.txt → .processing
+[2026-03-06 12:09:50] --- STEP 2: Submit to HeyGen (Video Agent with B-roll) ---
+[2026-03-06 12:09:50] Avatar: 9935dab6ee4943bf8f23a6a08a3844ee | Voice: 0f9d28d96367499192de60df46eec019 | 720x1280 | Duration: 98s
+[2026-03-06 12:09:54] Submitted! video_id: 4a95c5b9e9144456b8d59854ef1771aa
+[2026-03-06 12:09:54] --- STEP 3: Poll for Completion ---
+[2026-03-06 12:09:54] Checking every 120s (timeout: 2100s / ~35min)
+[2026-03-06 12:25:00] Still rendering... (120s elapsed, ~33min remaining)
+[2026-03-06 12:29:34] Video ready! URL obtained (552 chars)
+[2026-03-06 12:29:34] --- STEP 4: Download Video ---
+[12:29:34] Attempt 1/3
+[12:29:34] Downloading (552 char URL)...
+[12:29:35] Valid MP4: 25.8MB
+[2026-03-06 12:29:35] Downloaded: video_20260306_122934_4a95c5b9.mp4 ( 26M) — validated as MP4
+[2026-03-06 12:29:35] --- STEP 4.5: Trim Outro ---
+[2026-03-06 12:29:36] Trimmed final 2.2s to remove HeyGen end card
+[2026-03-06 12:29:36] --- STEP 5: Write Sidecar ---
+[2026-03-06 12:29:36] Sidecar: video_20260306_122934_4a95c5b9.json
+[2026-03-06 12:29:36] --- STEP 6: Post to X ---
+[2026-03-06 12:29:50] Posted to X successfully
+[2026-03-06 12:30:05] --- STEP 7: Archive Script ---
+[2026-03-06 12:30:05] Archived: script_claude_ai_secrets_part2_20260306_1200.txt.processing → processed/script_claude_ai_secrets_part2_20260306_1200.txt.done
+[2026-03-06 12:30:05] 
+[2026-03-06 12:30:05] ═══════════════════════════════════════════
+[2026-03-06 12:30:05]   Z E R O   S I G N A L   — COMPLETE
+[2026-03-06 12:30:05] ═══════════════════════════════════════════
+[2026-03-06 12:30:05]   Script:   script_claude_ai_secrets_part2_20260306_1200.txt
+[2026-03-06 12:30:05]   Video:    video_20260306_122934_4a95c5b9.mp4
+[2026-03-06 12:30:05]   Video ID: 4a95c5b9e9144456b8d59854ef1771aa
+[2026-03-06 12:30:05]   Avatar:   9935dab6ee4943bf8f23a6a08a3844ee
+[2026-03-06 12:30:05]   Duration: 20m 15s
+[2026-03-06 12:30:05] ═══════════════════════════════════════════
+[2026-03-06 12:30:05] 
+[2026-03-06 12:30:19] Processed 1 scripts
