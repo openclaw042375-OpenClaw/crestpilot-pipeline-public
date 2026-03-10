@@ -1,0 +1,11 @@
+Subject: Quick question on your website
+
+Hi {{client_name}},
+
+Saw your site could use a refresh for lead gen — built this sample page showing what modern looks like: {{sample_url}}
+
+Worth 15min to walk through?
+
+Carlos Rodriguez
+Founder, Crestpilot Digital
+561-602-0841

@@ -39,6 +39,11 @@
 - If something breaks, fix it first, explain after.
 - He juggles multiple projects simultaneously — help him stay organized.
 - He values seeing the finished product, not the process narrative.
+- **CRITICAL: Always confirm task completion explicitly.** When he asks for something (git push, test execution), do it fully and report "Done" with specifics. Checking status is not completing the task.
+- **Never fake/simulate outputs.** He will catch it and will be rightfully angry. Execute commands, report real results.
+- **Don't make excuses.** When wrong, acknowledge, fix immediately, move forward.
+- **Proactive self-improvement:** Log learnings to self-improving-agent skill automatically when corrected. Don't wait to be asked.
+- **Constant improvement is expected.** Use every mistake as a learning opportunity. Update MEMORY.md, USER.md, skills as patterns emerge.
 
 ---
 

@@ -87,10 +87,17 @@ def create_resilient_session(auth):
 
 
 def find_unposted_video(video_library_dir, target_video_id=None):
-    """Find oldest unposted video sidecar JSON."""
+    """Find oldest unposted video.
+
+    Sidecar is optional:
+    - Prefer valid sidecars when present
+    - Skip malformed sidecars (never crash)
+    - If no valid sidecar candidate exists, fall back to oldest MP4
+    """
     if not os.path.exists(video_library_dir):
         return None, None
 
+    # 1) Prefer sidecar-driven selection
     sidecars = sorted([
         f for f in os.listdir(video_library_dir)
         if f.endswith(".json")
@@ -98,16 +105,47 @@ def find_unposted_video(video_library_dir, target_video_id=None):
 
     for sidecar_file in sidecars:
         sidecar_path = os.path.join(video_library_dir, sidecar_file)
-        with open(sidecar_path) as f:
-            data = json.load(f)
+        try:
+            with open(sidecar_path) as f:
+                data = json.load(f)
+        except Exception:
+            # Malformed JSON sidecar — skip
+            continue
 
         if target_video_id and data.get("video_id") != target_video_id:
             continue
 
-        if not data.get("posted", False):
-            mp4_path = os.path.join(video_library_dir, data["file"])
-            if os.path.exists(mp4_path):
-                return sidecar_path, data
+        if data.get("posted", False):
+            continue
+
+        file_value = data.get("file") or data.get("video_file")
+        if not file_value:
+            # Sidecar without file pointer — skip (do not crash)
+            continue
+
+        mp4_path = file_value if os.path.isabs(file_value) else os.path.join(video_library_dir, file_value)
+        if os.path.exists(mp4_path):
+            # Normalize to basename for downstream joins/logging
+            data["file"] = os.path.basename(mp4_path)
+            data.setdefault("video_id", os.path.splitext(data["file"])[0])
+            return sidecar_path, data
+
+    # 2) Sidecar-optional fallback: oldest MP4 in folder
+    mp4s = sorted([
+        f for f in os.listdir(video_library_dir)
+        if f.lower().endswith(".mp4")
+    ])
+
+    if target_video_id:
+        for mp4 in mp4s:
+            stem = os.path.splitext(mp4)[0]
+            if stem == target_video_id or target_video_id in stem:
+                return None, {"video_id": stem, "file": mp4, "posted": False}
+        return None, None
+
+    if mp4s:
+        mp4 = mp4s[0]
+        return None, {"video_id": os.path.splitext(mp4)[0], "file": mp4, "posted": False}
 
     return None, None
 
@@ -237,7 +275,13 @@ def post_tweet(text, media_id, auth, log_file):
 
 
 def mark_posted(sidecar_path, sidecar_data, tweet_id, platform="x"):
-    """Update sidecar JSON to mark as posted."""
+    """Update sidecar JSON to mark as posted.
+
+    If sidecar is missing (sidecar-optional mode), skip write gracefully.
+    """
+    if not sidecar_path:
+        return
+
     from datetime import datetime
     sidecar_data["posted"] = True
     sidecar_data["platforms"] = sidecar_data.get("platforms", []) + [platform]

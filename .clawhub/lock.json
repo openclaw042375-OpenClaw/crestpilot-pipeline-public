@@ -16,6 +16,14 @@
     "slack": {
       "version": "1.0.0",
       "installedAt": 1772776901646
+    },
+    "proactive-agent-skill": {
+      "version": "1.0.0",
+      "installedAt": 1773029970437
+    },
+    "tiangong-notebooklm-cli": {
+      "version": "0.1.1",
+      "installedAt": 1773032547421
     }
   }
 }
