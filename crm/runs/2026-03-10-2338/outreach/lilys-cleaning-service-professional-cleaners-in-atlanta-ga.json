@@ -1,0 +1,9 @@
+{
+  "business_name": "Lily's Cleaning Service: Professional Cleaners in Atlanta, GA",
+  "email_sent_to": "lilycleaningservice@yahoo.com",
+  "variant_used": "A",
+  "site_url": "https://opaque-garnet-2j54.here.now/",
+  "sent_at": "2026-03-11T04:41:49.219106+00:00",
+  "status": "failed_http_400",
+  "skip_reason": "{\"name\":\"ValidationError\",\"errors\":[{\"expected\":\"string\",\"code\":\"invalid_type\",\"path\":[\"to\",0],\"message\":\"Invalid input: expected string, received object\"}]}"
+}

@@ -1,0 +1,6 @@
+{
+  "status": "failed",
+  "step": "list_inboxes",
+  "http": 500,
+  "body": "{\"name\":\"ServerError\",\"message\":\"An unexpected error occurred\"}"
+}

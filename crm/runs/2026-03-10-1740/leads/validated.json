@@ -1,0 +1,63 @@
+[
+  {
+    "business_name": "Atlanta Cleaning Services",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "support@amazoncleaning.net",
+    "has_website": true,
+    "existing_site_url": "https://amazoncleaning.net/",
+    "known_web_presence": [
+      "https://amazoncleaning.net/"
+    ],
+    "phone": "(770) 906-4001",
+    "email": "support@amazoncleaning.net",
+    "address": "6065 Roswell Rd #450 Atlanta, GA 30328",
+    "has_email": true,
+    "contact_mode": "both",
+    "score": 6,
+    "score_reasons": [
+      "contact_found_and_valid_page"
+    ]
+  },
+  {
+    "business_name": "Atlanta Maids",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "info@atlantamaids.com",
+    "has_website": true,
+    "existing_site_url": "https://atlantamaids.com/",
+    "known_web_presence": [
+      "https://atlantamaids.com/"
+    ],
+    "phone": "(404) 905-5141",
+    "email": "info@atlantamaids.com",
+    "address": null,
+    "has_email": true,
+    "contact_mode": "both",
+    "score": 6,
+    "score_reasons": [
+      "contact_found_and_valid_page"
+    ]
+  },
+  {
+    "business_name": "Lily's Cleaning Service",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "678-644-4855",
+    "has_website": true,
+    "existing_site_url": "https://www.lilycleaningservice.com/",
+    "known_web_presence": [
+      "https://www.lilycleaningservice.com/"
+    ],
+    "phone": "678-644-4855",
+    "email": null,
+    "address": null,
+    "has_email": false,
+    "contact_mode": "phone_only",
+    "score": 6,
+    "score_reasons": [
+      "contact_found_and_valid_page"
+    ],
+    "note": "phone_only; skip at email step"
+  }
+]

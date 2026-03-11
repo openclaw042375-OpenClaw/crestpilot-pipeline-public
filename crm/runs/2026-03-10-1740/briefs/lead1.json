@@ -1,0 +1,35 @@
+{
+  "hero_headline": "Atlanta Cleaning Services: Your Home, Impeccably Clean.",
+  "subheadline": "Reclaim your time and relax in a pristine home. We provide top-tier house cleaning services across Atlanta, customized to your needs.",
+  "services": [
+    "Standard Residential Cleaning",
+    "Deep House Cleaning",
+    "Move-In/Move-Out Cleaning",
+    "Post-Construction Cleanup",
+    "Recurring Maid Services",
+    "Apartment & Condo Cleaning"
+  ],
+  "about_paragraph": "At Atlanta Cleaning Services, we believe a clean home is a happy home. Serving the greater Atlanta area, our mission is to provide exceptional, reliable, and thorough cleaning services that exceed your expectations. Our experienced and trustworthy team uses eco-friendly products and meticulous techniques to ensure every corner of your space sparkles. We're dedicated to giving you back your precious time, so you can focus on what matters most while we take care of the dirty work. Choose Atlanta Cleaning Services for a truly spotless experience.",
+  "testimonials": [
+    {
+      "quote": "Atlanta Cleaning Services transformed my home! They were incredibly thorough, professional, and left everything sparkling. Highly recommend!",
+      "author": "Sarah L., Buckhead"
+    },
+    {
+      "quote": "I've used several cleaning services in Atlanta, and none compare to the quality and reliability of Atlanta Cleaning Services. My weekly cleaning is always perfect.",
+      "author": "Mark T., Midtown"
+    },
+    {
+      "quote": "Moving is stressful, but their move-out cleaning service made one huge task so much easier. They did an amazing job and helped me get my full deposit back!",
+      "author": "Jessica R., Sandy Springs"
+    }
+  ],
+  "cta_text": "Get Your Free Cleaning Estimate Today!",
+  "colors": {
+    "primary": "#0077B6",
+    "secondary": "#6BBF59",
+    "accent": "#FFD166",
+    "neutral": "#F8F8F8",
+    "text": "#333333"
+  }
+}

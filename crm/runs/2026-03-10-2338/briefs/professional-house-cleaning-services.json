@@ -1,0 +1,60 @@
+{
+  "brief": {
+    "client_name": "Professional House Cleaning Services",
+    "industry": "House Cleaning",
+    "location": "Atlanta, GA",
+    "phone_number": "(470) 273-5199",
+    "target_audience": "Busy homeowners, renters, and property managers in Atlanta, GA seeking reliable, professional, and high-quality cleaning services for their residences.",
+    "conversion_goal": "Generate leads via phone calls and online form submissions for cleaning service bookings and free quotes.",
+    "unique_selling_proposition": "Providing meticulous, trustworthy, and customizable house cleaning services in Atlanta, ensuring a spotless home and peace of mind for our clients.",
+    "key_services": [
+      "Regular House Cleaning",
+      "Deep Cleaning Services",
+      "Move-In/Move-Out Cleaning",
+      "Special Occasion Cleaning",
+      "Custom Cleaning Plans"
+    ],
+    "tone_of_voice": "Professional, friendly, reliable, efficient, reassuring, and customer-focused.",
+    "call_to_action": [
+      "Get a Free Quote",
+      "Schedule Your Cleaning Today",
+      "Call Us Now to Book"
+    ],
+    "target_keywords": [
+      "house cleaning Atlanta",
+      "professional house cleaners Atlanta",
+      "maid service Atlanta GA",
+      "deep cleaning Atlanta",
+      "residential cleaning Atlanta",
+      "best house cleaning services Atlanta"
+    ],
+    "website_pages_to_create": [
+      "Home Page",
+      "Services Page (with detailed service descriptions)",
+      "About Us Page",
+      "Testimonials/Reviews Page",
+      "Contact Us Page",
+      "Free Quote / Booking Form Page",
+      "FAQ Page"
+    ],
+    "competitors": []
+  },
+  "lead": {
+    "business_name": "Professional House Cleaning Services",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "(470) 273-5199",
+    "email": "",
+    "primary_contact_method": "(470) 273-5199",
+    "has_website": true,
+    "existing_site_url": "https://twomaidscleaning.com/atlanta/",
+    "known_web_presence": [
+      "https://twomaidscleaning.com/atlanta/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "professional-house-cleaning-services"
+  }
+}

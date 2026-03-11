@@ -1,0 +1,13 @@
+{
+  "company": "Bill Ragan Roofing",
+  "url": "https://billraga.com",
+  "phone": "404-994-6411",
+  "address": "Stockbridge GA",
+  "email": "contact@billraga.com",
+  "social": {"x": "@billragaroof"},
+  "reviews": {"rating": 4.8, "count": 150},
+  "services": ["roof repair", "replacement", "shingles"],
+  "scrape_date": "2026-03-10",
+  "source": "firecrawl search + site scrape",
+  "validator_status": "complete 90%"
+}

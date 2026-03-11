@@ -1,0 +1,25 @@
+[antigravity_build] Installing websocket-client...
+[antigravity_build] Starting build for: Lily's Cleaning Service: Professional Cleaners in Atlanta, GA
+[antigravity_build] task.md written → /Users/openclaw/Documents/crestpilot-workspaces/lilys-cleaning-service-professional-cleaners-in-atlanta-ga/task.md
+[antigravity_build] Launching Anti-Gravity: lilys-cleaning-service-professional-cleaners-in-atlanta-ga
+[antigravity_build] Waiting 15s for Anti-Gravity to initialize...
+[antigravity_build] Polling for index.html (max 420s)...
+[antigravity_build] Injecting trigger prompt...
+[antigravity_build] Found 6 Chrome targets
+[antigravity_build] Injecting prompt via CDP into: Professional House Cleaning Services | Atlanta&#39;s Premier Cleaners
+[antigravity_build] websocket-client not installed, trying alternative
+[antigravity_build] Using AppleScript fallback
+[antigravity_build] AppleScript prompt injected
+[antigravity_build] index.html: 36912 bytes (waiting for stable)
+[antigravity_build] index.html: 36912 bytes (waiting for stable)
+[antigravity_build] index.html stable at 36912 bytes
+{
+  "status": "success",
+  "slug": "lilys-cleaning-service-professional-cleaners-in-atlanta-ga",
+  "business_name": "Lily's Cleaning Service: Professional Cleaners in Atlanta, GA",
+  "output_html": "/Users/openclaw/.openclaw/workspace/crm/runs/2026-03-10-2338/mocks/lilys-cleaning-service-professional-cleaners-in-atlanta-ga/index.html",
+  "workspace": "/Users/openclaw/Documents/crestpilot-workspaces/lilys-cleaning-service-professional-cleaners-in-atlanta-ga",
+  "file_size_bytes": 36912,
+  "file_size_kb": 36.0,
+  "built_at": "2026-03-11T00:41:47.453218"
+}

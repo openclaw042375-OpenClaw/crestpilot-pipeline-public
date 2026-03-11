@@ -1,0 +1,26 @@
+{
+  "business_name": "Atlanta Cleaning Services",
+  "slug": "lead1",
+  "site_url": "https://supple-entry-v67t.here.now/",
+  "published_at": "2026-03-10T21:45:18.830457Z",
+  "lead": {
+    "business_name": "Atlanta Cleaning Services",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "support@amazoncleaning.net",
+    "has_website": true,
+    "existing_site_url": "https://amazoncleaning.net/",
+    "known_web_presence": [
+      "https://amazoncleaning.net/"
+    ],
+    "phone": "(770) 906-4001",
+    "email": "support@amazoncleaning.net",
+    "address": "6065 Roswell Rd #450 Atlanta, GA 30328",
+    "has_email": true,
+    "contact_mode": "both",
+    "score": 6,
+    "score_reasons": [
+      "contact_found_and_valid_page"
+    ]
+  }
+}

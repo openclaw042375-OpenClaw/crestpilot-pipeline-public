@@ -1,0 +1,7 @@
+{
+  "slug": "lilys-cleaning-service-professional-cleaners-in-atlanta-ga",
+  "retried_at": "2026-03-11T04:47:08.770334+00:00",
+  "endpoint": "https://api.agentmail.to/v0/inboxes/support@crestpilotdigital.com/drafts",
+  "http_status": 400,
+  "response_text": "{\"name\":\"ValidationError\",\"errors\":[{\"expected\":\"string\",\"code\":\"invalid_type\",\"path\":[\"to\",0],\"message\":\"Invalid input: expected string, received object\"}]}"
+}

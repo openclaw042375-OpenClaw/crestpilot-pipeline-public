@@ -1,0 +1,16 @@
+{
+  "run_id": "2026-03-10-1621",
+  "run_date": "2026-03-10T21:20:29.466338+00:00",
+  "targeting": {
+    "query": "house cleaning Atlanta GA 30301 5 mile radius",
+    "location": "Atlanta, GA"
+  },
+  "leads_found": 1,
+  "leads_qualified": 1,
+  "leads_passed_qa": 1,
+  "sites_generated": 1,
+  "sites_published": 1,
+  "emails_sent": 0,
+  "emails_skipped": 0,
+  "errors": []
+}

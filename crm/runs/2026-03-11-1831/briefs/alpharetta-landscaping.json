@@ -1,0 +1,83 @@
+{
+  "brief": {
+    "hero_headline": "Alpharetta's Dream Lawns Start Here.",
+    "hero_subheadline": "We transform Alpharetta homes with expert landscaping, delivering beauty and value you'll love.",
+    "nav_badge": "Alpharetta's Trusted Landscapers",
+    "services": [
+      {
+        "name": "Lawn Care & Maintenance",
+        "description": "Keep your yard vibrant and healthy year-round with our professional care programs."
+      },
+      {
+        "name": "Landscape Design & Installation",
+        "description": "Create stunning outdoor living spaces tailored to your vision and lifestyle."
+      },
+      {
+        "name": "Tree & Shrub Care",
+        "description": "Enhance your property's curb appeal and health with expert pruning and planting services."
+      }
+    ],
+    "about_headline": "Why Alpharetta Chooses Alpharetta Landscaping",
+    "about_paragraph": "For over a decade, Alpharetta Landscaping has been dedicated to crafting beautiful, sustainable outdoor environments for our neighbors. We understand the unique climate and soil of North Georgia, ensuring your landscape thrives. Our commitment to quality, reliability, and local expertise makes us the preferred choice for homeowners.",
+    "about_features": [
+      {
+        "title": "Local Expertise",
+        "description": "Our team knows Alpharetta's specific landscaping needs and challenges inside and out."
+      },
+      {
+        "title": "Customer Satisfaction",
+        "description": "We prioritize your vision, delivering results that consistently exceed expectations."
+      },
+      {
+        "title": "Sustainable Practices",
+        "description": "We use eco-friendly methods to create landscapes that are beautiful and responsible."
+      }
+    ],
+    "stat_number": "10+",
+    "stat_label": "Years Serving Alpharetta",
+    "testimonials": [
+      {
+        "quote": "Alpharetta Landscaping completely transformed our backyard into an oasis we never want to leave. Their team was professional, efficient, and truly brought our vision to life. Highly recommend for any project!",
+        "name": "Sarah K.",
+        "neighborhood": "Windward"
+      },
+      {
+        "quote": "We've used them for ongoing lawn maintenance for years, and our lawn has never looked better. They are always on time, meticulous, and provide excellent value for their services. A fantastic local business!",
+        "name": "Michael R.",
+        "neighborhood": "Avalon"
+      }
+    ],
+    "cta_headline": "Ready for Your Dream Landscape?",
+    "cta_subtext": "Contact us today for a free, no-obligation estimate and let's bring your outdoor vision to life.",
+    "cta_button_text": "Get My Free Estimate Today",
+    "colors": {
+      "primary": "#2C5F2D",
+      "secondary": "#97BF04",
+      "accent": "#D7E8BA",
+      "light_bg": "#F9FAF4"
+    },
+    "font_display": "Montserrat",
+    "font_body": "Open Sans"
+  },
+  "lead": {
+    "business_name": "Alpharetta Landscaping",
+    "industry": "landscaping",
+    "location": "Alpharetta, GA",
+    "phone": "770-912-3704",
+    "email": null,
+    "primary_contact_method": "phone",
+    "has_website": false,
+    "existing_site_url": null,
+    "known_web_presence": [
+      "https://m.yelp.com/biz/alpharetta-landscaping-alpharetta"
+    ],
+    "score": 9,
+    "score_reasons": [
+      "+3 no website",
+      "+2 business exists with yelp presence/reviews (not closed)",
+      "+2 only presence is yelp listing (minimal web presence)",
+      "+2 no contact form or business site infrastructure"
+    ],
+    "slug": "alpharetta-landscaping"
+  }
+}

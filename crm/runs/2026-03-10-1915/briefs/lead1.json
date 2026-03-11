@@ -1,0 +1,23 @@
+{
+  "hero_headline": "Your Atlanta Home, Impeccably Cleaned.",
+  "subheadline": "Reclaim your precious time and relax in a home that shines, expertly cleaned by Atlanta's local professionals.",
+  "services": [
+    "Regular Cleaning",
+    "Deep Cleaning",
+    "Move In/Out Cleaning",
+    "Post Construction Cleaning",
+    "Office Cleaning"
+  ],
+  "about_paragraph": "As a locally owned and operated business, The Atlanta Cleaning Source has been dedicated to providing exceptional house and office cleaning services throughout Atlanta, GA, and surrounding areas. Our mission extends beyond just cleaning; we strive to build lasting relationships with our clients by consistently delivering a superior, personalized cleaning experience. With a commitment to reliability, thoroughness, and your complete satisfaction, we ensure every corner of your home or office sparkles, allowing you more time to enjoy what matters most.",
+  "testimonials": [
+    "\"Atlanta Cleaning Source has been cleaning my home for over 10 years and they never disappoint. I\u2019ve referred them to many friends and family members. I wouldn\u2019t use anyone else.\" - T. Walker",
+    "\"The Atlanta Cleaning Source cleans my office and home bi-weekly. I always know I\u2019m coming home to a clean and fresh house.\" - R. Johnson",
+    "\"They provide excellent service.\" - L. Williams"
+  ],
+  "cta_text": "Get Your Free Cleaning Estimate Today!",
+  "colors": {
+    "primary": "#0B3C5D",
+    "secondary": "#3D9970",
+    "accent": "#8ECADE"
+  }
+}

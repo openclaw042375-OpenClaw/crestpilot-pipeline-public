@@ -1,0 +1,4 @@
+{
+  "http": 404,
+  "body": "{\"name\":\"NotFoundError\",\"message\":\"Route not found\"}"
+}

@@ -1,0 +1,41 @@
+Subject: CrestPilot Lead Report (30115, 10mi, Cleaning)
+To: Carlos.rodriguez.jj@gmail.com
+
+Real leads found + source links + preview URLs:
+
+- Cindy Maid Service
+  Website: https://www.cindymaid.com/
+  City/ZIP: Canton, GA 30114
+  Phone: 678-386-1249
+  Source links: https://www.cindymaid.com/, https://www.facebook.com/CindyMaids, https://x.com/CindyMaidSvc
+  Preview URL (here.now): https://sleek-quarry-z3cc.here.now/
+
+- Molly Maid (Canton)
+  Website: https://www.mollymaid.com/locations/georgia/canton/
+  City/ZIP: Canton, GA 30114
+  Phone: 678-929-2353
+  Source links: https://www.mollymaid.com/locations/georgia/canton/
+  Preview URL (here.now): https://plush-banner-m4kf.here.now/
+
+- Live Clean, Inc.
+  Website: https://livecleaninc.com/
+  City/ZIP: Cherokee County, GA 30115
+  Phone: N/A
+  Source links: https://livecleaninc.com/
+  Preview URL (here.now): https://smooth-pellet-p8w6.here.now/
+
+- Peachy Clean Services
+  Website: https://www.peachycleanusa.com/
+  City/ZIP: Woodstock/Canton, GA 30115
+  Phone: N/A
+  Source links: https://www.peachycleanusa.com/, https://www.facebook.com/peachycleanservicesusa
+  Preview URL (here.now): https://clear-acorn-87t7.here.now/
+
+- The Cleaning Authority - Cumming (Canton Service)
+  Website: https://www.thecleaningauthority.com/cumming/canton/house-cleaning/
+  City/ZIP: Canton, GA 30114
+  Phone: 678-929-2353
+  Source links: https://www.thecleaningauthority.com/cumming/canton/house-cleaning/
+  Preview URL (here.now): https://dapper-sycam-pqzb.here.now/
+
+Validator: all 5 previews return 200 + contain H1 + schema JSON-LD.

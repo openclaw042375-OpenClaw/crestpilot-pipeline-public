@@ -1,0 +1,80 @@
+{
+  "brief": {
+    "hero_headline": "Your Alpharetta Yard: Lush, Vibrant, Effortless Beauty",
+    "hero_subheadline": "Lane Landscaping delivers stunning, sustainable outdoor spaces across Alpharetta, trusted for quality and reliability.",
+    "nav_badge": "Alpharetta's Top-Rated Landscapers",
+    "services": [
+      {
+        "name": "Custom Landscape Design",
+        "description": "Transform your vision into a breathtaking reality with personalized outdoor aesthetics."
+      },
+      {
+        "name": "Routine Lawn Maintenance",
+        "description": "Keep your lawn impeccably green and healthy without lifting a finger."
+      },
+      {
+        "name": "Hardscaping & Patios",
+        "description": "Enhance your outdoor living with durable, beautiful patios and walkways."
+      }
+    ],
+    "about_headline": "Why Alpharetta Chooses Lane Landscaping",
+    "about_paragraph": "As a proud Alpharetta-based company, Lane Landscaping is dedicated to enhancing our community's natural beauty. We combine expert craftsmanship with a deep understanding of local flora and climate. Our commitment to excellence ensures every project reflects our passion for creating stunning outdoor environments.",
+    "about_features": [
+      {
+        "title": "Local Expertise",
+        "description": "Our team understands Alpharetta's unique soil, climate, and plant life for optimal results."
+      },
+      {
+        "title": "Client-Centric Approach",
+        "description": "We listen closely to your needs, ensuring your landscape vision comes to life exactly as you imagined."
+      },
+      {
+        "title": "Sustainable Practices",
+        "description": "We utilize eco-friendly methods and materials to protect our environment and your family."
+      }
+    ],
+    "stat_number": "15+",
+    "stat_label": "Years of Local Service",
+    "testimonials": [
+      {
+        "quote": "Lane Landscaping completely transformed our backyard into an outdoor oasis. Their team was professional, efficient, and truly exceeded our expectations. We couldn't be happier with the results!",
+        "name": "Sarah M.",
+        "neighborhood": "Alpharetta"
+      },
+      {
+        "quote": "Our lawn has never looked better since we hired Lane Landscaping for maintenance. They are incredibly reliable and always go the extra mile to ensure everything is perfect. Highly recommend their services!",
+        "name": "David P.",
+        "neighborhood": "Alpharetta"
+      }
+    ],
+    "cta_headline": "Ready for Your Dream Landscape?",
+    "cta_subtext": "Contact us today for a free, no-obligation consultation and see the Lane Landscaping difference.",
+    "cta_button_text": "Get Your Free Quote Now",
+    "colors": {
+      "primary": "#2A4220",
+      "secondary": "#729B79",
+      "accent": "#B3C680",
+      "light_bg": "#F8FBF5"
+    },
+    "font_display": "Montserrat",
+    "font_body": "Open Sans"
+  },
+  "lead": {
+    "business_name": "Lane Landscaping",
+    "industry": "landscaping",
+    "location": "Alpharetta, GA",
+    "phone": "770-609-4510",
+    "email": null,
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://www.lanelandscaping.com/",
+    "known_web_presence": [],
+    "score": 5,
+    "score_reasons": [
+      "+2 site has forms but UX could be more conversion-focused",
+      "+2 limited social proof visible on homepage",
+      "+1 design could be modernized for better mobile conversion"
+    ],
+    "slug": "lane-landscaping"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "size_gt_5kb": true,
+  "contains_business": false,
+  "contains_phone": true,
+  "contains_sections": true,
+  "no_lorem": true,
+  "no_placeholders": true
+}

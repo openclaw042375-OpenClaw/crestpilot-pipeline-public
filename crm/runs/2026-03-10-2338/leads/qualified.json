@@ -1,0 +1,182 @@
+[
+  {
+    "business_name": "Atlanta Cleaning Service",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "(678) 653-0541",
+    "email": "",
+    "primary_contact_method": "(678) 653-0541",
+    "has_website": true,
+    "existing_site_url": "https://www.atlantagreenmaids.com/",
+    "known_web_presence": [
+      "https://www.atlantagreenmaids.com/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "atlanta-cleaning-service"
+  },
+  {
+    "business_name": "Cleaning Service : r/Atlanta - Reddit",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "",
+    "email": "",
+    "primary_contact_method": "",
+    "has_website": true,
+    "existing_site_url": "https://www.reddit.com/r/Atlanta/comments/1akc2sa/cleaning_service/",
+    "known_web_presence": [
+      "https://www.reddit.com/r/Atlanta/comments/1akc2sa/cleaning_service/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "cleaning-service-ratlanta---reddit"
+  },
+  {
+    "business_name": "Professional House Cleaning Services",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "(470) 273-5199",
+    "email": "",
+    "primary_contact_method": "(470) 273-5199",
+    "has_website": true,
+    "existing_site_url": "https://twomaidscleaning.com/atlanta/",
+    "known_web_presence": [
+      "https://twomaidscleaning.com/atlanta/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "professional-house-cleaning-services"
+  },
+  {
+    "business_name": "House Cleaning Services in Atlanta, GA - Hire Local House Cleaners",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "",
+    "email": "",
+    "primary_contact_method": "",
+    "has_website": true,
+    "existing_site_url": "https://www.care.com/house-cleaning/atlanta-ga",
+    "known_web_presence": [
+      "https://www.care.com/house-cleaning/atlanta-ga"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "house-cleaning-services-in-atlanta-ga---hire-local-house-cleaners"
+  },
+  {
+    "business_name": "Lily's Cleaning Service: Professional Cleaners in Atlanta, GA",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "678-644-4855",
+    "email": "lilycleaningservice@yahoo.com",
+    "primary_contact_method": "678-644-4855",
+    "has_website": true,
+    "existing_site_url": "https://www.lilycleaningservice.com/",
+    "known_web_presence": [
+      "https://www.lilycleaningservice.com/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "lilys-cleaning-service-professional-cleaners-in-atlanta-ga"
+  },
+  {
+    "business_name": "The Atlanta Cleaning Source -",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "",
+    "email": "",
+    "primary_contact_method": "",
+    "has_website": true,
+    "existing_site_url": "https://atlantacleaningsource.com/",
+    "known_web_presence": [
+      "https://atlantacleaningsource.com/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "the-atlanta-cleaning-source"
+  },
+  {
+    "business_name": "Atlanta Cleaning Services",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "(770) 906-4001",
+    "email": "",
+    "primary_contact_method": "(770) 906-4001",
+    "has_website": true,
+    "existing_site_url": "https://amazoncleaning.net/",
+    "known_web_presence": [
+      "https://amazoncleaning.net/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "atlanta-cleaning-services"
+  },
+  {
+    "business_name": "MaidPro East Atlanta, GA",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "(770) 872-8227",
+    "email": "eastatlanta.ga@maidpro.com",
+    "primary_contact_method": "(770) 872-8227",
+    "has_website": true,
+    "existing_site_url": "https://www.maidpro.com/east-atlanta",
+    "known_web_presence": [
+      "https://www.maidpro.com/east-atlanta"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "maidpro-east-atlanta-ga"
+  },
+  {
+    "business_name": "Atlanta Maids: #1 House Cleaning & Maid Service - Book Now",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "(404) 905-5141",
+    "email": "",
+    "primary_contact_method": "(404) 905-5141",
+    "has_website": true,
+    "existing_site_url": "https://atlantamaids.com/",
+    "known_web_presence": [
+      "https://atlantamaids.com/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "atlanta-maids-1-house-cleaning-maid-service---book-now"
+  },
+  {
+    "business_name": "ATL Clean: Cleaning Services in Lawrenceville, GA",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "(770) 489-9484",
+    "email": "",
+    "primary_contact_method": "(770) 489-9484",
+    "has_website": true,
+    "existing_site_url": "https://atlclean.com/",
+    "known_web_presence": [
+      "https://atlclean.com/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "atl-clean-cleaning-services-in-lawrenceville-ga"
+  }
+]

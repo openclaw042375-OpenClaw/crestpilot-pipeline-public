@@ -1,0 +1,38 @@
+{
+  "hero_headline": "Your Trusted Partner for a Spotless Home in Atlanta, GA",
+  "subheadline": "Reclaim your time and relax in a beautifully clean home. The Atlanta Cleaning Source delivers professional, reliable, and meticulous house cleaning services tailored to your needs.",
+  "services": [
+    "Standard Residential Cleaning",
+    "Deep Cleaning Services",
+    "Move-In/Move-Out Cleaning",
+    "Recurring Cleaning Plans (Weekly, Bi-Weekly, Monthly)",
+    "Post-Construction Cleaning",
+    "Customized Cleaning Solutions"
+  ],
+  "about_paragraph": "At The Atlanta Cleaning Source, we believe a clean home is a happy home. Serving the vibrant communities of Atlanta, GA, we are dedicated to providing unparalleled house cleaning services that not only meet but exceed your expectations. Our experienced, vetted, and friendly team is committed to delivering a thorough and consistent clean, using high-quality products and proven techniques. We pride ourselves on reliability, attention to detail, and a customer-first approach, ensuring you come home to a fresh, healthy, and inviting space, every time.",
+  "testimonials": [
+    {
+      "name": "Sarah P.",
+      "location": "Midtown Atlanta",
+      "quote": "The Atlanta Cleaning Source is a game-changer! My home has never looked better. They are incredibly thorough, professional, and always arrive on time. It's such a relief to come home to a sparkling clean house."
+    },
+    {
+      "name": "Mark T.",
+      "location": "Buckhead",
+      "quote": "I've used several cleaning services over the years, and The Atlanta Cleaning Source truly stands out. Their deep cleaning service was fantastic, and I've now signed up for recurring cleans. Highly recommend their reliable and efficient team!"
+    },
+    {
+      "name": "Jessica L.",
+      "location": "Sandy Springs",
+      "quote": "With a busy family, finding time to clean is a challenge. The Atlanta Cleaning Source has given me back my weekends. Their attention to detail is amazing, and my home always smells wonderfully fresh. Fantastic service!"
+    }
+  ],
+  "cta_text": "Get Your Free Cleaning Estimate Today!",
+  "colors": [
+    "#0056B3",
+    "#4CAF50",
+    "#FFFFFF",
+    "#F8F9FA",
+    "#333333"
+  ]
+}

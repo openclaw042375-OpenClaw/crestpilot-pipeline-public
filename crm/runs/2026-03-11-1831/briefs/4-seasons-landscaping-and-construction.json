@@ -1,0 +1,90 @@
+{
+  "brief": {
+    "hero_headline": "Transform Your Alpharetta Yard Into a Masterpiece",
+    "hero_subheadline": "We craft stunning landscapes and robust outdoor constructions across Alpharetta, trusted for quality and lasting beauty.",
+    "nav_badge": "Alpharetta's Trusted Landscapers",
+    "services": [
+      {
+        "name": "Landscaping Design & Installation",
+        "description": "Create a personalized outdoor oasis that enhances your home's curb appeal and enjoyment."
+      },
+      {
+        "name": "Hardscaping & Patios",
+        "description": "Build durable, beautiful patios, walkways, and retaining walls perfect for entertaining and relaxation."
+      },
+      {
+        "name": "Outdoor Living Spaces",
+        "description": "Design and construct custom decks, pergolas, and outdoor kitchens for ultimate outdoor enjoyment."
+      },
+      {
+        "name": "Lawn Care & Maintenance",
+        "description": "Keep your Alpharetta lawn vibrant and healthy year-round with our expert mowing, fertilization, and care."
+      },
+      {
+        "name": "Tree & Shrub Care",
+        "description": "Ensure the health and beauty of your trees and shrubs with professional pruning, planting, and maintenance."
+      }
+    ],
+    "about_headline": "Why Alpharetta Chooses 4 Seasons Landscaping & Construction",
+    "about_paragraph": "For over 15 years, 4 Seasons Landscaping & Construction has been dedicated to transforming outdoor spaces across Alpharetta, GA. We pride ourselves on delivering exceptional craftsmanship and personalized service, treating every project as if it were our own home. Our local roots mean we understand Alpharetta's unique climate and aesthetic, ensuring results that thrive and delight.",
+    "about_features": [
+      {
+        "title": "Local Expertise",
+        "description": "Our team deeply understands Alpharetta's specific soil, climate, and plant life for optimal results."
+      },
+      {
+        "title": "Quality Craftsmanship",
+        "description": "We use only premium materials and proven techniques to ensure lasting beauty and durability."
+      },
+      {
+        "title": "Personalized Design",
+        "description": "Collaborate with our designers to bring your unique vision for your outdoor space to life."
+      }
+    ],
+    "stat_number": "15+ Years",
+    "stat_label": "Local Experience",
+    "testimonials": [
+      {
+        "quote": "4 Seasons transformed our backyard into an absolute dream! The patio and landscaping are beyond what we imagined, and the team was professional and incredibly skilled. We're so happy with the results and spend all our evenings out there now.",
+        "name": "Sarah M.",
+        "neighborhood": "Crabapple"
+      },
+      {
+        "quote": "I highly recommend 4 Seasons for any landscaping or construction needs. They built a beautiful retaining wall and completely revamped our garden, exceeding our expectations. Their communication was excellent, and the project finished on time and within budget.",
+        "name": "David P.",
+        "neighborhood": "Windward"
+      }
+    ],
+    "cta_headline": "Ready for Your Dream Outdoor Space?",
+    "cta_subtext": "Contact us today for a free, no-obligation consultation and see what's possible for your Alpharetta home.",
+    "cta_button_text": "Get Your Free Estimate Today",
+    "colors": {
+      "primary": "#2C5F2D",
+      "secondary": "#FFD700",
+      "accent": "#87CEEB",
+      "light_bg": "#F8F8F8"
+    },
+    "font_display": "Montserrat",
+    "font_body": "Open Sans"
+  },
+  "lead": {
+    "business_name": "4 Seasons Landscaping & Construction",
+    "industry": "landscaping",
+    "location": "Alpharetta, GA",
+    "phone": "770-215-0078",
+    "email": "support@my4seasonslandscaping.com",
+    "primary_contact_method": "email",
+    "has_website": true,
+    "existing_site_url": "https://www.my4seasonslandscaping.com/",
+    "known_web_presence": [
+      "https://www.facebook.com/my4seasonslandscaping/",
+      "https://www.yelp.com/biz/4-seasons-landscaping-and-construction-alpharetta-8"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "+2 site has good presence but could improve conversion elements",
+      "+2 limited homepage trust signals (testimonials/reviews not prominent)"
+    ],
+    "slug": "4-seasons-landscaping-and-construction"
+  }
+}

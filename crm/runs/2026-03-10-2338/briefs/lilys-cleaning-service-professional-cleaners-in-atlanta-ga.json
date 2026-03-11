@@ -1,0 +1,59 @@
+{
+  "brief": {
+    "client_name": "Lily's Cleaning Service",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone_number": "678-644-4855",
+    "page_title": "Lily's Cleaning Service: Professional Cleaners in Atlanta, GA",
+    "meta_description": "Experience a spotless home with Lily's Cleaning Service in Atlanta, GA. We offer professional, reliable, and affordable house cleaning tailored to your needs. Get a free quote!",
+    "h1_heading": "Professional House Cleaning Services in Atlanta, GA",
+    "target_audience": "Homeowners, renters, and busy professionals in Atlanta, GA seeking reliable, high-quality, and convenient residential cleaning services.",
+    "key_services": [
+      "Residential Cleaning",
+      "Deep Cleaning Services",
+      "Move-In/Move-Out Cleaning",
+      "Regular Scheduled Cleaning (weekly, bi-weekly, monthly)",
+      "Apartment Cleaning",
+      "Eco-Friendly Cleaning Options"
+    ],
+    "unique_selling_points": [
+      "Experienced & Vetted Cleaning Professionals",
+      "Customized Cleaning Plans",
+      "100% Satisfaction Guarantee",
+      "Local & Trustworthy Service",
+      "Flexible Scheduling Options",
+      "Competitive Pricing"
+    ],
+    "call_to_action": "Get Your Free Cleaning Quote Today!",
+    "keywords": [
+      "house cleaning Atlanta GA",
+      "cleaning service Atlanta",
+      "maid service Atlanta",
+      "home cleaning Atlanta",
+      "professional cleaners Atlanta",
+      "deep cleaning Atlanta",
+      "move out cleaning Atlanta",
+      "residential cleaning Atlanta",
+      "best cleaning service Atlanta",
+      "cleaners in Atlanta"
+    ]
+  },
+  "lead": {
+    "business_name": "Lily's Cleaning Service: Professional Cleaners in Atlanta, GA",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "678-644-4855",
+    "email": "lilycleaningservice@yahoo.com",
+    "primary_contact_method": "678-644-4855",
+    "has_website": true,
+    "existing_site_url": "https://www.lilycleaningservice.com/",
+    "known_web_presence": [
+      "https://www.lilycleaningservice.com/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "lilys-cleaning-service-professional-cleaners-in-atlanta-ga"
+  }
+}

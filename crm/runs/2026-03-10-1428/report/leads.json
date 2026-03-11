@@ -1,0 +1,65 @@
+[
+  {
+    "id": "cindymaid",
+    "company": "Cindy Maid Service",
+    "city": "Canton, GA",
+    "zip": "30114",
+    "website": "https://www.cindymaid.com/",
+    "phone": "678-386-1249",
+    "email": null,
+    "source": [
+      "https://www.cindymaid.com/",
+      "https://www.facebook.com/CindyMaids",
+      "https://x.com/CindyMaidSvc"
+    ]
+  },
+  {
+    "id": "mollymaid-canton",
+    "company": "Molly Maid (Canton)",
+    "city": "Canton, GA",
+    "zip": "30114",
+    "website": "https://www.mollymaid.com/locations/georgia/canton/",
+    "phone": "678-929-2353",
+    "email": null,
+    "source": [
+      "https://www.mollymaid.com/locations/georgia/canton/"
+    ]
+  },
+  {
+    "id": "liveclean",
+    "company": "Live Clean, Inc.",
+    "city": "Cherokee County, GA",
+    "zip": "30115",
+    "website": "https://livecleaninc.com/",
+    "phone": null,
+    "email": null,
+    "source": [
+      "https://livecleaninc.com/"
+    ]
+  },
+  {
+    "id": "peachyclean",
+    "company": "Peachy Clean Services",
+    "city": "Woodstock/Canton, GA",
+    "zip": "30115",
+    "website": "https://www.peachycleanusa.com/",
+    "phone": null,
+    "email": null,
+    "source": [
+      "https://www.peachycleanusa.com/",
+      "https://www.facebook.com/peachycleanservicesusa"
+    ]
+  },
+  {
+    "id": "cleaningauthority-canton",
+    "company": "The Cleaning Authority - Cumming (Canton Service)",
+    "city": "Canton, GA",
+    "zip": "30114",
+    "website": "https://www.thecleaningauthority.com/cumming/canton/house-cleaning/",
+    "phone": "678-929-2353",
+    "email": null,
+    "source": [
+      "https://www.thecleaningauthority.com/cumming/canton/house-cleaning/"
+    ]
+  }
+]

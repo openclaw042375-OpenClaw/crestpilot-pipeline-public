@@ -1,0 +1,83 @@
+{
+  "brief": {
+    "hero_headline": "Lush, Effortless Lawns for Lilburn, GA Homes",
+    "hero_subheadline": "We provide professional, reliable lawn care across Lilburn, GA, trusted for our meticulous service and local expertise.",
+    "nav_badge": "Lilburn's Top-Rated Lawn Care",
+    "services": [
+      {
+        "name": "Mowing, Edging & Blowing",
+        "description": "Enjoy a perfectly manicured lawn every week with our comprehensive mowing, edging, and blowing services."
+      },
+      {
+        "name": "Fertilization & Weed Control",
+        "description": "Achieve a vibrant, healthy lawn free from unsightly weeds through our expert fertilization and weed control programs."
+      },
+      {
+        "name": "Seasonal Yard Cleanups",
+        "description": "Keep your property pristine year-round with our thorough seasonal cleanups, removing leaves and debris with ease."
+      }
+    ],
+    "about_headline": "Why Lilburn Chooses Jose Aguilar Lawn Service",
+    "about_paragraph": "As a proud local business, Jose Aguilar Lawn Service has been dedicated to beautifying Lilburn homes for years. We understand the unique needs of Georgia landscapes and deliver personalized, reliable care every time. Our commitment to quality and community ensures your lawn always looks its absolute best.",
+    "about_features": [
+      {
+        "title": "Local Expertise",
+        "description": "We know Lilburn's soil, climate, and plant life, ensuring optimal care for your specific lawn."
+      },
+      {
+        "title": "Dependable Service",
+        "description": "Count on us for consistent, on-time service that keeps your property looking immaculate without hassle."
+      },
+      {
+        "title": "Meticulous Attention",
+        "description": "Every detail matters to us, from precise edging to spotless cleanups, for a truly perfect finish."
+      }
+    ],
+    "stat_number": "15+",
+    "stat_label": "Years of Experience",
+    "testimonials": [
+      {
+        "quote": "Jose and his team transformed our overgrown yard into a neighborhood showpiece! They are incredibly professional, always on time, and pay attention to every detail. Highly recommend their services!",
+        "name": "Maria S.",
+        "neighborhood": "Smoke Rise"
+      },
+      {
+        "quote": "We've used Jose Aguilar Lawn Service for years, and they consistently exceed our expectations. Our lawn has never looked healthier, and their cleanups are always thorough. True professionals you can trust!",
+        "name": "David C.",
+        "neighborhood": "Pleasant Hill"
+      }
+    ],
+    "cta_headline": "Ready for a Beautiful, Worry-Free Lawn?",
+    "cta_subtext": "Contact us today for a free, no-obligation estimate and experience the Jose Aguilar difference.",
+    "cta_button_text": "Get Your Free Estimate",
+    "colors": {
+      "primary": "#1A4D2E",
+      "secondary": "#4CAF50",
+      "accent": "#8BC34A",
+      "light_bg": "#F7FBF4"
+    },
+    "font_display": "Poppins",
+    "font_body": "Open Sans"
+  },
+  "lead": {
+    "business_name": "Jose Aguilar Lawn Service",
+    "industry": "landscaping",
+    "location": "Lilburn, GA",
+    "phone": "678-497-7532",
+    "email": null,
+    "primary_contact_method": "phone",
+    "has_website": false,
+    "existing_site_url": null,
+    "known_web_presence": [
+      "https://m.yelp.com/biz/jose-aguilar-lawn-service-lilburn"
+    ],
+    "score": 9,
+    "score_reasons": [
+      "+3 no website",
+      "+2 business exists with yelp presence/reviews (not closed)",
+      "+2 only presence is yelp listing (minimal web presence)",
+      "+2 no contact form or business site infrastructure"
+    ],
+    "slug": "jose-aguilar-lawn-service"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "hero_headline": "Atlanta's Premier House Cleaning Service",
+  "subheadline": "Experience the joy of a spotlessly clean home without lifting a finger. Atlanta Maids provides reliable, professional, and thorough cleaning tailored to your lifestyle.",
+  "services": [
+    "Standard Residential Cleaning",
+    "Deep Cleaning Services",
+    "Move-In/Move-Out Cleaning",
+    "Recurring Cleaning (Weekly, Bi-Weekly, Monthly)",
+    "Custom Cleaning Plans",
+    "Green Cleaning Options"
+  ],
+  "about_paragraph": "At Atlanta Maids, we understand that your time is precious. That's why we're dedicated to providing Atlanta residents with exceptional house cleaning services that go above and beyond. Our highly trained and vetted professionals are committed to delivering sparkling results and peace of mind, allowing you to focus on what matters most. We pride ourselves on reliability, attention to detail, and a commitment to customer satisfaction, making us the trusted choice for a cleaner, healthier home in the Atlanta area.",
+  "testimonials": [
+    "Atlanta Maids has transformed my home! Their team is incredibly thorough, professional, and always on time. Highly recommend for anyone in Atlanta looking for top-notch cleaning.",
+    "I've used several cleaning services over the years, and Atlanta Maids is by far the best. My house has never looked this good, and their booking process is super easy.",
+    "Reliable, efficient, and always leave my home sparkling. It's such a relief to come home to a perfectly clean house after Atlanta Maids has been there. They're a lifesaver!",
+    "Fantastic service from start to finish! The communication was excellent, and the cleaning crew did an amazing job. Truly the best house cleaning in Atlanta."
+  ],
+  "cta_text": "Get Your Free Cleaning Estimate Today!",
+  "colors": [
+    "#0A2E4C",
+    "#3498DB",
+    "#E0F2F7",
+    "#FFFFFF",
+    "#7F8C8D"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "brief": {
+    "hero_headline": "Beautiful Woodstock Yards, Effortlessly Maintained",
+    "hero_subheadline": "Miller Landscape Services delivers stunning, custom outdoor spaces across Woodstock, GA, chosen for our unparalleled expertise and reliable care.",
+    "nav_badge": "Woodstock's Trusted Landscapers",
+    "services": [
+      {
+        "name": "Landscape Design & Installation",
+        "description": "Transform your property with custom designs that enhance curb appeal and outdoor living."
+      },
+      {
+        "name": "Lawn Care & Maintenance",
+        "description": "Enjoy a lush, healthy lawn year-round without lifting a finger, thanks to our expert care."
+      },
+      {
+        "name": "Hardscaping & Patios",
+        "description": "Create inviting outdoor entertaining areas with durable patios, walkways, and retaining walls."
+      }
+    ],
+    "about_headline": "Why Woodstock Chooses Miller Landscape Services",
+    "about_paragraph": "For years, Miller Landscape Services has been passionately crafting and maintaining beautiful outdoor spaces right here in Woodstock, GA. We're a local team dedicated to enhancing our community's natural beauty, one property at a time. Our commitment to quality, reliability, and personalized service ensures your landscape dreams become a stunning reality.",
+    "about_features": [
+      {
+        "title": "Local Expertise",
+        "description": "Our deep understanding of Woodstock's climate and soil ensures optimal plant health and sustainable designs."
+      },
+      {
+        "title": "Experienced Professionals",
+        "description": "Benefit from a highly skilled and dedicated team committed to precision and superior craftsmanship."
+      },
+      {
+        "title": "Customized Solutions",
+        "description": "We tailor every project to your unique vision and property needs, creating truly personalized outdoor environments."
+      }
+    ],
+    "stat_number": "15+ Years",
+    "stat_label": "Transforming Woodstock Landscapes",
+    "testimonials": [
+      {
+        "quote": "Miller Landscape completely transformed our backyard into a stunning oasis – it's now our favorite place to relax. Their team was professional, efficient, and truly brought our vision to life with incredible attention to detail.",
+        "name": "Sarah D.",
+        "neighborhood": "Towne Lake"
+      },
+      {
+        "quote": "We've used Miller Landscape for years for our regular lawn maintenance, and our yard has never looked better. They are consistently reliable, always on time, and their work is simply exceptional. Highly recommend their services!",
+        "name": "Mike T.",
+        "neighborhood": "Deer Run"
+      }
+    ],
+    "cta_headline": "Ready for Your Dream Landscape?",
+    "cta_subtext": "Contact us today for a free, no-obligation estimate and discover the Miller Landscape difference.",
+    "cta_button_text": "Request Your Free Estimate",
+    "colors": {
+      "primary": "#2E473C",
+      "secondary": "#6A994E",
+      "accent": "#C7A84B",
+      "light_bg": "#F9F7F1"
+    },
+    "font_display": "Lora",
+    "font_body": "Open Sans"
+  },
+  "lead": {
+    "business_name": "Miller Landscape Services",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "770-591-5234",
+    "email": null,
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://www.millerlandscape.net/",
+    "known_web_presence": [
+      "https://www.facebook.com/Miller5234",
+      "https://www.instagram.com/miller_landscape/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "+2 HTTP/1.1 protocol (not HTTP/2 - slightly dated infrastructure)",
+      "+2 site functional but could benefit from modern refresh"
+    ],
+    "slug": "miller-landscape-services"
+  }
+}

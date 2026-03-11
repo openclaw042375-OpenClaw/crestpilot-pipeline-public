@@ -1,0 +1,440 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlanta Maids - Premier House Cleaning Service in Atlanta, GA</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50%25' y='50%25' font-size='80' text-anchor='middle' dominant-baseline='central'%3E%F0%9F%A7%B9%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+    <style>
+        /* Color Variables */
+        :root {
+            --primary-dark: #0A2E4C;
+            --accent-blue: #3498DB;
+            --light-bg: #E0F2F7;
+            --white: #FFFFFF;
+            --grey-text: #7F8C8D;
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.6;
+            color: var(--primary-dark);
+            background-color: var(--light-bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 2.8em; }
+        h2 { font-size: 2.2em; }
+        h3 { font-size: 1.8em; }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-blue);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #2a7fb3; /* Slightly darker accent blue */
+            text-decoration: none;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--white);
+            margin-right: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        #hero {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 60vh;
+        }
+
+        #hero h1 {
+            color: var(--white);
+            font-size: 3.5em;
+            margin-bottom: 25px;
+        }
+
+        #hero p {
+            font-size: 1.4em;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            color: var(--light-bg);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--white);
+        }
+
+        section:nth-of-type(odd) {
+            background-color: var(--light-bg);
+        }
+
+        /* Services Section */
+        #services h2 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        #services ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        #services ul li {
+            background-color: var(--white);
+            border: 1px solid var(--light-bg);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-size: 1.1em;
+            font-weight: 500;
+            color: var(--primary-dark);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        #services ul li::before {
+            content: "✨"; /* Sparkle emoji */
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        #services ul li:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        /* About Section */
+        #about h2 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        #about p {
+            font-size: 1.15em;
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--primary-dark);
+            text-align: center;
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+        }
+
+        #testimonials h2 {
+            color: var(--white);
+            margin-bottom: 40px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        .testimonial-card {
+            background-color: var(--light-bg);
+            color: var(--primary-dark);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Pushes author to bottom */
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            font-size: 1.05em;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .testimonial-card .author {
+            font-weight: bold;
+            color: var(--accent-blue);
+            text-align: right;
+            margin-top: auto; /* Push to bottom */
+        }
+
+        /* Contact Section */
+        #contact {
+            text-align: center;
+            background-color: var(--white);
+        }
+
+        #contact h2 {
+            margin-bottom: 25px;
+        }
+
+        #contact p {
+            font-size: 1.2em;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            color: var(--grey-text);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--grey-text);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin-bottom: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            h2 { font-size: 1.8em; }
+            #hero h1 { font-size: 2.8em; }
+            #hero p { font-size: 1.2em; }
+
+            header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+                margin-right: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                padding: 0;
+            }
+
+            nav ul li {
+                margin-left: 0;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            #services ul {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2em; }
+            h2 { font-size: 1.6em; }
+            #hero h1 { font-size: 2.2em; }
+            #hero p { font-size: 1em; }
+            .btn {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="#hero" class="logo">Atlanta Maids</a>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="container">
+                <h1>Atlanta's Premier House Cleaning Service</h1>
+                <p>Experience the joy of a spotlessly clean home without lifting a finger. Atlanta Maids provides reliable, professional, and thorough cleaning tailored to your lifestyle.</p>
+                <a href="#contact" class="btn">Get Your Free Cleaning Estimate Today!</a>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <h2>Our Exceptional Cleaning Services</h2>
+                <ul>
+                    <li>Standard Residential Cleaning</li>
+                    <li>Deep Cleaning Services</li>
+                    <li>Move-In/Move-Out Cleaning</li>
+                    <li>Recurring Cleaning (Weekly, Bi-Weekly, Monthly)</li>
+                    <li>Custom Cleaning Plans</li>
+                    <li>Green Cleaning Options</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2>About Atlanta Maids</h2>
+                <p>At Atlanta Maids, we understand that your time is precious. That's why we're dedicated to providing Atlanta residents with exceptional house cleaning services that go above and beyond. Our highly trained and vetted professionals are committed to delivering sparkling results and peace of mind, allowing you to focus on what matters most. We pride ourselves on reliability, attention to detail, and a commitment to customer satisfaction, making us the trusted choice for a cleaner, healthier home in the Atlanta area.</p>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <h2>What Our Clients Say</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p>"Atlanta Maids has transformed my home! Their team is incredibly thorough, professional, and always on time. Highly recommend for anyone in Atlanta looking for top-notch cleaning."</p>
+                        <span class="author">– A. Smith, Midtown Atlanta</span>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"I've used several cleaning services over the years, and Atlanta Maids is by far the best. My house has never looked this good, and their booking process is super easy."</p>
+                        <span class="author">– B. Johnson, Buckhead</span>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Reliable, efficient, and always leave my home sparkling. It's such a relief to come home to a perfectly clean house after Atlanta Maids has been there. They're a lifesaver!"</p>
+                        <span class="author">– C. Davis, Old Fourth Ward</span>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Fantastic service from start to finish! The communication was excellent, and the cleaning crew did an amazing job. Truly the best house cleaning in Atlanta."</p>
+                        <span class="author">– D. Martinez, Decatur</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>Ready for a Spotless Home?</h2>
+                <p>Let Atlanta Maids take care of the cleaning so you can enjoy a healthier, happier home. We're ready to provide you with the professional service you deserve.</p>
+                <a href="mailto:info@atlantamaids.com?subject=Cleaning%20Estimate%20Request" class="btn">Get Your Free Cleaning Estimate Today!</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Atlanta Maids. All rights reserved.</p>
+            <p>Serving Atlanta, GA and surrounding areas.</p>
+        </div>
+    </footer>
+</body>
+</html>
+```

@@ -1,0 +1,21 @@
+{
+  "business_name": "THE BEST 10 HOME CLEANING near MIDTOWN, ATLANTA, GA",
+  "slug": "lead1",
+  "site_url": "https://hidden-timber-6yqt.here.now/",
+  "published_at": "2026-03-10T21:01:51.250482Z",
+  "lead": {
+    "business_name": "THE BEST 10 HOME CLEANING near MIDTOWN, ATLANTA, GA",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "unknown",
+    "has_website": true,
+    "existing_site_url": "https://www.yelp.com/search?cflt=homecleaning&find_loc=Midtown%2C+Atlanta%2C+GA",
+    "known_web_presence": [
+      "https://www.yelp.com/search?cflt=homecleaning&find_loc=Midtown%2C+Atlanta%2C+GA"
+    ],
+    "score": 5,
+    "score_reasons": [
+      "test score >=4"
+    ]
+  }
+}

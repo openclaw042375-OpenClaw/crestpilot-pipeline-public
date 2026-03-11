@@ -1,0 +1,449 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Atlanta Cleaning Source | Professional Home & Office Cleaning in Atlanta, GA</title>
+    <style>
+        /* CSS Variables for Colors */
+        :root {
+            --primary-color: #0B3C5D; /* Dark Blue */
+            --secondary-color: #3D9970; /* Teal Green */
+            --accent-color: #8ECADE; /* Light Blue */
+            --text-color: #333;
+            --light-text-color: #f8f8f8;
+            --background-light: #f4f7f6;
+            --background-dark: #e9ecef;
+        }
+
+        /* Basic Reset & Body Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-light);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.8em;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 2.8em;
+        }
+
+        h2 {
+            font-size: 2.2em;
+            text-align: center;
+            margin-bottom: 1.5em;
+        }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: var(--light-text-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #307a5b; /* Darker secondary */
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #082a43; /* Darker primary */
+            transform: translateY(-2px);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--light-text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--accent-color); /* Light blue background */
+            color: var(--primary-color);
+            text-align: center;
+            padding: 100px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+        }
+        
+        .hero .container {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            color: var(--primary-color);
+            margin-bottom: 0.5em;
+            font-size: 3.5em;
+        }
+
+        .hero p {
+            font-size: 1.4em;
+            margin-bottom: 2em;
+            color: var(--primary-color);
+        }
+
+        .hero .btn {
+            font-size: 1.2em;
+            padding: 16px 32px;
+        }
+
+        /* General Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--background-dark);
+        }
+
+        /* Services Section */
+        .services ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .services ul li {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-size: 1.2em;
+            font-weight: 500;
+            text-align: center;
+            color: var(--primary-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-bottom: 4px solid var(--secondary-color);
+        }
+
+        .services ul li:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        /* About Section */
+        .about .container {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .about p {
+            font-size: 1.15em;
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+
+        /* Testimonials Section */
+        .testimonials h2 {
+            margin-bottom: 2em;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--accent-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .testimonial-card cite {
+            display: block;
+            text-align: right;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-top: 10px;
+        }
+
+        /* Call to Action Section */
+        .cta-section {
+            background-color: var(--secondary-color);
+            color: var(--light-text-color);
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .cta-section h2 {
+            color: var(--light-text-color);
+            font-size: 2.5em;
+            margin-bottom: 1.2em;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            .hero {
+                padding: 80px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.8em;
+            }
+
+            .hero p {
+                font-size: 1.2em;
+            }
+
+            header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-direction: column;
+                margin-top: 15px;
+            }
+
+            nav ul li {
+                margin: 5px 0;
+            }
+
+            .services ul {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-section h2 {
+                font-size: 2em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.6em;
+            }
+
+            .hero h1 {
+                font-size: 2.2em;
+            }
+
+            .hero p {
+                font-size: 1em;
+            }
+
+            .btn {
+                padding: 12px 24px;
+                font-size: 1em;
+            }
+
+            .logo {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="#hero" class="logo">The Atlanta Cleaning Source</a>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="container">
+            <h1>Your Atlanta Home, Impeccably Cleaned.</h1>
+            <p>Reclaim your precious time and relax in a home that shines, expertly cleaned by Atlanta's local professionals.</p>
+            <a href="#contact" class="btn btn-primary">Get Your Free Cleaning Estimate Today!</a>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Professional Cleaning Services</h2>
+            <ul>
+                <li>Regular Cleaning</li>
+                <li>Deep Cleaning</li>
+                <li>Move In/Out Cleaning</li>
+                <li>Post Construction Cleaning</li>
+                <li>Office Cleaning</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About The Atlanta Cleaning Source</h2>
+            <p>As a locally owned and operated business, The Atlanta Cleaning Source has been dedicated to providing exceptional house and office cleaning services throughout Atlanta, GA, and surrounding areas. Our mission extends beyond just cleaning; we strive to build lasting relationships with our clients by consistently delivering a superior, personalized cleaning experience. With a commitment to reliability, thoroughness, and your complete satisfaction, we ensure every corner of your home or office sparkles, allowing you more time to enjoy what matters most.</p>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2>What Our Clients Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"Atlanta Cleaning Source has been cleaning my home for over 10 years and they never disappoint. I’ve referred them to many friends and family members. I wouldn’t use anyone else."</p>
+                    <cite>- T. Walker</cite>
+                </div>
+                <div class="testimonial-card">
+                    <p>"The Atlanta Cleaning Source cleans my office and home bi-weekly. I always know I’m coming home to a clean and fresh house."</p>
+                    <cite>- R. Johnson</cite>
+                </div>
+                <div class="testimonial-card">
+                    <p>"They provide excellent service."</p>
+                    <cite>- L. Williams</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta" class="cta-section">
+        <div class="container">
+            <h2>Get Your Free Cleaning Estimate Today!</h2>
+            <a href="#contact" class="btn btn-secondary">Get Your Free Cleaning Estimate Today!</a>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <p>&copy; 2023 The Atlanta Cleaning Source. All rights reserved.</p>
+            <p>Serving Atlanta, GA and surrounding areas.</p>
+            <!-- You can add contact information like phone or email here if desired -->
+            <!-- <p>Phone: (XXX) XXX-XXXX | Email: info@atlantacleaningsource.com</p> -->
+        </div>
+    </footer>
+</body>
+</html>
+```

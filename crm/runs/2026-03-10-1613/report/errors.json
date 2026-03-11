@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": 400,
+    "message": "* GenerateContentRequest.model: unexpected model name format\n",
+    "status": "INVALID_ARGUMENT"
+  }
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "business_name": "Jose Aguilar Lawn Service",
+    "industry": "landscaping",
+    "location": "Lilburn, GA",
+    "phone": "678-497-7532",
+    "email": null,
+    "primary_contact_method": "phone",
+    "has_website": false,
+    "existing_site_url": null,
+    "known_web_presence": [
+      "https://m.yelp.com/biz/jose-aguilar-lawn-service-lilburn"
+    ],
+    "score": 9,
+    "score_reasons": [
+      "+3 no website",
+      "+2 business exists with yelp presence/reviews (not closed)",
+      "+2 only presence is yelp listing (minimal web presence)",
+      "+2 no contact form or business site infrastructure"
+    ],
+    "slug": "jose-aguilar-lawn-service"
+  },
+  {
+    "business_name": "Alpharetta Landscaping",
+    "industry": "landscaping",
+    "location": "Alpharetta, GA",
+    "phone": "770-912-3704",
+    "email": null,
+    "primary_contact_method": "phone",
+    "has_website": false,
+    "existing_site_url": null,
+    "known_web_presence": [
+      "https://m.yelp.com/biz/alpharetta-landscaping-alpharetta"
+    ],
+    "score": 9,
+    "score_reasons": [
+      "+3 no website",
+      "+2 business exists with yelp presence/reviews (not closed)",
+      "+2 only presence is yelp listing (minimal web presence)",
+      "+2 no contact form or business site infrastructure"
+    ],
+    "slug": "alpharetta-landscaping"
+  },
+  {
+    "business_name": "Mobile Joe's Landscaping",
+    "industry": "landscaping",
+    "location": "Alpharetta, GA",
+    "phone": "770-360-5604",
+    "email": null,
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://mobilejoeslandscaping.com/",
+    "known_web_presence": [
+      "https://www.facebook.com/MobileJoesLandscaping",
+      "https://twitter.com/MobileJoes"
+    ],
+    "score": 6,
+    "score_reasons": [
+      "+2 site appears outdated (design feels dated, copyright 2026 but design style is pre-2020)",
+      "+2 SEO-focused content over clear service conversion",
+      "+1 excessive text walls, could benefit from modern UX",
+      "+1 good reviews but site doesn't leverage them as primary trust signal"
+    ],
+    "slug": "mobile-joes-landscaping"
+  },
+  {
+    "business_name": "Lane Landscaping",
+    "industry": "landscaping",
+    "location": "Alpharetta, GA",
+    "phone": "770-609-4510",
+    "email": null,
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://www.lanelandscaping.com/",
+    "known_web_presence": [],
+    "score": 5,
+    "score_reasons": [
+      "+2 site has forms but UX could be more conversion-focused",
+      "+2 limited social proof visible on homepage",
+      "+1 design could be modernized for better mobile conversion"
+    ],
+    "slug": "lane-landscaping"
+  },
+  {
+    "business_name": "4 Seasons Landscaping & Construction",
+    "industry": "landscaping",
+    "location": "Alpharetta, GA",
+    "phone": "770-215-0078",
+    "email": "support@my4seasonslandscaping.com",
+    "primary_contact_method": "email",
+    "has_website": true,
+    "existing_site_url": "https://www.my4seasonslandscaping.com/",
+    "known_web_presence": [
+      "https://www.facebook.com/my4seasonslandscaping/",
+      "https://www.yelp.com/biz/4-seasons-landscaping-and-construction-alpharetta-8"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "+2 site has good presence but could improve conversion elements",
+      "+2 limited homepage trust signals (testimonials/reviews not prominent)"
+    ],
+    "slug": "4-seasons-landscaping-and-construction"
+  },
+  {
+    "business_name": "Miller Landscape Services",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "770-591-5234",
+    "email": null,
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://www.millerlandscape.net/",
+    "known_web_presence": [
+      "https://www.facebook.com/Miller5234",
+      "https://www.instagram.com/miller_landscape/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "+2 HTTP/1.1 protocol (not HTTP/2 - slightly dated infrastructure)",
+      "+2 site functional but could benefit from modern refresh"
+    ],
+    "slug": "miller-landscape-services"
+  },
+  {
+    "business_name": "Rivendell Estate Care",
+    "industry": "landscaping",
+    "location": "Alpharetta, GA",
+    "phone": "470-556-5674",
+    "email": "rivendellestatecare@gmail.com",
+    "primary_contact_method": "email",
+    "has_website": true,
+    "existing_site_url": "https://www.rivendellestatecare.com/",
+    "known_web_presence": [
+      "https://www.yelp.com/biz/rivendell-estate-care-alpharetta",
+      "https://www.facebook.com/p/Rivendell-Estate-Care-61551473953980/",
+      "https://nextdoor.com/pages/rivendell-estate-care-alpharetta-ga/"
+    ],
+    "score": 3,
+    "score_reasons": [
+      "+2 site has good presence but high form count (39) may indicate template-heavy approach",
+      "+1 strong social proof presence but site could better showcase differentiation"
+    ],
+    "slug": "rivendell-estate-care"
+  },
+  {
+    "business_name": "ITM Landscape",
+    "industry": "landscaping",
+    "location": "Lawrenceville, GA",
+    "phone": "678-773-0380",
+    "email": "office@itmlandscape.com",
+    "primary_contact_method": "email",
+    "has_website": true,
+    "existing_site_url": "https://www.itmlandscape.com/",
+    "known_web_presence": [
+      "https://www.facebook.com/itmlandscape/",
+      "https://www.bbb.org/us/ga/lawrenceville/profile/landscape-contractors/itm-landscapes-0443-27507204"
+    ],
+    "score": 3,
+    "score_reasons": [
+      "+2 site functional with BBB accreditation but could improve conversion design",
+      "+1 modern infrastructure but homepage CTA could be stronger"
+    ],
+    "slug": "itm-landscape"
+  },
+  {
+    "business_name": "RC Pro Solutions",
+    "industry": "landscaping",
+    "location": "Kennesaw, GA",
+    "phone": "678-559-9990",
+    "email": "robert@rcpro.net",
+    "primary_contact_method": "email",
+    "has_website": true,
+    "existing_site_url": "https://rcprosolutions.com/",
+    "known_web_presence": [
+      "https://www.facebook.com/p/RC-Pro-Solutions-100083077643911/",
+      "https://nextdoor.com/pages/rc-pro-solutions-kennesaw-ga/"
+    ],
+    "score": 2,
+    "score_reasons": [
+      "+1 high form count (113) suggests possible form spam or poor UX",
+      "+1 site exists but could benefit from cleaner conversion focus"
+    ],
+    "slug": "rc-pro-solutions"
+  },
+  {
+    "business_name": "Union Hill Landscaping",
+    "industry": "landscaping",
+    "location": "Canton, GA",
+    "phone": "770-605-6992",
+    "email": "TannerG@Unionhilllandscaping.com",
+    "primary_contact_method": "email",
+    "has_website": true,
+    "existing_site_url": "https://unionhilllandscaping.com/",
+    "known_web_presence": [],
+    "score": 2,
+    "score_reasons": [
+      "+1 very high form count (149) suggests template-heavy or cluttered site",
+      "+1 site functional but excessive forms may hurt conversion"
+    ],
+    "slug": "union-hill-landscaping"
+  }
+]

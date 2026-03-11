@@ -1,0 +1,21 @@
+{
+  "brief": {},
+  "lead": {
+    "business_name": "Atlanta Cleaning Service",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "(678) 653-0541",
+    "email": "",
+    "primary_contact_method": "(678) 653-0541",
+    "has_website": true,
+    "existing_site_url": "https://www.atlantagreenmaids.com/",
+    "known_web_presence": [
+      "https://www.atlantagreenmaids.com/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "atlanta-cleaning-service"
+  }
+}

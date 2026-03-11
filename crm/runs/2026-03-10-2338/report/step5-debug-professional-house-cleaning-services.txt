@@ -1,0 +1,19 @@
+[antigravity_build] Installing websocket-client...
+[antigravity_build] Starting build for: Professional House Cleaning Services
+[antigravity_build] task.md written → /Users/openclaw/Documents/crestpilot-workspaces/professional-house-cleaning-services/task.md
+[antigravity_build] Launching Anti-Gravity: professional-house-cleaning-services
+[antigravity_build] Waiting 15s for Anti-Gravity to initialize...
+[antigravity_build] Polling for index.html (max 420s)...
+[antigravity_build] index.html: 37639 bytes (waiting for stable)
+[antigravity_build] index.html: 37639 bytes (waiting for stable)
+[antigravity_build] index.html stable at 37639 bytes
+{
+  "status": "success",
+  "slug": "professional-house-cleaning-services",
+  "business_name": "Professional House Cleaning Services",
+  "output_html": "/Users/openclaw/.openclaw/workspace/crm/runs/2026-03-10-2338/mocks/professional-house-cleaning-services/index.html",
+  "workspace": "/Users/openclaw/Documents/crestpilot-workspaces/professional-house-cleaning-services",
+  "file_size_bytes": 37639,
+  "file_size_kb": 36.8,
+  "built_at": "2026-03-11T00:36:29.894732"
+}

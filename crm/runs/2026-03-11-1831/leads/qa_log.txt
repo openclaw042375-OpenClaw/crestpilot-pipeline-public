@@ -1,0 +1,37 @@
+QA VALIDATION LOG - RUN_ID: 2026-03-11-1831
+Generated: 2026-03-11 18:36 EDT
+
+VALIDATION CRITERIA:
+- business_name not empty (REQUIRED)
+- location "City, State" format (REQUIRED)
+- phone present/non-empty (REQUIRED)
+- score >= 4 (REQUIRED)
+- no duplicate business names (REQUIRED)
+
+RESULTS:
+Total leads reviewed: 10
+Leads passed: 6
+Leads removed: 4
+
+REMOVED LEADS:
+1. Rivendell Estate Care
+   Reason: score = 3 (below minimum threshold of 4)
+   
+2. ITM Landscape
+   Reason: score = 3 (below minimum threshold of 4)
+   
+3. RC Pro Solutions
+   Reason: score = 2 (below minimum threshold of 4)
+   
+4. Union Hill Landscaping
+   Reason: score = 2 (below minimum threshold of 4)
+
+VALIDATED LEADS (6):
+1. Jose Aguilar Lawn Service - score: 9
+2. Alpharetta Landscaping - score: 9
+3. Mobile Joe's Landscaping - score: 6
+4. Lane Landscaping - score: 5
+5. 4 Seasons Landscaping & Construction - score: 4
+6. Miller Landscape Services - score: 4
+
+STATUS: PASS (6 leads >= 3 minimum threshold)

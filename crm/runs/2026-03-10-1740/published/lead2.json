@@ -1,0 +1,26 @@
+{
+  "business_name": "Atlanta Maids",
+  "slug": "lead2",
+  "site_url": "https://dapper-oyster-agsh.here.now/",
+  "published_at": "2026-03-10T21:46:28.758404Z",
+  "lead": {
+    "business_name": "Atlanta Maids",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "info@atlantamaids.com",
+    "has_website": true,
+    "existing_site_url": "https://atlantamaids.com/",
+    "known_web_presence": [
+      "https://atlantamaids.com/"
+    ],
+    "phone": "(404) 905-5141",
+    "email": "info@atlantamaids.com",
+    "address": null,
+    "has_email": true,
+    "contact_mode": "both",
+    "score": 6,
+    "score_reasons": [
+      "contact_found_and_valid_page"
+    ]
+  }
+}

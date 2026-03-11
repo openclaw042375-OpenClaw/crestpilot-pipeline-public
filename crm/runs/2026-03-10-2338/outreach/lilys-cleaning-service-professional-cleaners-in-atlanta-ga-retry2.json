@@ -1,0 +1,14 @@
+{
+  "slug": "lilys-cleaning-service-professional-cleaners-in-atlanta-ga",
+  "retried_at": "2026-03-11T04:49:09.474657+00:00",
+  "endpoint": "https://api.agentmail.to/v0/inboxes/support@crestpilotdigital.com/drafts",
+  "payload": {
+    "to": [
+      "lilycleaningservice@yahoo.com"
+    ],
+    "subject": "Lily's Cleaning Service: Professional Cleaners in Atlanta, GA \u2014 quick look",
+    "body": "Hi there,\n\nChecked out Lily's Cleaning Service: Professional Cleaners in Atlanta, GA's site \u2014 good business, but the site isn't doing it justice. Looks like it's losing leads before anyone picks up the phone.\n\nBuilt you a sample page to show what it could look like: https://opaque-garnet-2j54.here.now/\n\nWorth a quick look?\n\nCarlos Rodriguez\nFounder, CrestPilot Digital\n561-602-0841"
+  },
+  "http_status": 200,
+  "response_text": "{\"organization_id\":\"ffb7d217-8c13-42d9-9b4b-b01f73c4beb9\",\"pod_id\":\"ffb7d217-8c13-42d9-9b4b-b01f73c4beb9\",\"inbox_id\":\"support@crestpilotdigital.com\",\"draft_id\":\"8d88a8f5-9ada-4fab-9a92-353005903ca8\",\"subject\":\"Lily's Cleaning Service: Professional Cleaners in Atlanta, GA \u2014 quick look\",\"to\":[\"lilycleaningservice@yahoo.com\"],\"labels\":[\"draft\"],\"updated_at\":\"2026-03-11T04:49:09.421Z\",\"created_at\":\"2026-03-11T04:49:09.421Z\"}"
+}

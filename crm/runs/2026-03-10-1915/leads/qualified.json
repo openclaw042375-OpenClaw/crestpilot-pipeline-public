@@ -1,0 +1,62 @@
+[
+  {
+    "business_name": "The Atlanta Cleaning Source",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "info@atlantacleaningsource.com",
+    "has_website": true,
+    "existing_site_url": "https://atlantacleaningsource.com/",
+    "known_web_presence": [
+      "https://atlantacleaningsource.com/"
+    ],
+    "phone": "(404) 642-6620",
+    "email": "info@atlantacleaningsource.com",
+    "address": null,
+    "has_email": true,
+    "contact_mode": "both",
+    "score": 6,
+    "score_reasons": [
+      "contact_found_and_valid_page"
+    ]
+  },
+  {
+    "business_name": "Clean Corp",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "Yourfriends@cleancorp.biz",
+    "has_website": true,
+    "existing_site_url": "https://cleancorp.biz/",
+    "known_web_presence": [
+      "https://cleancorp.biz/"
+    ],
+    "phone": "404-939-8572",
+    "email": "Yourfriends@cleancorp.biz",
+    "address": null,
+    "has_email": true,
+    "contact_mode": "both",
+    "score": 6,
+    "score_reasons": [
+      "contact_found_and_valid_page"
+    ]
+  },
+  {
+    "business_name": "House Cleaning Service Atlanta, Ga",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "(678) 653-0541",
+    "has_website": true,
+    "existing_site_url": "https://www.atlantagreenmaids.com/house-cleaning-service-atlanta/",
+    "known_web_presence": [
+      "https://www.atlantagreenmaids.com/house-cleaning-service-atlanta/"
+    ],
+    "phone": "(678) 653-0541",
+    "email": null,
+    "address": null,
+    "has_email": false,
+    "contact_mode": "phone_only",
+    "score": 6,
+    "score_reasons": [
+      "contact_found_and_valid_page"
+    ]
+  }
+]

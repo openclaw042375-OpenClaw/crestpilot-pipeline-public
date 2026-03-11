@@ -1,0 +1,48 @@
+{
+  "hero_headline": "Effortless Sparkle, Every Time: Atlanta's Trusted Residential & Commercial Cleaning Experts",
+  "subheadline": "Rediscover the joy of a spotless home or a pristine office. We deliver meticulous, reliable, and tailored cleaning solutions across Atlanta, GA.",
+  "services": [
+    {
+      "name": "Residential Cleaning",
+      "description": "Customizable cleaning plans for homes, including recurring (weekly, bi-weekly, monthly), one-time deep cleans, and special event preparations."
+    },
+    {
+      "name": "Commercial & Office Cleaning",
+      "description": "Professional janitorial and cleaning services designed to maintain a clean, healthy, and productive environment for your business."
+    },
+    {
+      "name": "Deep Cleaning Services",
+      "description": "Comprehensive top-to-bottom cleaning that tackles hidden dirt, grime, and build-up, leaving your space meticulously fresh."
+    },
+    {
+      "name": "Move In / Move Out Cleaning",
+      "description": "Thorough cleaning services for homes and apartments, ensuring they are sparkling clean for new occupants or to secure your deposit."
+    },
+    {
+      "name": "Specialty & One-Time Cleans",
+      "description": "From post-renovation cleanup to seasonal refreshes, we handle unique cleaning challenges with precision and care."
+    }
+  ],
+  "about_paragraph": "The Atlanta Cleaning Source is your premier partner for exceptional residential and commercial cleaning services across the Atlanta metropolitan area. With a steadfast commitment to unparalleled quality and customer satisfaction, our highly trained, background-checked, and insured team uses eco-friendly practices and meticulous attention to detail to transform your space. We pride ourselves on reliability, trust, and delivering a consistently spotless environment, allowing you to focus on what truly matters, free from the burden of cleaning.",
+  "testimonials": [
+    {
+      "author": "Sarah L., Homeowner in Buckhead",
+      "quote": "The Atlanta Cleaning Source has been a lifesaver! My home has never looked better, and their team is always professional, punctual, and incredibly thorough. It's such a relief to come home to a sparkling clean house every week."
+    },
+    {
+      "author": "Mark R., Office Manager in Midtown",
+      "quote": "We've used several cleaning companies over the years, and The Atlanta Cleaning Source truly stands out. Our office is consistently clean, and their attention to detail ensures a healthy and presentable workspace for our employees and clients."
+    },
+    {
+      "author": "Jessica P., Real Estate Agent",
+      "quote": "For move-in/move-out cleans, The Atlanta Cleaning Source is my go-to. They make sure every property is immaculate, helping my clients make a great impression or settle into a perfectly clean new home. Always reliable and top-notch!"
+    }
+  ],
+  "cta_text": "Request Your Free Cleaning Estimate Today!",
+  "colors": {
+    "primary_brand": "#0A1C3C",
+    "secondary_accent": "#EAA015",
+    "neutral_text": "#333333",
+    "background_light": "#FFFFFF"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "business_name": "Lily's Cleaning Service",
+  "slug": "lead3",
+  "site_url": "https://present-hill-g6ve.here.now/",
+  "published_at": "2026-03-10T21:48:09.584713Z",
+  "lead": {
+    "business_name": "Lily's Cleaning Service",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "678-644-4855",
+    "has_website": true,
+    "existing_site_url": "https://www.lilycleaningservice.com/",
+    "known_web_presence": [
+      "https://www.lilycleaningservice.com/"
+    ],
+    "phone": "678-644-4855",
+    "email": null,
+    "address": null,
+    "has_email": false,
+    "contact_mode": "phone_only",
+    "score": 6,
+    "score_reasons": [
+      "contact_found_and_valid_page"
+    ],
+    "note": "phone_only; skip at email step"
+  }
+}

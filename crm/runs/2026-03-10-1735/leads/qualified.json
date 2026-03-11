@@ -1,0 +1,56 @@
+[
+  {
+    "business_name": "Title: Atlanta Cleaning Services | Weekly & Bi-Weekly House Cleaning",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "unknown",
+    "has_website": true,
+    "existing_site_url": "https://amazoncleaning.net/",
+    "known_web_presence": [
+      "https://amazoncleaning.net/"
+    ],
+    "phone": null,
+    "email": null,
+    "address": null,
+    "score": 6,
+    "score_reasons": [
+      "contact_found_and_valid_page"
+    ]
+  },
+  {
+    "business_name": "Title: Atlanta Maids: #1 House Cleaning & Maid Service - Book Now",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "unknown",
+    "has_website": true,
+    "existing_site_url": "https://atlantamaids.com/",
+    "known_web_presence": [
+      "https://atlantamaids.com/"
+    ],
+    "phone": null,
+    "email": null,
+    "address": null,
+    "score": 6,
+    "score_reasons": [
+      "contact_found_and_valid_page"
+    ]
+  },
+  {
+    "business_name": "Title: Professional Cleaners in Atlanta, GA - Lily's Cleaning Service",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "unknown",
+    "has_website": true,
+    "existing_site_url": "https://www.lilycleaningservice.com/",
+    "known_web_presence": [
+      "https://www.lilycleaningservice.com/"
+    ],
+    "phone": null,
+    "email": null,
+    "address": null,
+    "score": 6,
+    "score_reasons": [
+      "contact_found_and_valid_page"
+    ]
+  }
+]

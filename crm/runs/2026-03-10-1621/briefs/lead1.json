@@ -1,0 +1,26 @@
+{
+  "hero_headline": "Experience Unmatched Cleanliness: Your Premier Home Cleaning Service in Midtown Atlanta",
+  "subheadline": "Reclaim your precious time and enjoy a truly spotless home. We provide reliable, thorough, and personalized cleaning solutions tailored to your lifestyle.",
+  "services": [
+    "Standard Residential Cleaning",
+    "Deep Cleaning Services (Kitchens, Bathrooms, Living Areas)",
+    "Move-In/Move-Out Cleaning & Apartment Preps",
+    "Post-Event & Special Occasion Clean-Up",
+    "Customized Cleaning Plans & Schedules (Weekly, Bi-Weekly, Monthly)",
+    "Eco-Friendly & Green Cleaning Options"
+  ],
+  "about_paragraph": "At Midtown's Premier Cleaners, we believe a clean home is a happy home. Serving the vibrant Midtown Atlanta community, we are dedicated to providing exceptional house cleaning services that go beyond the surface. Our team of highly trained, vetted, and professional cleaners uses industry-leading techniques and eco-friendly products to ensure every corner of your home sparkles. We're committed to reliability, unparalleled customer satisfaction, and delivering that pristine feeling you deserve, giving you more time to enjoy what matters most in your busy Atlanta life.",
+  "testimonials": [
+    "\"My home has never looked better! The team at Midtown's Premier Cleaners is incredibly thorough and professional. A true lifesaver for my busy Midtown schedule.\" - Sarah L., Midtown Atlanta",
+    "\"I highly recommend their deep cleaning service. They transformed my apartment before I moved out! Fantastic attention to detail and so easy to work with.\" - David K., Atlanta",
+    "\"Reliable, trustworthy, and always leave my home sparkling. It's truly the best cleaning service I've ever used in Atlanta.\" - Jessica M., Midtown"
+  ],
+  "cta_text": "Get Your Free, No-Obligation Cleaning Estimate Today!",
+  "colors": {
+    "primary": "#2C7DA0",
+    "secondary": "#6DC4E6",
+    "accent": "#FDC74D",
+    "neutral": "#F8F8F8",
+    "text": "#333333"
+  }
+}

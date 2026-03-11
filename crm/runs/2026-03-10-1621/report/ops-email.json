@@ -1,0 +1,6 @@
+{
+  "status": "failed",
+  "step": "list_inboxes",
+  "http": 403,
+  "body": "{\"message\":\"Forbidden\"}"
+}

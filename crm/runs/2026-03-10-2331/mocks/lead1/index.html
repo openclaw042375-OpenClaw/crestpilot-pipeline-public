@@ -1,0 +1,448 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Atlanta Cleaning Source - Professional House Cleaning Services in Atlanta, GA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0056B3; /* Main Brand Blue */
+            --secondary-green: #4CAF50; /* Accent Green */
+            --white: #FFFFFF; /* White */
+            --light-gray: #F8F9FA; /* Light Background Grey */
+            --dark-gray: #333333; /* Dark Text/Footer Grey */
+            --text-color: #333333; /* Default text color */
+        }
+
+        /* Basic Reset & Typography */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-blue);
+            margin-bottom: 0.5em;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 2.8em; font-weight: 700; }
+        h2 { font-size: 2.2em; font-weight: 600; }
+        h3 { font-size: 1.8em; font-weight: 600; }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: #004085; /* Slightly darker blue */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--light-gray);
+            text-align: center;
+        }
+
+        header .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8em;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background-color: #004085; /* Darker blue */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            text-decoration: none;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        section:nth-of-type(even) { /* For alternating background colors */
+            background-color: var(--light-gray);
+        }
+
+        /* Hero Section */
+        #hero {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 120px 20px;
+            text-align: center;
+            /* Placeholder image - replace with actual image path */
+            background-image: url('https://via.placeholder.com/1920x800/0056B3/FFFFFF?text=Spotless+Home+Atlanta'); 
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 86, 179, 0.7); /* Darker overlay for text readability */
+            z-index: -1;
+        }
+
+        #hero h1 {
+            color: var(--white);
+            font-size: 3.8em;
+            margin-bottom: 0.5em;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        #hero p {
+            font-size: 1.4em;
+            max-width: 850px;
+            margin: 0 auto 40px;
+            line-height: 1.5;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        #hero .btn {
+            background-color: var(--secondary-green);
+            color: var(--white);
+            padding: 18px 35px;
+            font-size: 1.15em;
+        }
+
+        #hero .btn:hover {
+            background-color: #3f9043; /* Darker green */
+        }
+
+        /* Services Section */
+        #services h2 {
+            margin-bottom: 50px;
+            color: var(--dark-gray);
+        }
+
+        #services ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        #services li {
+            background-color: var(--white);
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            padding: 25px;
+            font-size: 1.15em;
+            font-weight: 600;
+            color: var(--primary-blue);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-align: left;
+            position: relative;
+            padding-left: 60px; /* Space for icon */
+            display: flex;
+            align-items: center;
+            min-height: 80px; /* Ensure consistent height for cards */
+        }
+
+        #services li::before {
+            content: '✓'; /* Checkmark icon */
+            color: var(--secondary-green);
+            font-weight: 700;
+            font-size: 1.6em;
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            line-height: 1; /* Adjust line height for icon */
+        }
+
+        #services li:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        /* About Section */
+        #about {
+            text-align: left;
+        }
+
+        #about h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--dark-gray);
+        }
+
+        #about p {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.15em;
+            line-height: 1.8;
+            color: var(--dark-gray);
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            background-color: var(--light-gray);
+        }
+
+        #testimonials h2 {
+            margin-bottom: 50px;
+            color: var(--dark-gray);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .testimonial-card p.quote {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--dark-gray);
+            font-size: 1.05em;
+            flex-grow: 1; /* Allows quote to take up available space */
+        }
+
+        .testimonial-card .author {
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-top: auto; /* Pushes author to bottom */
+            font-size: 1em;
+        }
+
+        .testimonial-card .author span {
+            display: block;
+            font-weight: 400;
+            color: var(--text-color);
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        /* CTA Section (Footer/Standalone) */
+        #cta-bottom {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        #cta-bottom h2 {
+            color: var(--white);
+            font-size: 2.8em;
+            margin-bottom: 40px;
+        }
+
+        #cta-bottom .btn {
+            background-color: var(--secondary-green);
+            padding: 18px 40px;
+            font-size: 1.2em;
+        }
+
+        #cta-bottom .btn:hover {
+            background-color: #3f9043;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin: 0.5em 0;
+        }
+
+        footer a {
+            color: var(--white);
+            margin: 0 10px;
+        }
+        footer a:hover {
+            color: var(--secondary-green);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.5em; }
+            h2 { font-size: 2em; }
+            #hero h1 { font-size: 3em; }
+            #hero p { font-size: 1.2em; }
+            #cta-bottom h2 { font-size: 2.5em; }
+            section { padding: 60px 0; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            h2 { font-size: 1.75em; }
+            #hero h1 { font-size: 2.5em; }
+            #hero p { font-size: 1.1em; }
+            .container { padding: 15px; }
+            #services ul { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            #cta-bottom h2 { font-size: 2em; }
+            .btn { padding: 12px 25px; font-size: 0.95em; }
+        }
+
+        @media (max-width: 480px) {
+            #hero { padding: 80px 15px; }
+            #hero h1 { font-size: 2em; }
+            #hero p { font-size: 1em; margin-bottom: 25px; }
+            section { padding: 40px 0; }
+            header .logo { font-size: 1.5em; }
+            #services li { padding-left: 50px; font-size: 1em; min-height: 70px; }
+            #services li::before { left: 15px; font-size: 1.4em; }
+            .testimonial-card { padding: 25px; }
+            .testimonial-card p.quote { font-size: 0.95em; }
+            #cta-bottom h2 { font-size: 1.8em; margin-bottom: 30px; }
+            .btn { font-size: 0.9em; padding: 10px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="#" class="logo">The Atlanta Cleaning Source</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="container">
+                <h1>Your Trusted Partner for a Spotless Home in Atlanta, GA</h1>
+                <p>Reclaim your time and relax in a beautifully clean home. The Atlanta Cleaning Source delivers professional, reliable, and meticulous house cleaning services tailored to your needs.</p>
+                <a href="#cta-bottom" class="btn">Get Your Free Cleaning Estimate Today!</a>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <h2>Our Professional Cleaning Services</h2>
+                <ul>
+                    <li>Standard Residential Cleaning</li>
+                    <li>Deep Cleaning Services</li>
+                    <li>Move-In/Move-Out Cleaning</li>
+                    <li>Recurring Cleaning Plans (Weekly, Bi-Weekly, Monthly)</li>
+                    <li>Post-Construction Cleaning</li>
+                    <li>Customized Cleaning Solutions</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2>About The Atlanta Cleaning Source</h2>
+                <p>At The Atlanta Cleaning Source, we believe a clean home is a happy home. Serving the vibrant communities of Atlanta, GA, we are dedicated to providing unparalleled house cleaning services that not only meet but exceed your expectations. Our experienced, vetted, and friendly team is committed to delivering a thorough and consistent clean, using high-quality products and proven techniques. We pride ourselves on reliability, attention to detail, and a customer-first approach, ensuring you come home to a fresh, healthy, and inviting space, every time.</p>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <h2>What Our Clients Say</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p class="quote">"The Atlanta Cleaning Source is a game-changer! My home has never looked better. They are incredibly thorough, professional, and always arrive on time. It's such a relief to come home to a sparkling clean house."</p>
+                        <div class="author">Sarah P.<span>Midtown Atlanta</span></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">"I've used several cleaning services over the years, and The Atlanta Cleaning Source truly stands out. Their deep cleaning service was fantastic, and I've now signed up for recurring cleans. Highly recommend their reliable and efficient team!"</p>
+                        <div class="author">Mark T.<span>Buckhead</span></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">"With a busy family, finding time to clean is a challenge. The Atlanta Cleaning Source has given me back my weekends. Their attention to detail is amazing, and my home always smells wonderfully fresh. Fantastic service!"</p>
+                        <div class="author">Jessica L.<span>Sandy Springs</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta-bottom">
+            <div class="container">
+                <h2>Get Your Free Cleaning Estimate Today!</h2>
+                <a href="#" class="btn">Request an Estimate</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 The Atlanta Cleaning Source. All rights reserved.</p>
+            <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+</body>
+</html>
+```

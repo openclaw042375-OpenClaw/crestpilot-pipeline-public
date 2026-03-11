@@ -1,0 +1,21 @@
+[antigravity_build] Installing websocket-client...
+[antigravity_build] Starting build for: Atlanta Cleaning Service
+[antigravity_build] task.md written → /Users/openclaw/Documents/crestpilot-workspaces/atlanta-cleaning-service/task.md
+[antigravity_build] Launching Anti-Gravity: atlanta-cleaning-service
+[antigravity_build] Waiting 15s for Anti-Gravity to initialize...
+[antigravity_build] Polling for index.html (max 420s)...
+[antigravity_build] Injecting trigger prompt...
+[antigravity_build] Found 5 Chrome targets
+[antigravity_build] Injecting prompt via CDP into: Professional House Cleaning Services | Atlanta&#39;s Premier Cleaners
+[antigravity_build] websocket-client not installed, trying alternative
+[antigravity_build] Using AppleScript fallback
+[antigravity_build] AppleScript failed: 260:271: execution error: System Events got an error: osascript is not allowed to send keystrokes. (1002)
+
+[antigravity_build] TIMEOUT after 420s
+{
+  "status": "failed",
+  "reason": "timeout \u2014 index.html not produced within allowed time",
+  "slug": "atlanta-cleaning-service",
+  "business_name": "Atlanta Cleaning Service",
+  "workspace": "/Users/openclaw/Documents/crestpilot-workspaces/atlanta-cleaning-service"
+}

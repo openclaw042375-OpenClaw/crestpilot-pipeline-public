@@ -1,0 +1,88 @@
+{
+  "brief": {
+    "hero_headline": "Alpharetta Lawns Transformed: Enjoy Your Perfect Yard",
+    "hero_subheadline": "Mobile Joe's delivers stunning landscaping in Alpharetta, GA, trusted for reliable service and beautiful results.",
+    "nav_badge": "Alpharetta's Top Rated",
+    "services": [
+      {
+        "name": "Lawn Care & Maintenance",
+        "description": "Keep your yard vibrant and healthy with our expert mowing, edging, and seasonal treatments."
+      },
+      {
+        "name": "Landscape Design & Installation",
+        "description": "Create your dream outdoor space with custom designs and professional plant and hardscape installation."
+      },
+      {
+        "name": "Tree & Shrub Care",
+        "description": "Enhance the beauty and longevity of your trees and shrubs through precise pruning and health management."
+      },
+      {
+        "name": "Seasonal Cleanups",
+        "description": "Maintain a pristine property year-round with thorough spring and fall leaf removal and debris clearing."
+      }
+    ],
+    "about_headline": "Why Alpharetta Chooses Mobile Joe's Landscaping",
+    "about_paragraph": "For years, Mobile Joe's Landscaping has proudly served the Alpharetta community, transforming ordinary yards into extraordinary outdoor living spaces. We're a local, family-owned business dedicated to delivering personalized service and exceptional quality you can trust. Our passion for beautiful landscapes and commitment to customer satisfaction make us Alpharetta's preferred choice.",
+    "about_features": [
+      {
+        "title": "Local Expertise",
+        "description": "We understand Alpharetta's climate and soil, ensuring your landscape thrives."
+      },
+      {
+        "title": "Reliable Service",
+        "description": "Count on us for timely arrivals and consistent, high-quality workmanship every visit."
+      },
+      {
+        "title": "Custom Solutions",
+        "description": "From routine care to full redesigns, we tailor our services to your unique vision and needs."
+      }
+    ],
+    "stat_number": "15+ Years",
+    "stat_label": "Local Experience",
+    "testimonials": [
+      {
+        "quote": "Mobile Joe's transformed our overgrown yard into a beautiful oasis. They were professional, efficient, and truly exceeded our expectations with their attention to detail.",
+        "name": "Sarah P.",
+        "neighborhood": "Milton"
+      },
+      {
+        "quote": "I've used Mobile Joe's for years, and their consistent quality and friendly service are unmatched. My lawn always looks fantastic, and I never have to worry about a thing.",
+        "name": "David L.",
+        "neighborhood": "Crabapple"
+      }
+    ],
+    "cta_headline": "Ready for a Beautiful Alpharetta Landscape?",
+    "cta_subtext": "Get your free, no-obligation estimate today and discover the Mobile Joe's difference.",
+    "cta_button_text": "Request Your Free Estimate",
+    "colors": {
+      "primary": "#2D4B2D",
+      "secondary": "#A8C686",
+      "accent": "#F5E6B5",
+      "light_bg": "#F8FBF5"
+    },
+    "font_display": "Montserrat",
+    "font_body": "Open Sans"
+  },
+  "lead": {
+    "business_name": "Mobile Joe's Landscaping",
+    "industry": "landscaping",
+    "location": "Alpharetta, GA",
+    "phone": "770-360-5604",
+    "email": null,
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://mobilejoeslandscaping.com/",
+    "known_web_presence": [
+      "https://www.facebook.com/MobileJoesLandscaping",
+      "https://twitter.com/MobileJoes"
+    ],
+    "score": 6,
+    "score_reasons": [
+      "+2 site appears outdated (design feels dated, copyright 2026 but design style is pre-2020)",
+      "+2 SEO-focused content over clear service conversion",
+      "+1 excessive text walls, could benefit from modern UX",
+      "+1 good reviews but site doesn't leverage them as primary trust signal"
+    ],
+    "slug": "mobile-joes-landscaping"
+  }
+}

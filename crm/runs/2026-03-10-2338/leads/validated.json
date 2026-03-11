@@ -1,0 +1,56 @@
+[
+  {
+    "business_name": "Atlanta Cleaning Service",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "(678) 653-0541",
+    "email": "",
+    "primary_contact_method": "(678) 653-0541",
+    "has_website": true,
+    "existing_site_url": "https://www.atlantagreenmaids.com/",
+    "known_web_presence": [
+      "https://www.atlantagreenmaids.com/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "atlanta-cleaning-service"
+  },
+  {
+    "business_name": "Professional House Cleaning Services",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "(470) 273-5199",
+    "email": "",
+    "primary_contact_method": "(470) 273-5199",
+    "has_website": true,
+    "existing_site_url": "https://twomaidscleaning.com/atlanta/",
+    "known_web_presence": [
+      "https://twomaidscleaning.com/atlanta/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "professional-house-cleaning-services"
+  },
+  {
+    "business_name": "Lily's Cleaning Service: Professional Cleaners in Atlanta, GA",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "678-644-4855",
+    "email": "lilycleaningservice@yahoo.com",
+    "primary_contact_method": "678-644-4855",
+    "has_website": true,
+    "existing_site_url": "https://www.lilycleaningservice.com/",
+    "known_web_presence": [
+      "https://www.lilycleaningservice.com/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "lilys-cleaning-service-professional-cleaners-in-atlanta-ga"
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "business_name": "Atlanta Cleaning Service",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "(678) 653-0541",
+    "has_website": true,
+    "existing_site_url": "https://www.atlantagreenmaids.com/",
+    "known_web_presence": [
+      "https://www.atlantagreenmaids.com/"
+    ],
+    "score": 5,
+    "score_reasons": [
+      "no_website_or_weak_presence"
+    ]
+  },
+  {
+    "business_name": "Buckhead",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "404.236.6426",
+    "has_website": true,
+    "existing_site_url": "https://www.thecleaningauthority.com/atlanta/buckhead/",
+    "known_web_presence": [
+      "https://www.thecleaningauthority.com/atlanta/buckhead/"
+    ],
+    "score": 5,
+    "score_reasons": [
+      "no_website_or_weak_presence"
+    ]
+  },
+  {
+    "business_name": "Cleaning Services Atlanta, GA",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "primary_contact_method": "buford@qbclean.com",
+    "has_website": true,
+    "existing_site_url": "https://www.qbclean.com/house-cleaning-services-atlanta/",
+    "known_web_presence": [
+      "https://www.qbclean.com/house-cleaning-services-atlanta/"
+    ],
+    "score": 5,
+    "score_reasons": [
+      "no_website_or_weak_presence"
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "business_name": "Professional House Cleaning Services",
+  "slug": "professional-house-cleaning-services",
+  "site_url": "https://jazzy-cedar-47tq.here.now/",
+  "published_at": "2026-03-11T04:36:31.594849+00:00",
+  "lead": {
+    "business_name": "Professional House Cleaning Services",
+    "industry": "house cleaning",
+    "location": "Atlanta, GA",
+    "phone": "(470) 273-5199",
+    "email": "",
+    "primary_contact_method": "(470) 273-5199",
+    "has_website": true,
+    "existing_site_url": "https://twomaidscleaning.com/atlanta/",
+    "known_web_presence": [
+      "https://twomaidscleaning.com/atlanta/"
+    ],
+    "score": 4,
+    "score_reasons": [
+      "presence_and_contact_scoring"
+    ],
+    "slug": "professional-house-cleaning-services"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "hero_headline": "Experience the Atlanta Difference: Impeccable Cleaning for Homes & Businesses",
+  "subheadline": "Since 2008, we've provided professional, reliable, and customized cleaning solutions throughout Metro Atlanta. Enjoy a cleaner, healthier space without the hassle.",
+  "services": [
+    "Residential Cleaning (Regular, Deep, Move In/Out, Post-Event)",
+    "Commercial Cleaning (Offices, Medical Facilities, Retail Spaces, Post-Construction)",
+    "Green Cleaning Options Available"
+  ],
+  "about_paragraph": "At The Atlanta Cleaning Source, we believe a clean environment fosters well-being and productivity. Since 2008, our dedicated team has proudly served the Atlanta metro area, delivering unparalleled residential and commercial cleaning services. We are fully insured and bonded, committed to using eco-friendly practices where possible, and tailor every cleaning plan to meet your specific needs. Trust us to provide a consistently superior clean, allowing you to focus on what matters most.",
+  "testimonials": [
+    {
+      "quote": "The Atlanta Cleaning Source has transformed our office space. They are incredibly thorough, reliable, and always go the extra mile. Highly recommend for any commercial needs!",
+      "author": "Michael P., Office Manager"
+    },
+    {
+      "quote": "I've used several cleaning services over the years, and none compare to ACS. My home sparkles after every visit, and their team is always so friendly and professional. A true lifesaver!",
+      "author": "Sarah L., Residential Client"
+    },
+    {
+      "quote": "Needed a deep clean before moving into our new home, and The Atlanta Cleaning Source delivered beyond expectations. They paid attention to every detail, making our move-in so much smoother.",
+      "author": "Jessica R., New Homeowner"
+    }
+  ],
+  "cta_text": "Get Your Free Cleaning Estimate Today!",
+  "colors": {
+    "primary": "#0A2345",
+    "secondary": "#007BFF",
+    "text": "#333333"
+  }
+}
