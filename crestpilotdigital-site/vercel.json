@@ -1,0 +1,10 @@
+{
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "https://crestpilotdigital.com/:path*",
+      "destination": "https://www.crestpilotdigital.com/:path*",
+      "permanent": true
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "brief": {
+    "hero_headline": "Woodstock Yards: Effortless Beauty, Year-Round.",
+    "hero_subheadline": "Rivendell Estate Care transforms Woodstock, GA properties with expert landscaping, delivering stunning results and peace of mind.",
+    "nav_badge": "Woodstock's Preferred Landscapers",
+    "services": [
+      {
+        "name": "Professional Lawn Care",
+        "description": "Enjoy a lush, vibrant lawn without lifting a finger, perfectly tailored to your property's needs."
+      },
+      {
+        "name": "Custom Landscape Design",
+        "description": "Create your dream outdoor oasis with personalized design and installation, enhancing your home's appeal."
+      },
+      {
+        "name": "Seasonal Property Cleanups",
+        "description": "Keep your property pristine year-round with comprehensive debris removal and garden maintenance."
+      }
+    ],
+    "about_headline": "Why Woodstock Chooses Rivendell Estate Care",
+    "about_paragraph": "Rivendell Estate Care is a trusted, family-owned landscaping business deeply rooted in the Woodstock community. We pride ourselves on delivering exceptional service and crafting beautiful outdoor spaces that enhance your home's curb appeal. Our dedicated team treats every property with the care and attention it deserves, ensuring your complete satisfaction.",
+    "about_features": [
+      {
+        "title": "Local Expertise",
+        "description": "Deep understanding of Woodstock's climate and native plants for optimal results and lasting beauty."
+      },
+      {
+        "title": "Reliable Service",
+        "description": "Count on us for timely, consistent, and professional landscaping care you can always trust."
+      },
+      {
+        "title": "Custom Solutions",
+        "description": "Tailored plans designed to meet your specific property needs, aesthetic goals, and budget."
+      }
+    ],
+    "stat_number": "15+ Years",
+    "stat_label": "Local Experience",
+    "testimonials": [
+      {
+        "quote": "Rivendell Estate Care completely transformed our backyard into a beautiful retreat we now love spending time in. Their team was professional, detail-oriented, and exceeded all our expectations from start to finish.",
+        "name": "Sarah G.",
+        "neighborhood": "Towne Lake"
+      },
+      {
+        "quote": "I've used Rivendell Estate Care for years, and they always keep my lawn looking immaculate and healthy. Their reliable service and friendly crew make maintaining my property completely stress-free.",
+        "name": "Mike D.",
+        "neighborhood": "Deer Run"
+      }
+    ],
+    "cta_headline": "Ready for a Stunning Woodstock Landscape?",
+    "cta_subtext": "Contact us today for a free, no-obligation estimate and discover the Rivendell difference for your home!",
+    "cta_button_text": "Get My Free Estimate",
+    "colors": {
+      "primary": "#2F4F4F",
+      "secondary": "#6B8E23",
+      "accent": "#A2B29F",
+      "light_bg": "#F8F8F8"
+    },
+    "font_display": "Merriweather",
+    "font_body": "Open Sans"
+  },
+  "lead": {
+    "business_name": "Rivendell Estate Care",
+    "industry": "Landscaping",
+    "location": "Woodstock, GA",
+    "phone": "470-556-5674",
+    "email": "",
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://www.rivendellestatecare.com/woodstock-ga-lawn-care-landscaping-services",
+    "known_web_presence": ["https://www.rivendellestatecare.com/woodstock-ga-lawn-care-landscaping-services"],
+    "score": 0,
+    "score_reasons": ["Modern website with SSL and professional design"],
+    "slug": "rivendell-estate-care"
+  }
+}

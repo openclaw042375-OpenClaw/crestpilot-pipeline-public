@@ -1,0 +1,30 @@
+[
+  {
+    "business_name": "Sticks and Stones Landscape and Lawn Maintenance",
+    "reason": "Missing phone (REQUIRED)"
+  },
+  {
+    "business_name": "Cherokee Hills Lawn Care",
+    "reason": "Missing phone (REQUIRED)"
+  },
+  {
+    "business_name": "Hidden Hills Lawn and Landscape",
+    "reason": "Missing phone (REQUIRED)"
+  },
+  {
+    "business_name": "Ramírez JR Landscaping LLC",
+    "reason": "Missing phone (REQUIRED)"
+  },
+  {
+    "business_name": "TLC Landscaping LLC",
+    "reason": "Missing phone (REQUIRED)"
+  },
+  {
+    "business_name": "Divine Nature Lawn Care",
+    "reason": "Missing phone (REQUIRED)"
+  },
+  {
+    "business_name": "Allatoona Turf",
+    "reason": "Score 0 < 4 (minimum required)"
+  }
+]

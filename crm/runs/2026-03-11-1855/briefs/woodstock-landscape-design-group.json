@@ -1,0 +1,76 @@
+{
+  "brief": {
+    "hero_headline": "Dream Woodstock Yard? We Make It Happen.",
+    "hero_subheadline": "Woodstock Landscape Design Group crafts stunning outdoor spaces across Woodstock, GA, chosen for our local expertise and beautiful results.",
+    "nav_badge": "Woodstock's Preferred Landscapers",
+    "services": [
+      {
+        "name": "Custom Landscape Design",
+        "description": "Transform your vision into a personalized outdoor oasis that enhances your home's beauty and value."
+      },
+      {
+        "name": "Outdoor Living Spaces",
+        "description": "Extend your home's comfort and entertainment with custom patios, kitchens, and fire pits."
+      },
+      {
+        "name": "Garden & Plant Installation",
+        "description": "Enjoy vibrant, healthy gardens and expert plant selections perfectly suited for Woodstock's climate."
+      }
+    ],
+    "about_headline": "Why Woodstock Chooses Woodstock Landscape Design Group",
+    "about_paragraph": "At Woodstock Landscape Design Group, we're more than just landscapers; we're your neighbors passionate about enhancing our community's beauty. For years, we've brought countless outdoor dreams to life for families right here in Woodstock, GA. Our commitment to quality, local expertise, and genuine care sets us apart, making us the trusted choice for your landscape needs.",
+    "about_features": [
+      {
+        "title": "Local Expertise",
+        "description": "Our deep understanding of Woodstock's climate and soil ensures your landscape thrives year-round."
+      },
+      {
+        "title": "Tailored Designs",
+        "description": "Every project is uniquely crafted to reflect your personal style and complement your home's architecture."
+      },
+      {
+        "title": "Quality Craftsmanship",
+        "description": "We use premium materials and proven techniques to deliver durable, beautiful results that last."
+      }
+    ],
+    "stat_number": "15+ Years",
+    "stat_label": "Local Experience",
+    "testimonials": [
+      {
+        "quote": "Our backyard was an empty canvas, and Woodstock Landscape Design Group turned it into a breathtaking retreat. The team was professional, listened to all our ideas, and delivered beyond our expectations. We spend so much more time outdoors now!",
+        "name": "Sarah M.",
+        "neighborhood": "Deer Run"
+      },
+      {
+        "quote": "We couldn't be happier with our new patio and fire pit. From the initial design consultation to the final touches, their communication was excellent, and the quality of work is outstanding. Truly transformed our home's curb appeal.",
+        "name": "David P.",
+        "neighborhood": "Towne Lake"
+      }
+    ],
+    "cta_headline": "Ready for Your Dream Landscape?",
+    "cta_subtext": "Let's discuss your vision with a no-obligation consultation and free estimate today!",
+    "cta_button_text": "Get Your Free Estimate",
+    "colors": {
+      "primary": "#2C3E50",
+      "secondary": "#34A853",
+      "accent": "#6BBF5B",
+      "light_bg": "#F8F9FA"
+    },
+    "font_display": "Poppins",
+    "font_body": "Open Sans"
+  },
+  "lead": {
+    "business_name": "Woodstock Landscape Design Group",
+    "industry": "Landscaping",
+    "location": "Woodstock, GA",
+    "phone": "470-841-4321",
+    "email": "",
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://www.woodstocklandscapega.net/",
+    "known_web_presence": ["https://www.woodstocklandscapega.net/"],
+    "score": 0,
+    "score_reasons": ["Modern website with SSL, CTAs, and mobile responsive design"],
+    "slug": "woodstock-landscape-design-group"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "run_id": "2026-03-11-1855",
+  "date": "2026-03-11",
+  "target": {
+    "industry": "Landscaping",
+    "location": "Canton/Woodstock, GA"
+  },
+  "results": {
+    "leads_found": 3,
+    "leads_qualified": 3,
+    "sites_published": 0,
+    "drafts_saved": 0,
+    "skipped_no_email": 0,
+    "errors": 3
+  },
+  "published_sites": [],
+  "draft_emails": [],
+  "failures": [
+    {
+      "slug": "oasis-landscapes-irrigation-canton-office",
+      "business_name": "Oasis Landscapes & Irrigation - Canton Office",
+      "step": "STEP 5 - Website Generation",
+      "reason": "Anti-Gravity timeout after 420s - index.html not produced"
+    },
+    {
+      "slug": "rivendell-estate-care",
+      "business_name": "Rivendell Estate Care",
+      "step": "STEP 5 - Website Generation",
+      "reason": "Anti-Gravity timeout after 420s - index.html not produced"
+    },
+    {
+      "slug": "woodstock-landscape-design-group",
+      "business_name": "Woodstock Landscape Design Group",
+      "step": "STEP 5 - Website Generation",
+      "reason": "Anti-Gravity timeout after 420s - index.html not produced"
+    }
+  ],
+  "notes": "All three leads failed at STEP 5. Anti-Gravity appears to not be running or not responding. Chrome debug port connection refused for all attempts. No sites were generated, published, or emailed."
+}

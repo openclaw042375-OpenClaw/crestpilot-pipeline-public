@@ -1,0 +1,1 @@
+# CrestPilot SEO Hardening Deploy Package\n\nGenerated [Tue 2026-03-10].\n\n## Contents\n- output/pages/*.html: Optimized pages\n- output/assets/*: Minified CSS/JS/images\n- robots.txt, sitemap.xml\n- .htaccess\n\n## Deploy\n1. FTP all to root.\n2. Submit sitemap GSC.\n3. Test PageSpeed Insights.\n\nEst scores: Perf 98, SEO 100, Access 100.

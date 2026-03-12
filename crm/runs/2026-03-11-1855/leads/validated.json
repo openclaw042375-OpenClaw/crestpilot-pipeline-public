@@ -1,0 +1,44 @@
+[
+  {
+    "business_name": "Oasis Landscapes & Irrigation - Canton Office",
+    "industry": "Landscaping",
+    "location": "Canton, GA",
+    "phone": "(678) 493-9236",
+    "email": "",
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://oasislandscape.com/contact/canton-landscaping/",
+    "known_web_presence": ["https://oasislandscape.com/contact/canton-landscaping/"],
+    "score": 0,
+    "score_reasons": ["Modern professional website with SSL, multiple CTAs, mobile responsive"],
+    "slug": "oasis-landscapes-irrigation-canton-office"
+  },
+  {
+    "business_name": "Rivendell Estate Care",
+    "industry": "Landscaping",
+    "location": "Woodstock, GA",
+    "phone": "470-556-5674",
+    "email": "",
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://www.rivendellestatecare.com/woodstock-ga-lawn-care-landscaping-services",
+    "known_web_presence": ["https://www.rivendellestatecare.com/woodstock-ga-lawn-care-landscaping-services"],
+    "score": 0,
+    "score_reasons": ["Modern website with SSL and professional design"],
+    "slug": "rivendell-estate-care"
+  },
+  {
+    "business_name": "Woodstock Landscape Design Group",
+    "industry": "Landscaping",
+    "location": "Woodstock, GA",
+    "phone": "470-841-4321",
+    "email": "",
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://www.woodstocklandscapega.net/",
+    "known_web_presence": ["https://www.woodstocklandscapega.net/"],
+    "score": 0,
+    "score_reasons": ["Modern website with SSL, CTAs, and mobile responsive design"],
+    "slug": "woodstock-landscape-design-group"
+  }
+]

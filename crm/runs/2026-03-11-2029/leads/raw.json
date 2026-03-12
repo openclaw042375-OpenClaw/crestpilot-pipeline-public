@@ -1,0 +1,156 @@
+[
+  {
+    "business_name": "LRC Landscape Group",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "404-425-2633",
+    "email": "lrclandscapegroup@gmail.com",
+    "existing_website_url": "https://www.lrclandscape.net",
+    "google_maps_yelp_facebook_links": [],
+    "has_website": true
+  },
+  {
+    "business_name": "Hutcheson Horticultural",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "770-924-1001",
+    "email": null,
+    "existing_website_url": "https://hutchhort.com",
+    "google_maps_yelp_facebook_links": [],
+    "has_website": true
+  },
+  {
+    "business_name": "Autumn Hill Nursery",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "770-442-3901",
+    "email": null,
+    "existing_website_url": "https://www.autumnhillnursery.com",
+    "google_maps_yelp_facebook_links": [],
+    "has_website": true
+  },
+  {
+    "business_name": "Rivendell Estate Care",
+    "industry": "landscaping",
+    "location": "Canton, GA",
+    "phone": "470-556-5674",
+    "email": null,
+    "existing_website_url": "https://www.rivendellestatecare.com",
+    "google_maps_yelp_facebook_links": [],
+    "has_website": true
+  },
+  {
+    "business_name": "O'Neill Landscape Group",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "770-627-5012",
+    "email": "info@oneilllandscapes.com",
+    "existing_website_url": "https://www.oneilllandscapes.com",
+    "google_maps_yelp_facebook_links": [],
+    "has_website": true
+  },
+  {
+    "business_name": "Oasis Landscapes & Irrigation",
+    "industry": "landscaping",
+    "location": "Canton, GA",
+    "phone": "678-543-0610",
+    "email": "sales@oasislandscape.com",
+    "existing_website_url": "https://oasislandscape.com",
+    "google_maps_yelp_facebook_links": [],
+    "has_website": true
+  },
+  {
+    "business_name": "Infantry Landscaping",
+    "industry": "landscaping",
+    "location": "Canton, GA",
+    "phone": "678-539-8007",
+    "email": null,
+    "existing_website_url": "https://infantrylandscaping.com",
+    "google_maps_yelp_facebook_links": [],
+    "has_website": true
+  },
+  {
+    "business_name": "Union Hill Landscaping",
+    "industry": "landscaping",
+    "location": "Canton, GA",
+    "phone": "770-605-6992",
+    "email": "TannerG@Unionhilllandscaping.com",
+    "existing_website_url": "https://unionhilllandscaping.com",
+    "google_maps_yelp_facebook_links": [],
+    "has_website": true
+  },
+  {
+    "business_name": "Augusta Lawn Care Services",
+    "industry": "landscaping",
+    "location": "Canton, GA",
+    "phone": "678-884-0800",
+    "email": "canton@augustalawncareservices.com",
+    "existing_website_url": "https://www.augustalawncareservices.com",
+    "google_maps_yelp_facebook_links": [],
+    "has_website": true
+  },
+  {
+    "business_name": "Turf Masters Lawn Care",
+    "industry": "landscaping",
+    "location": "Canton, GA",
+    "phone": "770-229-9089",
+    "email": null,
+    "existing_website_url": "https://turfmasterslawncare.com",
+    "google_maps_yelp_facebook_links": [],
+    "has_website": true
+  },
+  {
+    "business_name": "Artistic Landscapes",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "770-355-1052",
+    "email": null,
+    "existing_website_url": "https://www.artisticlandscapes.com",
+    "google_maps_yelp_facebook_links": [],
+    "has_website": true
+  },
+  {
+    "business_name": "B.Green Landscape Group",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "770-289-4988",
+    "email": "talk@bgreenlandscapegroup.com",
+    "existing_website_url": "https://www.bgreenlandscapegroup.com",
+    "google_maps_yelp_facebook_links": [],
+    "has_website": true
+  },
+  {
+    "business_name": "Miller Landscape Services",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "770-591-5234",
+    "email": null,
+    "existing_website_url": "https://www.millerlandscape.net",
+    "google_maps_yelp_facebook_links": [],
+    "has_website": true
+  },
+  {
+    "business_name": "Sticks and Stones Landscape and Lawn Maintenance",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": null,
+    "email": null,
+    "existing_website_url": null,
+    "google_maps_yelp_facebook_links": [
+      "https://www.yelp.com/biz/sticks-and-stones-landscape-and-lawn-maintenance-woodstock"
+    ],
+    "has_website": false
+  },
+  {
+    "business_name": "The Lawn Squad",
+    "industry": "landscaping",
+    "location": "White, GA",
+    "phone": null,
+    "email": null,
+    "existing_website_url": null,
+    "google_maps_yelp_facebook_links": [
+      "https://www.yelp.com/biz/the-lawn-squad-white"
+    ],
+    "has_website": false
+  }
+]

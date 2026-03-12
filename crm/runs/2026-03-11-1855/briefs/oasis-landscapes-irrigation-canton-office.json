@@ -1,0 +1,76 @@
+{
+  "brief": {
+    "hero_headline": "Transform Your Canton Yard into a Beautiful Oasis",
+    "hero_subheadline": "We design, install, and maintain stunning landscapes and irrigation systems across Canton, trusted for our local expertise and reliable service.",
+    "nav_badge": "Canton's Trusted Landscapers",
+    "services": [
+      {
+        "name": "Landscape Design & Installation",
+        "description": "Crafting custom outdoor living spaces that enhance your home's beauty and value."
+      },
+      {
+        "name": "Irrigation Systems",
+        "description": "Efficient sprinkler solutions to keep your lawn lush and green without wasting water."
+      },
+      {
+        "name": "Landscape Maintenance",
+        "description": "Regular care and seasonal clean-up to keep your property looking its best year-round."
+      }
+    ],
+    "about_headline": "Why Canton Chooses Oasis Landscapes & Irrigation",
+    "about_paragraph": "For years, Oasis Landscapes & Irrigation has been the trusted name for homeowners and businesses across Canton, GA. We're a local team passionate about transforming outdoor spaces with exceptional design, precise installation, and reliable maintenance. Our commitment to quality and community ensures your property always looks its best.",
+    "about_features": [
+      {
+        "title": "Local Expertise",
+        "description": "Deep understanding of Canton's climate and soil for optimal plant health and landscape longevity."
+      },
+      {
+        "title": "Custom Designs",
+        "description": "Personalized landscape solutions tailored to your vision, budget, and lifestyle."
+      },
+      {
+        "title": "Reliable Service",
+        "description": "Consistent, professional care delivered by our experienced and friendly team."
+      }
+    ],
+    "stat_number": "15+",
+    "stat_label": "Years Serving Canton",
+    "testimonials": [
+      {
+        "quote": "Oasis Landscapes transformed our backyard into a true sanctuary! The team was professional, listened to all our ideas, and delivered beyond our expectations. We couldn't be happier with our new patio and garden.",
+        "name": "Sarah P.",
+        "neighborhood": "Holly Springs"
+      },
+      {
+        "quote": "Our irrigation system needed a major overhaul, and Oasis handled it flawlessly. Our lawn has never looked better, and we're saving water too. Highly recommend their efficient and friendly service!",
+        "name": "Mark D.",
+        "neighborhood": "BridgeMill"
+      }
+    ],
+    "cta_headline": "Ready for Your Dream Landscape?",
+    "cta_subtext": "Schedule your no-obligation consultation today and see what's possible for your Canton home.",
+    "cta_button_text": "Get My Free Estimate Today",
+    "colors": {
+      "primary": "#2D4B2D",
+      "secondary": "#7AA855",
+      "accent": "#B6D7A8",
+      "light_bg": "#F5F8F0"
+    },
+    "font_display": "Montserrat",
+    "font_body": "Open Sans"
+  },
+  "lead": {
+    "business_name": "Oasis Landscapes & Irrigation - Canton Office",
+    "industry": "Landscaping",
+    "location": "Canton, GA",
+    "phone": "(678) 493-9236",
+    "email": "",
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://oasislandscape.com/contact/canton-landscaping/",
+    "known_web_presence": ["https://oasislandscape.com/contact/canton-landscaping/"],
+    "score": 0,
+    "score_reasons": ["Modern professional website with SSL, multiple CTAs, mobile responsive"],
+    "slug": "oasis-landscapes-irrigation-canton-office"
+  }
+}

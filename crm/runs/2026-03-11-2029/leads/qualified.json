@@ -1,0 +1,164 @@
+[
+  {
+    "business_name": "LRC Landscape Group",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "404-425-2633",
+    "email": "lrclandscapegroup@gmail.com",
+    "primary_contact_method": "email",
+    "has_website": true,
+    "existing_site_url": "https://www.lrclandscape.net",
+    "known_web_presence": [],
+    "score": 4,
+    "score_reasons": [
+      "Pre-2020 website design (+2): Uses outdated IONOS MyWebsite builder",
+      "Not mobile responsive (+2): Dated layout and structure suggest poor mobile experience"
+    ],
+    "slug": "lrc-landscape-group"
+  },
+  {
+    "business_name": "Hutcheson Horticultural",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "770-924-1001",
+    "email": null,
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://hutchhort.com",
+    "known_web_presence": [],
+    "score": 4,
+    "score_reasons": [
+      "Pre-2020 website design (+2): References Google Plus which shut down in 2019",
+      "Not mobile responsive (+2): Dated table-based layout and old design patterns"
+    ],
+    "slug": "hutcheson-horticultural"
+  },
+  {
+    "business_name": "Artistic Landscapes",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "770-355-1052",
+    "email": null,
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://www.artisticlandscapes.com",
+    "known_web_presence": [],
+    "score": 2,
+    "score_reasons": [
+      "Pre-2020 website design (+2): Simple design with limited modern web features"
+    ],
+    "slug": "artistic-landscapes"
+  },
+  {
+    "business_name": "Autumn Hill Nursery",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "770-442-3901",
+    "email": null,
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://www.autumnhillnursery.com",
+    "known_web_presence": [],
+    "score": 1,
+    "score_reasons": [
+      "Modern website with good design and mobile responsiveness"
+    ],
+    "slug": "autumn-hill-nursery"
+  },
+  {
+    "business_name": "Rivendell Estate Care",
+    "industry": "landscaping",
+    "location": "Canton, GA",
+    "phone": "470-556-5674",
+    "email": null,
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://www.rivendellestatecare.com",
+    "known_web_presence": [],
+    "score": 1,
+    "score_reasons": [
+      "Professional modern website with clear CTAs and service descriptions"
+    ],
+    "slug": "rivendell-estate-care"
+  },
+  {
+    "business_name": "O'Neill Landscape Group",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "770-627-5012",
+    "email": "info@oneilllandscapes.com",
+    "primary_contact_method": "email",
+    "has_website": true,
+    "existing_site_url": "https://www.oneilllandscapes.com",
+    "known_web_presence": [],
+    "score": 1,
+    "score_reasons": [
+      "Very modern, professional website with clear value proposition and CTAs"
+    ],
+    "slug": "oneill-landscape-group"
+  },
+  {
+    "business_name": "Oasis Landscapes & Irrigation",
+    "industry": "landscaping",
+    "location": "Canton, GA",
+    "phone": "678-543-0610",
+    "email": "sales@oasislandscape.com",
+    "primary_contact_method": "email",
+    "has_website": true,
+    "existing_site_url": "https://oasislandscape.com",
+    "known_web_presence": [],
+    "score": 1,
+    "score_reasons": [
+      "Professional modern website with strong brand messaging"
+    ],
+    "slug": "oasis-landscapes-and-irrigation"
+  },
+  {
+    "business_name": "Union Hill Landscaping",
+    "industry": "landscaping",
+    "location": "Canton, GA",
+    "phone": "770-605-6992",
+    "email": "TannerG@Unionhilllandscaping.com",
+    "primary_contact_method": "email",
+    "has_website": true,
+    "existing_site_url": "https://unionhilllandscaping.com",
+    "known_web_presence": [],
+    "score": 1,
+    "score_reasons": [
+      "Modern website with personal touch and clear contact methods"
+    ],
+    "slug": "union-hill-landscaping"
+  },
+  {
+    "business_name": "Augusta Lawn Care Services",
+    "industry": "landscaping",
+    "location": "Canton, GA",
+    "phone": "678-884-0800",
+    "email": "canton@augustalawncareservices.com",
+    "primary_contact_method": "email",
+    "has_website": true,
+    "existing_site_url": "https://www.augustalawncareservices.com",
+    "known_web_presence": [],
+    "score": 1,
+    "score_reasons": [
+      "Professional franchise-style website with comprehensive service listings"
+    ],
+    "slug": "augusta-lawn-care-services"
+  },
+  {
+    "business_name": "B.Green Landscape Group",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "770-289-4988",
+    "email": "talk@bgreenlandscapegroup.com",
+    "primary_contact_method": "email",
+    "has_website": true,
+    "existing_site_url": "https://www.bgreenlandscapegroup.com",
+    "known_web_presence": [],
+    "score": 1,
+    "score_reasons": [
+      "Modern full-service website with strong testimonials and comprehensive service offerings"
+    ],
+    "slug": "bgreen-landscape-group"
+  }
+]

@@ -184,6 +184,24 @@ def get_chrome_debug_targets():
         return []
 
 
+def wait_for_chrome_ready(max_attempts: int = 15, interval: int = 3) -> bool:
+    """
+    Wait for Anti-Gravity's Chrome debug port to become available.
+    Anti-Gravity requires a sign-in sequence on workspace launch (3-6s).
+    Retries up to max_attempts times before giving up.
+    """
+    print(f"[antigravity_build] Waiting for Anti-Gravity to be ready...", flush=True)
+    for attempt in range(1, max_attempts + 1):
+        targets = get_chrome_debug_targets()
+        if targets:
+            print(f"[antigravity_build] Anti-Gravity ready (attempt {attempt}/{max_attempts})", flush=True)
+            return True
+        print(f"[antigravity_build] Not ready yet, attempt {attempt}/{max_attempts} — retrying in {interval}s...", flush=True)
+        time.sleep(interval)
+    print(f"[antigravity_build] Anti-Gravity did not become ready after {max_attempts} attempts", flush=True)
+    return False
+
+
 def inject_prompt_via_cdp(workspace_slug: str, prompt_text: str) -> bool:
     """
     Inject a prompt into the Anti-Gravity agent chat via Chrome DevTools Protocol.
@@ -356,8 +374,8 @@ def wait_for_output(workspace: Path) -> Path | None:
     while time.time() - start < MAX_WAIT:
         elapsed = time.time() - start
 
-        # After 15 seconds, inject the trigger prompt
-        if not prompt_injected and elapsed > 15:
+        # After 8 seconds, inject the trigger prompt (port confirmed ready, just need workspace to load)
+        if not prompt_injected and elapsed > 8:
             print(f"[antigravity_build] Injecting trigger prompt...", flush=True)
             inject_prompt_via_cdp(workspace.name, "Execute the task defined in task.md")
             prompt_injected = True
@@ -418,8 +436,20 @@ def main():
 
     proc = launch_antigravity(workspace)
 
-    # Wait for Anti-Gravity to initialize before injecting prompt
-    print(f"[antigravity_build] Waiting 15s for Anti-Gravity to initialize...", flush=True)
+    # Wait for Anti-Gravity sign-in + Chrome debug port to be ready
+    # Anti-Gravity shows "Signing in..." for 3-6s after each workspace launch
+    # We retry every 3s for up to 45s (15 attempts) before giving up
+    if not wait_for_chrome_ready(max_attempts=15, interval=3):
+        proc.terminate()
+        result = {
+            "status": "failed",
+            "reason": "Anti-Gravity Chrome debug port never became available — is Anti-Gravity running?",
+            "slug": slug,
+            "business_name": business_name,
+            "workspace": str(workspace)
+        }
+        print(json.dumps(result, indent=2))
+        sys.exit(1)
 
     result_html = wait_for_output(workspace)
 

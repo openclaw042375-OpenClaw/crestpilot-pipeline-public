@@ -1,0 +1,36 @@
+[
+  {
+    "business_name": "LRC Landscape Group",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "404-425-2633",
+    "email": "lrclandscapegroup@gmail.com",
+    "primary_contact_method": "email",
+    "has_website": true,
+    "existing_site_url": "https://www.lrclandscape.net",
+    "known_web_presence": [],
+    "score": 4,
+    "score_reasons": [
+      "Pre-2020 website design (+2): Uses outdated IONOS MyWebsite builder",
+      "Not mobile responsive (+2): Dated layout and structure suggest poor mobile experience"
+    ],
+    "slug": "lrc-landscape-group"
+  },
+  {
+    "business_name": "Hutcheson Horticultural",
+    "industry": "landscaping",
+    "location": "Woodstock, GA",
+    "phone": "770-924-1001",
+    "email": null,
+    "primary_contact_method": "phone",
+    "has_website": true,
+    "existing_site_url": "https://hutchhort.com",
+    "known_web_presence": [],
+    "score": 4,
+    "score_reasons": [
+      "Pre-2020 website design (+2): References Google Plus which shut down in 2019",
+      "Not mobile responsive (+2): Dated table-based layout and old design patterns"
+    ],
+    "slug": "hutcheson-horticultural"
+  }
+]
