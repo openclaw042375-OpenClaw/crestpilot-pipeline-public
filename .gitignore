@@ -1,37 +1,14 @@
-# Zero Signal News - Git Ignore
-# Secrets & Credentials
-*.jsonl
-*.jsonl.deleted.*
-*.jsonl.reset.*
-.env
-.env.*
-creds/*/api_key.txt
-creds/*/token.json
-creds/*/*.json
-scripts/backup_*.sh
-*secrets*
-*tokens*
+# Secrets
+crestpilot-pipeline-config.json
+*.env
+openclaw.json
+creds/
+.firecrawl/
+*.key
+*.token
+pipeline*.log
+crm/runs/*/outreach/*.json  # Optional: sensitive emails
 
-# Large Media Files
-*.mp4
-*.mov
-*.avi
-*.zip
-*.tar.gz
-
-# Logs
-logs/
-*.log
-
-# Dependencies
-node_modules/
-__pycache__/
-*.pyc
-
-# Build Outputs
-dist/
-build/
-
-# System Files
-.DS_Store
-Thumbs.db
+# Submodules ignore
+CrestPilot Digital/*
+backup/openclaw-mac/*
